@@ -141,20 +141,20 @@ export function createOrbit(canvas) {
     let mesh
     switch(agent.kind){
       case 'icosa':mesh=new T.IcosahedronGeometry(.48,1);break
-      case 'knot':mesh=new T.TorusKnotGeometry(.29,.094,110,9,2,3);break
+      case 'knot':mesh=new T.TorusKnotGeometry(.29,.094,72,7,2,3);break
       case 'sun':mesh=new T.IcosahedronGeometry(.38,0);break
       case 'prism':mesh=new T.OctahedronGeometry(.55,0);break
       case 'layers':mesh=new T.BoxGeometry(.61,.61,.61,4,4,4);break
     }
     const wire=new T.WireframeGeometry(mesh)
-    line(shape,wire,tint,index===1?.37:index===4?.26:.86)
+    line(shape,wire,tint,index===1?.20:index===4?.26:.86)
     const coords=wire.attributes.position
     for(let i=0;i<coords.count;i+=2){
       const start=new T.Vector3().fromBufferAttribute(coords,i),end=new T.Vector3().fromBufferAttribute(coords,i+1)
-      dots.add(start.x,start.y,start.z,white,2.25,.84)
-      for(let j=0;j<7;j++){
+      if(index!==1 || i%14===0)dots.add(start.x,start.y,start.z,white,index===1?1.35:2.05,index===1?.52:.77)
+      for(let j=0;j<(index===1?1:7);j++){
         const point=start.clone().lerp(end,rand()).multiplyScalar(.96+rand()*.06)
-        dots.add(point.x,point.y,point.z,tint,1.35,.76)
+        dots.add(point.x,point.y,point.z,tint,1.35,index===1?.35:.76)
       }
     }
     if(index===2){
@@ -225,7 +225,7 @@ export function createOrbit(canvas) {
       g.position.set(x,y,depth*rx)
       const size=(.78+.07*depth)*(selection===i?1.18:1)*radius
       g.scale.setScalar(size)
-      shape.rotation.set(.48+.24*sin(t*.51+i),t*(i===2?.29:.48)+i,.24+t*.09)
+      shape.rotation.set(.48+.24*sin(t*.51+i),i===2?.43*sin(t*.42):t*.48+i,.24+t*.09)
       platform.rotation.set(.35,t*.46+i,0)
       path.rotation.z=Math.atan2(y,x)
       const dist=Math.hypot(x,y)

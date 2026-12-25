@@ -127,11 +127,12 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=()=>drag=null
 canvas.onwheel=e=>{e.preventDefault();orbit?.adjustZoom(Math.exp(-e.deltaY*.001));dirty=true}
+orbit?.resize(area.clientWidth,area.clientHeight)
 new ResizeObserver(()=>{orbit?.resize(area.clientWidth,area.clientHeight);dirty=true}).observe(area)
 let then=performance.now(),frames=0,slow=0,lastUI=0
 function frame(now){
   requestAnimationFrame(frame)
-  const ms=now-then,dt=Math.min(.07,ms*.001);then=now
+  const ms=Math.max(0,now-then),dt=Math.min(.07,ms*.001);then=now
   if(reader.open||document.hidden)return
   if(playing){
     clock+=dt*rate;position=(position+dt*rate)%60
