@@ -1,5 +1,7 @@
 # Agent orchestration on this Mac
 
+[Open Agent Orbit in 3D](viewer/dist/Agent%20Orbit.html) · [Viewer controls and build](viewer/README.md)
+
 [Research log](LOG.md) · [December 25 evidence](2026-12-25-bundles.json) · [Read-only inspector](inspect_bundles.py)
 
 **The most important distinction is who decides the next action.** The original Jet Ski swarm coordinator owns the outcome of a conversation and directs peers. The GG bulletin board can transfer a task to another member. Grok Bot's visible Node coordinator runs the desktop side of submission, state synchronization and recovery. Perplexity ships a local subagent runtime with a model and tool loop plus a separate result delivery ledger.
