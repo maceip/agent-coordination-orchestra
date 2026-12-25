@@ -46,7 +46,7 @@ export function createOrbit(canvas) {
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-5,5,5,-5,.1,80)
   camera.position.z=30
   const time={value:0},scale={value:1},pixels={value:1}
-  let width,height,dpr,rx,ry,radius,zoom=1,spin=0,tilt=1,quality=1
+  let width,height,dpr,rx,ry,radius,zoom=1,tilt=1,quality=1
   let seed=38483
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   const group=(parent=scene)=>{const g=new T.Group();parent.add(g);return g}
@@ -87,7 +87,7 @@ export function createOrbit(canvas) {
   const skyDots=cloud(sky,'',true)
   for(let i=0;i<1900;i++)skyDots.add(rand()*2-1,rand()*2-1,-3,rand()>.42?'#89bfff':white,.6+rand()**5*2,.08+rand()**3*.65)
   skyDots.finish()
-  const plane=group(stage),dust=cloud(plane),floor=group(stage)
+  const orbitPlane=group(stage),plane=group(orbitPlane),dust=cloud(plane)
   const fine=[],bold=[],outer=[]
   for(const r of [.49,.53,.76,.98,1,1.02,1.19,1.23])arc(fine,r,0,0,tau,380)
   for(let i=0;i<480;i++){
@@ -132,6 +132,19 @@ export function createOrbit(canvas) {
     threads.add(cos(a)*Math.sqrt(1-x*x)*r,x*r,sin(a)*Math.sqrt(1-x*x)*r,rand()<.5?blue:teal,.7+rand()*1.9,rand()*.72)
   }
   threads.finish()
+  const woven=group(core)
+  const strands=[]
+  for(let strand=0;strand<12;strand++){
+    for(let i=0;i<220;i++){
+      for(let end=0;end<=1;end++){
+        const a=tau*(i+end)/220
+        const b=.36*sin(3*a+strand*.08)+.09*cos(7*a+.05*strand)
+        const r=1.008+strand*.005
+        strands.push(r*cos(a)*cos(b),r*sin(b),r*sin(a)*cos(b))
+      }
+    }
+  }
+  segments(woven,strands,'#3bcfff',.26)
   const nucleus=group(core)
   line(nucleus,new T.EdgesGeometry(new T.IcosahedronGeometry(.54,0)),teal,.68)
   line(nucleus,new T.EdgesGeometry(new T.OctahedronGeometry(.36)),white,.9)
@@ -141,20 +154,20 @@ export function createOrbit(canvas) {
     let mesh
     switch(agent.kind){
       case 'icosa':mesh=new T.IcosahedronGeometry(.48,1);break
-      case 'knot':mesh=new T.TorusKnotGeometry(.29,.094,72,7,2,3);break
+      case 'knot':mesh=new T.TorusKnotGeometry(.28,.088,60,6,2,3);break
       case 'sun':mesh=new T.IcosahedronGeometry(.38,0);break
       case 'prism':mesh=new T.OctahedronGeometry(.55,0);break
       case 'layers':mesh=new T.BoxGeometry(.61,.61,.61,4,4,4);break
     }
     const wire=new T.WireframeGeometry(mesh)
-    line(shape,wire,tint,index===1?.20:index===4?.26:.86)
+    line(shape,wire,tint,index===1?.30:index===4?.26:.86)
     const coords=wire.attributes.position
     for(let i=0;i<coords.count;i+=2){
       const start=new T.Vector3().fromBufferAttribute(coords,i),end=new T.Vector3().fromBufferAttribute(coords,i+1)
       if(index!==1 || i%14===0)dots.add(start.x,start.y,start.z,white,index===1?1.35:2.05,index===1?.52:.77)
       for(let j=0;j<(index===1?1:7);j++){
         const point=start.clone().lerp(end,rand()).multiplyScalar(.96+rand()*.06)
-        dots.add(point.x,point.y,point.z,tint,1.35,index===1?.35:.76)
+        dots.add(point.x,point.y,point.z,tint,1.35,index===1?.2:.76)
       }
     }
     if(index===2){
@@ -171,7 +184,7 @@ export function createOrbit(canvas) {
     if(index===4)line(shape,new T.EdgesGeometry(mesh),tint,1)
     if(index===3 || index===0)line(shape,new T.EdgesGeometry(new T.OctahedronGeometry(.29)),tint,.94)
     mesh.dispose();dots.finish()
-    halo.add(0,0,0,tint,164,.48);halo.add(0,0,0,tint,76,.69);halo.add(0,0,0,white,24,.9)
+    halo.add(0,0,0,tint,164,.48);halo.add(0,0,0,tint,76,.53);halo.add(0,0,0,white,24,.9)
     halo.add(0,-.52,0,tint,78,.4);halo.finish()
     const base=[],tick=[]
     for(const r of [.36,.44,.49,.61])arc(base,r,0,0,tau,92)
@@ -194,16 +207,19 @@ export function createOrbit(canvas) {
       packet.add(0,0,0,[white,tint,tint][j],[9,22,44][j],[1,.85,.39][j])
     }
     const pulse=packet.finish()
-    return {g,shape,platform,path,pulse}
+    const materials=[]
+    for(const obj of [shape,platform,path])obj.traverse(child=>{
+      if(child.isLineSegments)materials.push([child.material,child.material.opacity])
+    })
+    return {g,shape,platform,path,pulse,materials}
   })
-  let baseRadius
+  let compact
   function resize(w,h) {
     width=w;height=h
     camera.left=-5*w/h;camera.right=-camera.left;camera.updateProjectionMatrix()
     sky.scale.set(5*w/h,5,1)
-    rx=5*w/h*(w<550?.72:.78);ry=Math.min(3.21,rx*.86)
-    baseRadius=Math.min(1.63,rx*.33,ry*.485)
-    radius=baseRadius
+    compact=w<550;rx=5*w/h*(compact?.707:.78);ry=Math.min(3.21,rx*1.25)
+    radius=Math.min(1.63,rx*.35,ry*.485)
     dpr=Math.min(window.devicePixelRatio,1.8,Math.sqrt(2400000/(w*h)))*quality
     renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);pixels.value=dpr
   }
@@ -214,18 +230,23 @@ export function createOrbit(canvas) {
     scale.value=height/700*radius/1.53*dpr*zoom
     core.scale.setScalar(radius)
     ball.rotation.set(.18+sin(t*.19)*.17,t*.14,.38)
+    woven.rotation.set(.61+.24*sin(t*.5),-t*.17,-.41)
     nucleus.rotation.set(t*.23,t*.34,.4)
     hoops.forEach((g,i)=>{g.rotation.y=t*(i%2?-.15:.11);g.rotation.z=i*.85-.4+.16*sin(t*.4+i)})
-    const z=ry*tilt
-    plane.scale.set(rx,rx,rx);plane.rotation.set(Math.asin(z/rx),angle,0)
-    orbs.forEach(({g,shape,platform,path,pulse},i)=>{
+    const z=Math.min(ry*tilt,(4.35-(height<640?1.26:1.04))/zoom)
+    plane.scale.set(rx,rx,rx);plane.rotation.set(Math.PI/2,angle,0)
+    orbitPlane.scale.y=z/rx
+    orbs.forEach(({g,shape,platform,path,pulse,materials},i)=>{
       const a=angle+i*tau/5-PI/2
       const x=cos(a)*rx,y=-sin(a)*z
       const depth=sin(a)
+      const active=selection===i,dim=selection!==-1&&!active
+      for(const [mat,alpha] of materials)mat.opacity=alpha*(dim?.32:active?1.42:1)
+      pulse.visible=!dim
       g.position.set(x,y,depth*rx)
       const size=(.78+.07*depth)*(selection===i?1.18:1)*radius
       g.scale.setScalar(size)
-      shape.rotation.set(.48+.24*sin(t*.51+i),i===2?.43*sin(t*.42):t*.48+i,.24+t*.09)
+      shape.rotation.set(.48+.24*sin(t*.51+i),i===2?.43*sin(t*.42):i===1?.7*sin(t*.5):t*.48+i,.24+t*.09)
       platform.rotation.set(.35,t*.46+i,0)
       path.rotation.z=Math.atan2(y,x)
       const dist=Math.hypot(x,y)
@@ -233,15 +254,18 @@ export function createOrbit(canvas) {
       const len=dist-radius*.84-size*.14
       path.scale.set(len,Math.min(3,len),1)
       const f=(progress*4+i*.212)%1
-      pulse.position.x=phase>=3?1-f:f
+      pulse.position.x=phase===2?.5-.5*cos(f*tau):phase>=3?1-f:f
+      const inset=compact?62:Math.min(width*.16,108)
       const px=width*(.5+x*zoom/(camera.right*2))
+      const dx=Math.max(inset-px,Math.min(0,width-inset-px))
       const py=height*(.5-(y*zoom+offset)/10)
       labels[i].style.transform='translate3d('+px.toFixed(2)+'px,'+py.toFixed(2)+'px,0)'
       labels[i].style.setProperty('--shift',Math.round(height*size*zoom*.072)+'px')
+      labels[i].style.setProperty('--dx',Math.round(dx)+'px')
     })
     renderer.render(scene,camera)
   }
-  return {resize,render,adjustZoom(f){zoom=T.MathUtils.clamp(zoom*f,.72,1.14)},
+  return {resize,render,adjustZoom(f){zoom=T.MathUtils.clamp(zoom*f,.83,1.095)},
     reset(){zoom=1;tilt=1},tiltBy(d){tilt=T.MathUtils.clamp(tilt+d,.78,1.05)},
     tune(){if(quality>.68&&dpr>1){quality*=.82;resize(width,height)}}}
 }

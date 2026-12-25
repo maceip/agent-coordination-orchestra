@@ -127,3 +127,12 @@ dialog::backdrop{background:#02050dc9;backdrop-filter:blur(8px)}
  #article,.modalHead{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.label{left:var(--dx,0px)}
+#space{overflow:hidden}
+.track{display:flex;gap:8px;align-items:center;margin-top:27px}
+.track button{border:1px solid #405065;border-radius:7px;min-width:40px;height:32px;font:12px Mono;color:#99b2ce}
+.track button[aria-current=true],.track button:hover{border-color:var(--tint);color:var(--tint);background:color-mix(in srgb,var(--tint) 9%,transparent)}
+#focus h2{margin-top:19px}
+@media(max-width:900px){.track{display:none}#focus h2{margin-top:0}#focus .eyebrow{display:flex}}
+@media(max-width:640px){.label small{font-size:clamp(8px,2.4vw,10px)}.label{padding-inline:3px}}
+@media(max-width:360px){#rotate{font-size:0;gap:2px}#rotate svg{display:block}.label small{white-space:normal;width:90px}}

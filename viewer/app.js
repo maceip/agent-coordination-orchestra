@@ -51,11 +51,23 @@ function focus(i){
   $('focus').innerHTML='<button class="eyebrow" id="back">'+icon('back')+'All agents</button><h1>'+a.name+'</h1><div class="kicker">'+a.variant+'</div><h2></h2><p></p><p class="limit">'+a.limit+'</p><button id="evidence">View evidence '+icon('up')+'</button>'
   $('back').onclick=()=>focus(-1)
   $('evidence').onclick=()=>notes(i)
+  const track=document.createElement('div')
+  track.className='track'
+  a.phases.forEach(([title],j)=>{
+    const step=document.createElement('button')
+    step.title=title
+    step.setAttribute('aria-label',title)
+    step.textContent=fmt(j+1)
+    step.onclick=()=>jump(j)
+    track.append(step)
+  })
+  $('focus').querySelector('h2').before(track)
   updateFocus()
 }
 function updateFocus(){
   if(selected<0)return
   const [title,text]=agents[selected].phases[phase]
+  document.querySelectorAll('.track button').forEach((el,j)=>el.setAttribute('aria-current',phase===j))
   $('focus').querySelector('h2').textContent=fmt(phase+1)+' / '+title
   $('focus').querySelector('p').textContent=text
 }
@@ -96,7 +108,10 @@ function modal(title,html){
   reader.scrollTop=0
 }
 $('close').onclick=()=>reader.close()
-reader.onclick=e=>{if(e.target===reader&&e.clientX<reader.getBoundingClientRect().left)reader.close()}
+reader.onclick=e=>{
+  const r=reader.getBoundingClientRect()
+  if(e.target===reader&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))reader.close()
+}
 const context='These are alternative paths through five architectures for one real GG task. The animation illustrates documented mechanisms. No vendor runs or timings were recorded.'
 $('task').onclick=()=>modal('Reference task · GG b6077d5','<h3>Prevent false completion</h3><p>'+context+'</p><p>The earlier Go turn loop could return success when a model reached its step limit with no final answer. A member could then report unfinished work as done.</p><h3>What changed</h3><p>The patch requires a nonempty answer and returns ErrNoFinalAnswer on exhaustion. The member can retain a checkpoint and release the task.</p><h3>Regression tests</h3><p>TestTurnWithoutFinalAnswerFails checks empty output and repeated tool use. TestMemberRunnerRefusesUnfinishedTurn checks that the worker reports an error and leaves a checkpoint.</p><p>Source · jetski-priv, commit b6077d5. The original Google extraction is a separate baseline.</p>')
 function compare(p){
