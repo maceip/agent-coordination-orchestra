@@ -65,6 +65,11 @@ try {
   assert.match(await page.textContent('#article'),/TestMemberRunner/)
   await page.click('#close')
   await page.click('#reset')
+  await page.click('#full')
+  assert(await page.locator('header').isHidden())
+  assert.equal((await page.locator('canvas').boundingBox()).width,1440)
+  await page.keyboard.press('Escape')
+  assert(await page.locator('header').isVisible())
   for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[375,765]]){
     await page.setViewportSize({width,height})
     await page.waitForTimeout(90)

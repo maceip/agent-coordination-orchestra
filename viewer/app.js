@@ -42,6 +42,7 @@ const buttons=phases.map(([title,text],i)=>{
   $('steps').append(btn);return btn
 })
 function focus(i){
+  if(i>=0)expand(false)
   selected=i;dirty=true
   labels.forEach((l,j)=>{l.classList.toggle('chosen',i===j);l.lastChild.setAttribute('aria-pressed',j===i)})
   $('story').hidden=i!==-1;$('focus').hidden=i===-1
@@ -99,8 +100,14 @@ $('next').onclick=()=>jump(phase+1)
 $('speed').onclick=()=>{rate=({1:1.5,1.5:2,2:.5,.5:1})[rate];$('speed').textContent=rate+'×'}
 $('seek').oninput=e=>{position=+e.target.value;display();dirty=true}
 $('reset').onclick=()=>{orbit?.reset();angle=0;dirty=true;focus(-1)}
-if(!document.fullscreenEnabled)$('full').hidden=true
-$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+function expand(state){
+  document.body.classList.toggle('expanded',state)
+  $('full').setAttribute('aria-pressed',state)
+  $('full').title=state?'Restore panels':'Expand scene'
+  $('full').setAttribute('aria-label',$('full').title)
+}
+$('full').onclick=()=>expand(!document.body.classList.contains('expanded'))
+expand(false)
 if(!orbit)for(const id of ['rotate','reset','hint'])$(id).hidden=true
 function modal(title,html){
   $('heading').textContent=title;$('article').innerHTML=html
@@ -128,7 +135,7 @@ $('sources').onclick=()=>notes(Math.max(selected,0))
 document.addEventListener('keydown',e=>{
   if(reader.open||e.target.tagName==='INPUT')return
   if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play(!playing)}
-  if(e.key==='Escape')focus(-1)
+  if(e.key==='Escape'){expand(false);focus(-1)}
   if(e.key==='ArrowRight')jump(phase+1)
   if(e.key==='ArrowLeft')jump(phase-1)
 })

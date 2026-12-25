@@ -136,3 +136,8 @@ dialog::backdrop{background:#02050dc9;backdrop-filter:blur(8px)}
 @media(max-width:900px){.track{display:none}#focus h2{margin-top:0}#focus .eyebrow{display:flex}}
 @media(max-width:640px){.label small{font-size:clamp(8px,2.4vw,10px)}.label{padding-inline:3px}}
 @media(max-width:360px){#rotate{font-size:0;gap:2px}#rotate svg{display:block}.label small{white-space:normal;width:90px}}
+
+body.expanded{grid-template-rows:minmax(0,1fr) 88px}
+.expanded header,.expanded aside{display:none}
+.expanded main{display:grid;grid-template-columns:1fr;padding:0}
+.expanded #full{color:var(--a)}

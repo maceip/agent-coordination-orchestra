@@ -12,7 +12,7 @@ The animation moves outward during submission and investigation, in both directi
 
 - Click a satellite or its label to inspect the current phase and its evidence. Return with All agents or Escape.
 - Choose Compare agents to read all five paths for one phase. Research notes contains the underlying studies.
-- Drag to rotate and tilt, scroll to zoom, or reset the view. Pause freezes both playback and the scene. Auto-rotate only controls orbital movement during playback.
+- Drag to rotate and tilt, scroll to zoom, or reset the view. Expand scene hides the panels, and Escape restores them. Pause freezes both playback and the scene. Auto-rotate only controls orbital movement during playback.
 - Use the progress slider, previous and next buttons, or arrow keys to navigate. Space toggles playback when the document has focus. Reduced-motion mode starts paused with auto-rotation off.
 
 ## Development
