@@ -33,3 +33,22 @@ Append dated observations for new builds. Keep the product version, source snaps
 ## 2026-12-25 · 04 · Reproducibility
 
 The [six-bundle snapshot](2026-12-25-bundles.json) matched a second run byte for byte. Of the original five apps, only Grok Bot links the Electron framework. Antigravity was included as a sixth reference. The inspector captures selected files and marker positions. It does not collect desktop activity, application data or network traffic. No live agent runs or remote backend tests were performed. The source checkouts and installed apps were left unchanged.
+
+## 2026-12-26 · 05 · Wider scope
+
+Eight studies were added. Earlier reports and the December 25 snapshot are unchanged, and the README gained one section. Agent Orbit does not include the new studies.
+
+- [History](history.md) uses the 1980 Hearsay-II and Contract Net papers and the 2026 Agent Board paper. KQML, FIPA, Linda, BB1 and OTP are known here only through that last paper.
+- [Timelines](version-timelines.md) records Antigravity 2.43.1. Its version and hashes changed from 2.43.0, and every tracked marker kept its offset. The other five apps matched the December 25 snapshot.
+- [Protocols](protocols.md) compares A2A 1.0.0, MCP SEP-2663 and ABB from their documents and code. No gateway was built.
+- [Leaderless swarms](leaderless-swarms.md) and [self-improving agents](self-improving-agents.md) report the authors' own results. Nothing was reproduced.
+
+## 2026-12-26 · 06 · Six desktop apps and five runtimes
+
+- [Desktop agents](desktop-coding-agents.md) is a static reading of Cursor 3.25.9, Devin 3.17.27, MiniMax Code 3.1.27, Claude 20.3715.0, ChatGPT 26.1218.42203 and Gemini 1.116.5.889. The [snapshot](2026-12-26-desktop-agents.json) matched a second run. No app was launched for the study.
+- An early search of Devin's bundled executable hit its time limit and returned nothing. That was first recorded as an absence, in commit `66715e0`. A complete search found the lead and sidekick design, and the study was corrected. An empty search result needs proof that the search finished.
+- [Runtimes](open-runtimes.md) reads Codex 0.180.0, OpenCode 1.19.6, Goose 1.44.0 and Qwen Code 0.29.1 at pinned commits, plus the Claude Code agent teams documentation. Only Qwen's Agent Board was run.
+
+## 2026-12-26 · 07 · Live fault tests
+
+[Nine scenarios](fault-tests.md) ran three times each against GG `b500d504` and ABB `fc312b2`, using a deterministic job and no model. Ownership held every time. Four gaps were found in the GG client: checkpoints are not passed to a successor, one lost renewal cancels a healthy run, a finished task can be logged as failed, and `stale_fence` is not recognised. These are findings only. Neither checkout was changed. The [harness](fault-lab/README.md) was rebuilt from its written instructions and gave the same outcomes.

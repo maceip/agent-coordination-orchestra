@@ -50,6 +50,19 @@ Only Grok Bot among the five requested apps embeds Electron. The additional Anti
 | Perplexity cannot durably record delivery | Its binary has separate persistence diagnostics for the run and delivery records. Replay behavior after restart is unknown. |
 | Claude Duet shows activity from a linked Mac | Device hosting and channel activity have explicit client types. This does not identify where planning occurred. |
 
+## Wider studies · December 26
+
+| Study | Main finding |
+|---|---|
+| [Coordination history](history.md) | Bidding, shared boards and explicit halting existed by 1980. Leases and fences fill a gap those designs left |
+| [Version timelines](version-timelines.md) | Jet Ski began with a board and GG added ownership. Codex began with parent and child control and is adding a board |
+| [Protocols](protocols.md) | A2A and MCP Tasks track accepted work. Neither decides which worker owns it |
+| [Six more desktop agents](desktop-coding-agents.md) | Three contain leases, protecting an event, a queued prompt and a folder |
+| [Five readable runtimes](open-runtimes.md) | None has a lease that expires when a worker disappears |
+| [Leaderless swarms](leaderless-swarms.md) | Agensh works without a coordinator, but its claims are announcements, not locks |
+| [Self-improving agents](self-improving-agents.md) | Gains depend on a score the agent cannot fake |
+| [Fault tests](fault-tests.md) | GG and ABB never accepted a late result in 27 runs. Work was often repeated and checkpoints did not reach the successor |
+
 ## How to read and update the log
 
 The original baseline is the early private extraction. The later private archive tip already contains local modifications. The checkout mapping and exact revisions are in [LOG.md](LOG.md). The five app entries are static studies. The reports identify earlier field observations separately.

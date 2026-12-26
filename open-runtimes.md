@@ -1,6 +1,6 @@
 # Five runtimes whose behaviour can be read
 
-In all five, starting a child agent is well supported and proving that it finished properly is weak. Four use words like "completed" for something less than a verified result. None has a lease that expires when a worker disappears.
+In all five, starting a child agent is well supported and proving that it finished properly is weak. None has a lease that expires when a worker disappears.
 
 | Runtime | Version read | Source |
 |---|---|---|
@@ -29,8 +29,8 @@ In all five, starting a child agent is well supported and proving that it finish
 ## OpenCode
 
 - A child session can be resumed by its task ID. Nesting is limited to depth 1 by default. Background work needs an experimental flag.
-- The job registry's own comment is unusually candid: entries are "intentionally not durable", and restart recovery needs "a separate durable ownership slice rather than pretending this registry has those semantics" ([background-job.ts, line 114](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/core/src/background-job.ts#L114)).
-- Success is judged from the reply's parts. If any tool part in the final message ended in error, the child is reported as failed. If the message has no text, the child is reported as complete with an empty string.
+- The job registry's own comment is unusually candid: entries are "intentionally not durable", and restart recovery needs "a separate durable ownership slice rather than pretending this registry has those semantics" ([background-job.ts, line 114](https://github.com/sst/opencode/blob/v1.19.6/packages/core/src/background-job.ts#L114)).
+- An error on the reply itself is reported as a failure. Otherwise success is judged from the reply's parts. If any tool part in the final message ended in error, the child is reported as failed. If the message has no text, the child is reported as complete with an empty string.
 - Errors while delivering a background result are ignored (`task.ts`, line 253).
 
 ## Goose
@@ -49,11 +49,11 @@ In all five, starting a child agent is well supported and proving that it finish
 
 ## Claude Code agent teams
 
-The documentation calls this experimental and off by default. It states the limits plainly: a teammate may fail to mark a task complete, which blocks the tasks that depend on it. Exiting and resuming leaves in-process teammates stopped. The lead cannot be replaced. Unlike the others, an idle notice says whether the turn ended in a final answer or an API error, so the lead can tell the two apart.
+The documentation calls this experimental and off by default. It states the limits plainly: a teammate may fail to mark a task complete, which blocks the tasks that depend on it. Exiting and resuming leaves in-process teammates stopped. The lead cannot be replaced. An idle notice carries the final answer, or the error text if the turn ended on an API error, so the lead can tell the two apart.
 
 ## Against GG
 
-GG's later loop returns `ErrNoFinalAnswer` when a turn ends without an answer. Of the five, only the Claude Code documentation describes a comparable signal, and only for API errors. GG also has the lease the others lack. It shares their weakest point: the [fault tests](fault-tests.md) show its worker misreading the outcome of a lost reply.
+GG's later loop returns `ErrNoFinalAnswer` when a turn ends without an answer. Codex, OpenCode and Claude Code do pass errors up to the parent. In what I read, none of the five treats an empty answer as a failure: Codex sends an empty result, OpenCode returns an empty string and Goose substitutes a sentence. GG also has the lease the others lack. It shares their weakest point: the [fault tests](fault-tests.md) show its worker misreading the outcome of a lost reply.
 
 ## Evidence limits
 
