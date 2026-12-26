@@ -54,5 +54,5 @@ dialog::backdrop{background:#02050dc9}
 .bar h2{margin:0;font-size:18px;font-weight:600}
 dialog pre{font:14px/1.6 Space,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:20px 24px;color:#c5d3e2}
 @media(max-width:1000px){header p{display:none}main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);padding:18px 20px 30px}#tree{padding:18px 20px}header{padding:14px 20px}footer{padding:10px 20px;font-size:13px}}
-@media(max-width:480px){h1{font-size:20px}nav{gap:14px;font-size:14px}}
+@media(max-width:480px){header{flex-wrap:wrap;gap:4px 20px}h1{font-size:20px}nav{margin-left:0;gap:18px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

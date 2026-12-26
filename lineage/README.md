@@ -16,7 +16,7 @@ The [family tree](../viewer/dist/Family%20Tree.html) shows where each agent syst
 - **Grok 2.0.25 added leases.** Twelve ownership source files are new, including `session_lease.rs` and `lease/take_back.rs`. The three earlier builds have none of the twelve. The release also adds an agent journal and a background agent host, and 21 workflow and goal files from 1.0.116 are missing. They may have been replaced or renamed.
 - **Grok contains Cursor code.** Every build has a component named `xai-grok-cursor-worker`, and 2.0.25 adds `anysphere-auth`. Grok Bot ships Cursor's `@anysphere` packages. This shows shared code. It does not show the business arrangement behind it.
 - **Antigravity still carries Codeium names.** Its engine has packages named `codeium_common_pb` and a line of Windsurf's prompt.
-- **Codex went from 6 named orchestration parts to 97** between January and December 2026.
+- **Codex went from 6 named orchestration parts to 102** between January and December 2026.
 
 ## How a build is read
 

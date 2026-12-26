@@ -24,7 +24,7 @@ const data = {name:'data',setup(b){
 }}
 const notices = names => names.map(p=>text('node_modules/'+p)).join('\n')
 async function page(html,script,css,name,licenses){
-  const {outputFiles} = await build({entryPoints:[script],bundle:true,format:'iife',
+  const {outputFiles} = await build({absWorkingDir:process.cwd(),entryPoints:[script],bundle:true,format:'iife',
     target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline',plugins:[data]})
   writeFileSync('dist/'+name,text(html).replace('/*STYLE*/',()=>styles(css))
     .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
