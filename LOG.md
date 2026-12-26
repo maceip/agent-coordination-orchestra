@@ -52,3 +52,13 @@ Eight studies were added. Earlier reports and the December 25 snapshot are uncha
 ## 2026-12-26 · 07 · Live fault tests
 
 [Nine scenarios](fault-tests.md) ran three times each against GG `b500d504` and ABB `fc312b2`, using a deterministic job and no model. Ownership held every time. Four gaps were found in the GG client: checkpoints are not passed to a successor, one lost renewal cancels a healthy run, a finished task can be logged as failed, and `stale_fence` is not recognised. These are findings only. Neither checkout was changed. The [harness](fault-lab/README.md) was rebuilt from its written instructions and gave the same outcomes.
+
+## 2026-12-26 · 08 · Family tree and build monitor
+
+- The [family tree](lineage/README.md) links 32 systems through 23 relations. Each relation states its evidence and is marked as shared code, inclusion or ideas. Contract Net, Perplexity, Gemini, Google AI Edge Gallery and Claude Duet stand alone because no link was found.
+- Ten installed products are now disassembled and compared build by build. Older builds were recorded for Codex from npm, and for Grok and Claude Code from this Mac. The other seven start at the build installed today.
+- Grok 2.0.25 adds twelve ownership source files that none of the three earlier builds contain. This is a static reading. Whether the leases work as their names suggest was not tested.
+- Claude Code changes can be counted but not tied to a feature. Grok Bot is compared as JavaScript, not machine code.
+- The first topic rules filed unrelated files, such as `code_fence.rs`, under ownership. The rules were corrected and every build was recorded again before publication here.
+- Rehearsals in a throwaway clone covered a new build, a repeat, a failed page rebuild, unrelated staged work and two runs at once. They found two faults, both fixed: the page did not rebuild from another folder, and the commit step tried to add an ignored file.
+- A daily job, `com.agent-orchestration.lineage`, was installed on this Mac. Earlier reports were not edited.
