@@ -531,10 +531,11 @@ func verify() (failed bool) {
 		fmt.Println(err)
 		return true
 	}
-	files := map[string][]byte{}
+	files, n := map[string][]byte{}, 0
 	for _, l := range tree.Links {
 		for _, p := range l.Proof {
 			f := expand(p.File)
+			n++
 			if _, ok := files[f]; !ok {
 				files[f], _ = os.ReadFile(f)
 			}
@@ -545,7 +546,7 @@ func verify() (failed bool) {
 		}
 	}
 	if !failed {
-		fmt.Printf("evidence confirmed for %d links\n", len(tree.Links))
+		fmt.Printf("all %d pieces of evidence in installed files confirmed\n", n)
 	}
 	return
 }

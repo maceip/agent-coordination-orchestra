@@ -2,6 +2,7 @@
  "product": "claude-code",
  "version": "2.1.358",
  "seen": "2026-12-26",
+ "released": "2026-12-24",
  "method": "disassembly",
  "sha256": "3d2258f595959d3fc8034b80c91dde095774637dbaddc791b21f5013c35e1763",
  "functions": 441297

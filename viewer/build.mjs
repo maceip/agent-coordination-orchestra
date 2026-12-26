@@ -1,16 +1,36 @@
 import {build} from 'esbuild'
-import {readFileSync as read, writeFileSync, mkdirSync} from 'node:fs'
+import {readFileSync as read, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const text = path => read(path,'utf8')
+const json = path => JSON.parse(text(path))
 const font = name => read('node_modules/'+name+'.woff2').toString('base64')
-const css = text('style.css')
-  .replace('@space',font('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal'))
-  .replace('@mono',font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal'))
-const {outputFiles} = await build({entryPoints:['app.js'],bundle:true,format:'iife',
-  target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline'})
-const notices = ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE']
-  .map(p=>text('node_modules/'+p)).join('\n')
-const page = text('index.html').replace('/*STYLE*/',()=>css)
-  .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
-  .replace('/*NOTICES*/',()=>notices)
+const styles = path => text(path)
+  .replace('@space',()=>font('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal'))
+  .replace('@mono',()=>font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal'))
+// Recorded builds, without the fingerprints, and the studies the tree refers to.
+const virtual = {
+  builds: () => Object.fromEntries(readdirSync('../lineage/snapshots').map(id=>[id,
+    json(`../lineage/snapshots/${id}/order.json`).map(v=>{
+      const {version,seen,released,method,functions}=json(`../lineage/snapshots/${id}/${v}.json`)
+      return {version,seen,released,method,functions}
+    })])),
+  reports: () => Object.fromEntries([...new Set(json('../lineage/tree.json').nodes.map(n=>n.study))]
+    .filter(f=>existsSync('../'+f)).map(f=>[f,text('../'+f)]))
+}
+const data = {name:'data',setup(b){
+  b.onResolve({filter:/^virtual:/},a=>({path:a.path.slice(8),namespace:'data'}))
+  b.onLoad({filter:/.*/,namespace:'data'},a=>({contents:JSON.stringify(virtual[a.path]()),loader:'json'}))
+}}
+const notices = names => names.map(p=>text('node_modules/'+p)).join('\n')
+async function page(html,script,css,name,licenses){
+  const {outputFiles} = await build({entryPoints:[script],bundle:true,format:'iife',
+    target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline',plugins:[data]})
+  writeFileSync('dist/'+name,text(html).replace('/*STYLE*/',()=>styles(css))
+    .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
+    .replace('/*NOTICES*/',()=>notices(licenses)))
+}
 mkdirSync('dist',{recursive:true})
-writeFileSync('dist/Agent Orbit.html',page)
+if(process.argv[2]!=='tree')await page('index.html','app.js','style.css','Agent Orbit.html',
+  ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE'])
+await page('tree.html','tree.js','tree.css','Family Tree.html',['@fontsource-variable/space-grotesk/LICENSE'])

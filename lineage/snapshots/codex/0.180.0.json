@@ -2,6 +2,7 @@
  "product": "codex",
  "version": "0.180.0",
  "seen": "2026-12-26",
+ "released": "2026-12-23",
  "method": "disassembly",
  "sha256": "80203a1d83c9e8ec14ae4089f33adc3cd0d9df1007498cb129f14b2fe811316c",
  "functions": 411227,
