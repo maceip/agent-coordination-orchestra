@@ -18,7 +18,7 @@ print -r -- "$result"
 if [[ -n $(git status --porcelain -- snapshots changes.json) ]]; then
   node=$(command -v node || newest "$HOME/.nvm/versions/node/*/bin/node")
   "$node" ../viewer/build.mjs tree || exit 1
-  files=(snapshots changes.json "../viewer/dist/Family Tree.html")
+  files=(snapshots changes.json) # the built page is not tracked
   git add -- $files &&
     git commit -q -m "Record new agent builds" -m "$(print -r -- "$result" | grep -E 'updated from|first reading')" -- $files || exit 1
   print "Committed."

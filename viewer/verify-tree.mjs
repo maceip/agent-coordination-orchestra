@@ -18,7 +18,7 @@ try{
   assert.equal(await page.locator('.node').count(),tree.nodes.length)
   assert.equal(await page.locator('#canvas path').count(),tree.links.length)
   assert.equal(await page.locator('#legend span').count(),Object.keys(tree.relations).length)
-  assert.equal(await page.locator('#panel .build').count(),Math.min(5,changes.length))
+  assert.equal(await page.locator('#panel .build').count(),new Set(changes.map(c=>c.product)).size)
 
   // No box may overlap another, hide its own text or have an unrelated line drawn through it.
   assert.deepEqual(await page.evaluate(links=>{

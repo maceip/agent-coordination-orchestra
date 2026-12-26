@@ -38,7 +38,7 @@ Only names, sizes and fingerprints are stored. No code is copied into this repos
 
 ## Updating
 
-`lineage/update.sh` checks all ten products. When a build is new it records it, rebuilds the page and commits those files. When nothing changed it writes nothing to the repository. The result of the last check is in `lineage/last-check.json`, which is not tracked.
+`lineage/update.sh` checks all ten products. When a build is new it records it, rebuilds the page and commits the record. The built page is not tracked by git, so `node viewer/build.mjs` recreates it after a fresh clone. When nothing changed it writes nothing to the repository. The result of the last check is in `lineage/last-check.json`, which is not tracked.
 
 A daily job named `com.agent-orchestration.lineage` runs the script at 09:00, or at the next wake. To stop it:
 

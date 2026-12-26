@@ -107,10 +107,10 @@ function describe(n){
   panel.append(make('div',{className:'build'},make('h4',{textContent:first.version}),make('p',{textContent:'First build on record. '+how+(own.length?'':' A comparison will appear here after the next update.')})))
 }
 function recent(){
-  panel.replaceChildren(make('h2',{textContent:'Recent changes'}),make('p',{textContent:'Found by disassembling each installed build and comparing it with the one before. Choose a system in the tree to see its ancestors and full history.'}))
+  panel.replaceChildren(make('h2',{textContent:'Recent changes'}),make('p',{textContent:'The latest change in each product, found by disassembling its newest build and comparing it with the one before. Choose a system in the tree to see its ancestors and full history.'}))
   const when=c=>c.released??c.seen
-  const rows=changes.map((c,i)=>[c,i]).sort((a,b)=>when(b[0]).localeCompare(when(a[0]))||b[1]-a[1]).slice(0,5)
-  rows.forEach(([c])=>panel.append(buildEntry(c,true)))
+  const latest=[...new Map(changes.map(c=>[c.product,c])).values()].sort((a,b)=>when(b).localeCompare(when(a)))
+  latest.forEach(c=>panel.append(buildEntry(c,true)))
 }
 const reader=$('#reader')
 function read(file){
