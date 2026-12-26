@@ -35,7 +35,7 @@ The direction is from messages between members, to exclusive task ownership, to 
 |---|---|---|
 | Execution daemon | Names the messages worker as the daemon | The local daemon and a dedicated Mac Messages worker are separate |
 | Provisioning | Shows CLAIMED → RUNNING | That transition could not be verified in the Node coordinator |
-| Prompt routes | One path drawn | Two paths, Box and Temporal |
+| Prompt routes | Does not show the current pair | Two paths, Box and Temporal |
 
 The older source is a diagram and the newer one is a reading of the bundle. Some of these differences may be corrections rather than product changes.
 

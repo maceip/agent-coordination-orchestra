@@ -8,10 +8,10 @@ Versions read: [A2A](https://github.com/a2aproject/A2A) 1.0.0 specification at `
 |---|---|---|---|
 | Who creates the task? | The agent that receives a message | The server alone decides whether a call becomes a task | Any member with permission |
 | Who may do the work? | The agent that was addressed | The server that was called | Any member that wins the claim |
-| States | submitted, working, input-required, auth-required, completed, failed, canceled, rejected | working, input_required, completed, failed, cancelled | ready, claimed, blocked, done and others |
+| States | submitted, working, input-required, auth-required, completed, failed, canceled, rejected | working, input_required, completed, failed, cancelled | open, claimed, blocked, done |
 | Exclusive ownership? | No such concept found | No such concept found | Lease of 1 to 3,600 seconds and an increasing fence |
 | What does the time limit mean? | Not a work limit | `ttlMs` is how long the task may be kept | The holder loses the task unless it renews |
-| Safe retry of a write? | Sending a message MAY be idempotent through `messageId` | Get and update act on a task ID. Creation has no equivalent key that I found | Optional `idem` key on every write |
+| Safe retry of a write? | Sending a message MAY be idempotent through `messageId` | Get and update act on a task ID. Creation has no equivalent key that I found | Optional `idem` key on every write except invites |
 | How does the caller hear? | Polling, streaming or a webhook that may deliver twice | Polling with `tasks/get` | An event cursor that the reader acknowledges |
 | Cancellation | A request, idempotent | Acknowledged only. The work may still finish | The holder's fence stops working |
 

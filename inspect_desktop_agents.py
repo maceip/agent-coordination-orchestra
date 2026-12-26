@@ -26,7 +26,9 @@ TARGETS = {
             "cognition.ai/subagent_started", "cognition.ai/subagent_paused",
             "cognition.ai/subagent_completed", "cognition.ai/numLiveSubagents",
             "supportsSubagentControl"],
-        "Resources/app/extensions/windsurf/devin/bin/devin": [],
+        "Resources/app/extensions/windsurf/devin/bin/devin": [
+            "## Sidekick", "run_subagent", "read_subagent", "Blocking dispatch is the default",
+            "subagent resume: stored chain head is not in the store"],
     },
     "MiniMax Code": {
         "Resources/app.asar": [

@@ -7,7 +7,7 @@ This is a static reading of installed files on December 26. The apps were not la
 | App | Version | Shell | Clearest coordination evidence |
 |---|---|---|---|
 | Cursor | 3.25.9 | Electron | Project coordinator prompt, queued subagent completions, event leases |
-| Devin | 3.17.27 | Electron, on the Windsurf bundle | Subagent lifecycle fields in its protocol, plus a bundled `devin` executable |
+| Devin | 3.17.27 | Electron, on the Windsurf bundle | A lead and a persistent sidekick in the bundled `devin` executable, with resumable subagents |
 | MiniMax Code | 3.1.27 | Electron | A coordinator with a restricted tool list, claim leases on queued prompts |
 | Claude | 20.3715.0 | Electron | Worktree leases per session |
 | ChatGPT | 26.1218.42203 | Electron-derived, under the name Codex Framework | Bundled Codex CLI 0.180.0-alpha.5 |
@@ -23,7 +23,7 @@ This is a static reading of installed files on December 26. The apps were not la
 
 ## MiniMax Code
 
-- A guard sits in front of tools for a "trusted coordinator". Tools outside its list are refused with the text: "This tool is not the coordinator's. To dispatch, continue or stop work, use your assignment tools". The limit is enforced in code as well as in the prompt.
+- A guard sits in front of tools for a "trusted coordinator". Tools outside its list are refused with the text: "This tool is not the coordinator's. To dispatch, continue or stop work, use your assignment tools". The limit is enforced in code.
 - Queued prompts are claimed with an owner ID and a 30-second lease in a local database. Renewal fails if the owner differs or the lease has passed. This is the closest match to ABB's claim in the six apps, but the unit is a queued prompt in one session, not a task open to many workers.
 - Cloud background jobs carry a `lease_token` through heartbeat and finish calls. If the finish call fails, the code logs a warning at that point. I did not find what happens to the job afterwards.
 
@@ -33,7 +33,15 @@ The desktop app records which session holds a git worktree, who held it last, an
 
 ## Devin
 
-The protocol defines `subagent_started`, `subagent_paused`, `subagent_completed`, `subagentControl` and `numLiveSubagents` under the `cognition.ai` namespace. Pausing is a distinct event, which few of the other systems here have. A 237 MB `devin` executable ships beside the extension. A name search of it returned no coordination terms, so it adds nothing to these findings.
+The app ships a 237 MB `devin` executable that contains the agent runtime. It is the most explicit coordinator design in this group.
+
+- Built-in instructions describe a lead and a sidekick. The lead owns the outcome, planning, review and everything said to the user. The sidekick is a persistent subagent on the same computer that does the hands-on work and remembers earlier handoffs.
+- A handoff blocks by default. The lead may continue only when it has parallel work, and the report is then delivered to it automatically. Cursor's tool gives the opposite default: end the turn and be woken.
+- Checking stays with the lead. It is told to review the sidekick's changes before they land, and to do correctness-critical data work itself because wrong output there looks plausible.
+- `run_subagent` and `read_subagent` are separate tools. A subagent can be resumed from a saved chain of messages. If that chain is missing, a log message says it is "starting fresh", so the run would continue without its earlier context.
+- The extension's protocol has separate started, paused and completed fields, and a count of live subagents.
+
+I found no lease or fence for this work. With one lead and one sidekick there is no rival worker to exclude. The risk moves to the lead, whose loss the static evidence does not explain.
 
 ## ChatGPT
 

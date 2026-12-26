@@ -45,7 +45,7 @@ It also says OTP's supervision trees are a better-engineered answer to the dead 
 ## What this suggests
 
 1. **The lease and fence fill a real gap.** Contract Net relied on a live manager to notice failure. A lease lets the shared record do it. The [fault tests](fault-tests.md) show it working after a worker, a board and a lead were each killed.
-2. **Result quality was dropped along the way.** Of the four designs, only Hearsay-II stores a rating with each result.
+2. **Result quality was dropped along the way.** Of the four designs, Hearsay-II is the only one where I found a rating stored with each result.
 3. **Refusal was dropped too.** A contractor could decline a directed contract and say why. ABB has release and block, but a member claims before it can refuse.
 
 ## Evidence limits

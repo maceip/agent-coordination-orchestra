@@ -51,7 +51,13 @@
       "Resources/app/extensions/windsurf/devin/bin/devin": {
         "size": 237393456,
         "sha256": "14601ede3dad0efc2203676cb8e1ce90bda648520ab48f19c419a419e4409242",
-        "first_byte_offset": {}
+        "first_byte_offset": {
+          "## Sidekick": 155004495,
+          "run_subagent": 154096055,
+          "read_subagent": 154096440,
+          "Blocking dispatch is the default": 155009101,
+          "subagent resume: stored chain head is not in the store": 154096801
+        }
       }
     }
   },
