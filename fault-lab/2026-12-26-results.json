@@ -1,0 +1,300 @@
+{
+  "lease_s": 3,
+  "runs": [
+    {
+      "scenario": "baseline",
+      "run": 1,
+      "seconds": 0.555,
+      "observed": {
+        "effects": 1,
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "baseline",
+      "run": 2,
+      "seconds": 0.545,
+      "observed": {
+        "effects": 1,
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "baseline",
+      "run": 3,
+      "seconds": 0.54,
+      "observed": {
+        "effects": 1,
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "kill_worker",
+      "run": 1,
+      "seconds": 3.539,
+      "observed": {
+        "checkpoint_on_board": true,
+        "checkpoint_reached_successor": false,
+        "effects": 2,
+        "result": "result-from-w2",
+        "takeover_s": 2.678
+      }
+    },
+    {
+      "scenario": "kill_worker",
+      "run": 2,
+      "seconds": 3.533,
+      "observed": {
+        "checkpoint_on_board": true,
+        "checkpoint_reached_successor": false,
+        "effects": 2,
+        "result": "result-from-w2",
+        "takeover_s": 2.68
+      }
+    },
+    {
+      "scenario": "kill_worker",
+      "run": 3,
+      "seconds": 3.519,
+      "observed": {
+        "checkpoint_on_board": true,
+        "checkpoint_reached_successor": false,
+        "effects": 2,
+        "result": "result-from-w2",
+        "takeover_s": 2.671
+      }
+    },
+    {
+      "scenario": "expired_lease_zombie",
+      "run": 1,
+      "seconds": 2.595,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "result_unchanged": true,
+        "zombie_log": "member: lease on t1 expired before done — a successor re-runs it"
+      }
+    },
+    {
+      "scenario": "expired_lease_zombie",
+      "run": 2,
+      "seconds": 2.595,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "result_unchanged": true,
+        "zombie_log": "member: lease on t1 expired before done — a successor re-runs it"
+      }
+    },
+    {
+      "scenario": "expired_lease_zombie",
+      "run": 3,
+      "seconds": 2.595,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "result_unchanged": true,
+        "zombie_log": "member: lease on t1 expired before done — a successor re-runs it"
+      }
+    },
+    {
+      "scenario": "done_reply_lost",
+      "run": 1,
+      "seconds": 0.341,
+      "observed": {
+        "board_state": "done",
+        "effects": 1,
+        "result": "result-from-w1",
+        "worker_log": "member: done t1 failed twice (abb done: Post \"http://127.0.0.1:63434/done\": EOF) — the lease lapse returns it to the pool"
+      }
+    },
+    {
+      "scenario": "done_reply_lost",
+      "run": 2,
+      "seconds": 0.341,
+      "observed": {
+        "board_state": "done",
+        "effects": 1,
+        "result": "result-from-w1",
+        "worker_log": "member: done t1 failed twice (abb done: Post \"http://127.0.0.1:63451/done\": EOF) — the lease lapse returns it to the pool"
+      }
+    },
+    {
+      "scenario": "done_reply_lost",
+      "run": 3,
+      "seconds": 0.343,
+      "observed": {
+        "board_state": "done",
+        "effects": 1,
+        "result": "result-from-w1",
+        "worker_log": "member: done t1 failed twice (abb done: Post \"http://127.0.0.1:63259/done\": EOF) — the lease lapse returns it to the pool"
+      }
+    },
+    {
+      "scenario": "one_renewal_lost",
+      "run": 1,
+      "seconds": 3.338,
+      "observed": {
+        "board_state_after_exit": "claimed",
+        "effects": 2,
+        "healthy_run_cancelled": true,
+        "idle_until_reclaim_s": 2.001,
+        "result": "result-from-w2",
+        "worker_log": "member: lease on t1 lost mid-run (abb renew: Post \"http://127.0.0.1:63260/renew\": EOF) — a successor takes it with the checkpoints"
+      }
+    },
+    {
+      "scenario": "one_renewal_lost",
+      "run": 2,
+      "seconds": 3.327,
+      "observed": {
+        "board_state_after_exit": "claimed",
+        "effects": 2,
+        "healthy_run_cancelled": true,
+        "idle_until_reclaim_s": 1.989,
+        "result": "result-from-w2",
+        "worker_log": "member: lease on t1 lost mid-run (abb renew: Post \"http://127.0.0.1:63368/renew\": EOF) — a successor takes it with the checkpoints"
+      }
+    },
+    {
+      "scenario": "one_renewal_lost",
+      "run": 3,
+      "seconds": 3.338,
+      "observed": {
+        "board_state_after_exit": "claimed",
+        "effects": 2,
+        "healthy_run_cancelled": true,
+        "idle_until_reclaim_s": 2,
+        "result": "result-from-w2",
+        "worker_log": "member: lease on t1 lost mid-run (abb renew: Post \"http://127.0.0.1:63257/renew\": EOF) — a successor takes it with the checkpoints"
+      }
+    },
+    {
+      "scenario": "claim_reply_lost",
+      "run": 1,
+      "seconds": 3.326,
+      "observed": {
+        "delay_s": 2.991,
+        "effects": 1,
+        "events": "task.created task.ready task.claimed task.expired task.ready task.claimed task.noted task.done",
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "claim_reply_lost",
+      "run": 2,
+      "seconds": 3.327,
+      "observed": {
+        "delay_s": 2.991,
+        "effects": 1,
+        "events": "task.created task.ready task.claimed task.expired task.ready task.claimed task.noted task.done",
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "claim_reply_lost",
+      "run": 3,
+      "seconds": 3.323,
+      "observed": {
+        "delay_s": 2.996,
+        "effects": 1,
+        "events": "task.created task.ready task.claimed task.expired task.ready task.claimed task.noted task.done",
+        "result": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "board_killed",
+      "run": 1,
+      "seconds": 3.149,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "task_survived": true,
+        "w1_cancelled": true
+      }
+    },
+    {
+      "scenario": "board_killed",
+      "run": 2,
+      "seconds": 2.805,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "task_survived": true,
+        "w1_cancelled": true
+      }
+    },
+    {
+      "scenario": "board_killed",
+      "run": 3,
+      "seconds": 2.593,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "task_survived": true,
+        "w1_cancelled": true
+      }
+    },
+    {
+      "scenario": "parent_killed",
+      "run": 1,
+      "seconds": 1.074,
+      "observed": {
+        "effects": 1,
+        "first_lead_saw": "",
+        "restarted_lead_read": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "parent_killed",
+      "run": 2,
+      "seconds": 1.074,
+      "observed": {
+        "effects": 1,
+        "first_lead_saw": "",
+        "restarted_lead_read": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "parent_killed",
+      "run": 3,
+      "seconds": 1.074,
+      "observed": {
+        "effects": 1,
+        "first_lead_saw": "",
+        "restarted_lead_read": "result-from-w1"
+      }
+    },
+    {
+      "scenario": "same_identity_twice",
+      "run": 1,
+      "seconds": 9.018,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "stale_log": "member: done t1 failed twice (abb done: stale_fence: t1 was re-claimed under a newer fence; this fence is dead) — the lease lapse returns it to the pool"
+      }
+    },
+    {
+      "scenario": "same_identity_twice",
+      "run": 2,
+      "seconds": 9.018,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "stale_log": "member: done t1 failed twice (abb done: stale_fence: t1 was re-claimed under a newer fence; this fence is dead) — the lease lapse returns it to the pool"
+      }
+    },
+    {
+      "scenario": "same_identity_twice",
+      "run": 3,
+      "seconds": 9.026,
+      "observed": {
+        "effects": 2,
+        "result": "result-from-w2",
+        "stale_log": "member: done t1 failed twice (abb done: stale_fence: t1 was re-claimed under a newer fence; this fence is dead) — the lease lapse returns it to the pool"
+      }
+    }
+  ],
+  "runs_per_scenario": 3
+}

@@ -1,0 +1,137 @@
+{
+  "Cursor": {
+    "version": "3.25.9",
+    "bundle_id": "com.todesktop.230313mzl4w4u92",
+    "files": {
+      "Resources/app/extensions/cursor-agent-host/dist/main.js": {
+        "size": 10657808,
+        "sha256": "b4f73453c153fdf0961782af5cc11905bb8d57ebb90f38fe2b4da084f2b55fe8",
+        "first_byte_offset": {
+          "useProjectCoordinatorPrompting": 2794864,
+          "You should NOT wait for subagents to complete": 4218900,
+          "Conversation action mailbox limit exceeded": 1754958,
+          "stoppedAtForeignLease": 2454188,
+          "subagentsAsSessions": 2158451,
+          "resumeOnlySubagentConfigs": 3971524
+        }
+      },
+      "Resources/app/extensions/cursor-agent-worker/dist/main.js": {
+        "size": 1783534,
+        "sha256": "02aa00b6675ca95b8e42e7f7a692ed5e6da9c8bb8a9d8c7585af0fa632fe968b",
+        "first_byte_offset": {
+          "uses_coordinator_membership": 1514808,
+          "agent.v1.SubagentRunStatus": 539956,
+          "agent.v1.SubagentBackgroundReason": 386422
+        }
+      },
+      "Resources/app/out/vs/workbench/workbench.desktop.main.js": {
+        "size": 40751572,
+        "sha256": "c999d13ea376bb074a6f269abeb4297d302e2ac76aa8b9cdc4af1e5bb199398b",
+        "first_byte_offset": {
+          "bestOfNGroupId": 19648857
+        }
+      }
+    }
+  },
+  "Devin": {
+    "version": "3.17.27",
+    "bundle_id": "com.exafunction.windsurf",
+    "files": {
+      "Resources/app/extensions/windsurf/dist/extension.js": {
+        "size": 6520513,
+        "sha256": "aa210e68066139e0e4d2fcc1df20905c3b490163ab4034fe49d30ee1c7ef81f5",
+        "first_byte_offset": {
+          "cognition.ai/subagent_started": 124114,
+          "cognition.ai/subagent_paused": 124072,
+          "cognition.ai/subagent_completed": 123984,
+          "cognition.ai/numLiveSubagents": 103757,
+          "supportsSubagentControl": 66560
+        }
+      },
+      "Resources/app/extensions/windsurf/devin/bin/devin": {
+        "size": 237393456,
+        "sha256": "14601ede3dad0efc2203676cb8e1ce90bda648520ab48f19c419a419e4409242",
+        "first_byte_offset": {}
+      }
+    }
+  },
+  "MiniMax Code": {
+    "version": "3.1.27",
+    "bundle_id": "com.minimax.agent",
+    "files": {
+      "Resources/app.asar": {
+        "size": 467478328,
+        "sha256": "60388f1216b94fefe324c8d83e73ce1553321d4030615684d2b8a5527007873a",
+        "first_byte_offset": {
+          "coordinatorHiddenToolRefusal": 43402743,
+          "BUNNY_TOOL_NOT_AVAILABLE": 43404072,
+          "DEFAULT_CLAIM_LEASE_MS = 30_000": 87803111,
+          "claimLeaseExpiresAt": 73429407,
+          "lease_token": 41594982,
+          "BACKGROUND_TASK_FINISH_FAILED": 41820452
+        }
+      }
+    }
+  },
+  "Claude": {
+    "version": "20.3715.0",
+    "bundle_id": "com.anthropic.claudefordesktop",
+    "files": {
+      "Resources/app.asar": {
+        "size": 159098615,
+        "sha256": "4a854fb75d639103ba19003643d115068cf3f0732552e474e3dcb2a3a069e887",
+        "first_byte_offset": {
+          "setWorktreeLeasedBy": 21479503,
+          "releaseInterruptedRewrite": 21476760,
+          "adoptUnknownLease": 21563693,
+          "keptDirtyWorktree": 20003862
+        }
+      }
+    }
+  },
+  "ChatGPT": {
+    "version": "26.1218.42203",
+    "bundle_id": "com.openai.codex",
+    "files": {
+      "Resources/app.asar": {
+        "size": 29406247,
+        "sha256": "570cb30a72896ff474fc12611ad51dbea549ceeed23e26ccd1a69ce8877bd067",
+        "first_byte_offset": {
+          "multi_agent_v2": 2749785,
+          "subAgentThreadSpawn": 1541808,
+          "handoff_thread": 432623
+        }
+      },
+      "Resources/codex-cli/codex-package.json": {
+        "size": 208,
+        "sha256": "6957b42f5f4591725b94fc5ae0fc028540655e30150217e1151ff9297c2f863e",
+        "first_byte_offset": {
+          "0.180.0-alpha.5": 38
+        }
+      },
+      "Frameworks/Codex Framework.framework/Versions/Current/Codex Framework": {
+        "size": 283691072,
+        "sha256": "39f4cd87c973904023801fa6eed6d138bb3ba4e2019aa6167b26d605b3289560",
+        "first_byte_offset": {
+          "electron.asar": 247890464,
+          "ELECTRON_RUN_AS_NODE": 247850849
+        }
+      }
+    }
+  },
+  "Gemini": {
+    "version": "1.116.5.889",
+    "bundle_id": "com.google.GeminiMacOS",
+    "files": {
+      "MacOS/Gemini": {
+        "size": 198893856,
+        "sha256": "8e7c6a996655b14c3d5f63bf2e4e16fdbb5e4c4c52fb7d47cc7394e04239d80d",
+        "first_byte_offset": {
+          "LAMDARemyProcessingState_SubagentUpdate": 141488543,
+          "_subagentConversationID": 137394128,
+          "enable_remy_subagent_thoughts": 137747145
+        }
+      }
+    }
+  }
+}
