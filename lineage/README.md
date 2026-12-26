@@ -49,4 +49,6 @@ rm ~/Library/LaunchAgents/com.agent-orchestration.lineage.plist
 
 New links in the tree are not added automatically. An update can show that code changed, but where an idea came from needs a person to judge. Each link in [tree.json](tree.json) states its evidence. `lineage/lineage verify` confirms that evidence found in an installed file is still there.
 
+[update-prompt.md](update-prompt.md) is a prompt for an agent that does this judging: it explains new builds, adds links that have evidence and writes the log entry.
+
 To add an older build by hand, use `lineage/lineage add PRODUCT VERSION FILE DATE`, oldest first and before any newer build is recorded.
