@@ -4,11 +4,18 @@
 <body>
 <header>
   <h1>Family tree</h1>
-  <p>Where each agent system came from, and how its orchestration changes between builds.</p>
+  <div id="find"><input id="search" type="search" placeholder="Find a system" aria-label="Find a system" autocomplete="off"><div id="results" hidden></div></div>
   <nav><a href="Agent%20Orbit.html">Agent Orbit</a><button id="recent">Recent changes</button></nav>
 </header>
 <main>
-  <section id="tree" aria-label="Family tree" tabindex="0"><div id="canvas"><svg aria-hidden="true"></svg></div></section>
+  <section id="tree" aria-label="Family tree">
+    <div id="canvas"><svg aria-hidden="true"></svg></div>
+    <button id="whole" class="float" hidden>Show the whole tree</button>
+    <div id="tools" class="float">
+      <button id="open">Expand all</button><button id="fold">Collapse all</button>
+      <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+    </div>
+  </section>
   <aside id="panel" aria-live="polite"></aside>
 </main>
 <footer id="legend"></footer>

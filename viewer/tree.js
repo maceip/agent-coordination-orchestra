@@ -5,34 +5,35 @@ import reports from 'virtual:reports'
 
 const $=s=>document.querySelector(s)
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
-const W=212,H=58,GX=88,GY=70
+const W=216,H=58,GX=104,GY=74,LANE=14
 const byId=Object.fromEntries(tree.nodes.map(n=>[n.id,n]))
-const canvas=$('#canvas'),panel=$('#panel'),buttons={},paths=[]
+const view=$('#tree'),canvas=$('#canvas'),panel=$('#panel'),buttons={},twigs={}
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
 const count=(n,one,many=one+'s')=>n.toLocaleString('en-US')+' '+(n===1?one:many)
-const at=n=>[n.col*(W+GX),n.row*GY]
 const historyOf=n=>n.target?builds[n.target]??[]:[]
-
-canvas.style.cssText=`width:${Math.max(...tree.nodes.map(n=>at(n)[0]))+W}px;height:${Math.max(...tree.nodes.map(n=>at(n)[1]))+H}px;--w:${W}px;--h:${H}px`
 const line=(d,kind)=>{
   const p=document.createElementNS('http://www.w3.org/2000/svg','path')
   p.setAttribute('d',d);p.setAttribute('class',kind);return p
 }
-for(const l of tree.links){
-  const [x1,y1]=at(byId[l.from]),[x2,y2]=at(byId[l.to])
-  // Neighbours in one column join top to bottom. All others run left to right.
-  const d=x1===x2?`M${x1+W/2} ${y1+(y2>y1?H:0)}V${y2+(y2>y1?0:H)}`
-    :`M${x1+W} ${y1+H/2}C${x1+W+GX*.55} ${y1+H/2} ${x2-GX*.55} ${y2+H/2} ${x2} ${y2+H/2}`
-  const p=line(d,l.kind);paths.push([l,p]);canvas.firstElementChild.append(p)
-}
+const folded=new Set()
+let chosen=null,only=null,place={},size=[0,0],shown=[],paths=[]
+let zoom=1,panX=0,panY=0
+
+canvas.style.cssText=`--w:${W}px;--h:${H}px`
 for(const n of [...tree.nodes].sort((a,b)=>a.col-b.col||a.row-b.row)){
   const b=make('button',{className:'node'},make('b',{textContent:n.name}))
   const last=historyOf(n).at(-1),note=last?last.version:n.when
   if(note)b.append(make('span',{textContent:note}))
-  const [x,y]=at(n)
-  b.style.left=x+'px';b.style.top=y+'px';b.dataset.id=n.id
-  b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?null:n.id)
+  b.dataset.id=n.id
+  b.onclick=()=>pick(chosen===n.id?null:n.id)
+  b.onfocus=()=>{if(b.matches(':focus-visible'))bring(n.id)}
   buttons[n.id]=b;canvas.append(b)
+  if(tree.links.some(l=>l.from===n.id)){
+    const t=make('button',{className:'twig'})
+    t.dataset.fold=n.id
+    t.onclick=()=>{folded.has(n.id)?folded.delete(n.id):folded.add(n.id);draw()}
+    twigs[n.id]=t;canvas.append(t)
+  }
 }
 
 // Everything the chosen system descends from, and everything descended from it.
@@ -50,12 +51,146 @@ function family(id){
   }
   return {nodes,links}
 }
-function pick(id,scroll){
-  const f=id?family(id):{nodes:new Set,links:new Set}
-  canvas.classList.toggle('picked',!!id)
-  for(const [k,b] of Object.entries(buttons)){b.classList.toggle('on',f.nodes.has(k));b.setAttribute('aria-pressed',k===id)}
+// A system stays in view while at least one of its parents is open.
+function visible(){
+  const within=only?family(only):{nodes:new Set(tree.nodes.map(n=>n.id)),links:new Set(tree.links)}
+  const nodes=new Set
+  for(const n of [...tree.nodes].sort((a,b)=>a.col-b.col)){
+    if(!within.nodes.has(n.id))continue
+    const up=[...within.links].filter(l=>l.to===n.id)
+    if(!up.length||up.some(l=>nodes.has(l.from)&&!folded.has(l.from)))nodes.add(n.id)
+  }
+  return {nodes,links:[...within.links].filter(l=>nodes.has(l.from)&&nodes.has(l.to)&&!folded.has(l.from)),all:[...within.links]}
+}
+// Close the gaps left by hidden systems, keeping the order and one row of space.
+function arrange(ids){
+  const list=[...ids].map(id=>byId[id]).sort((a,b)=>a.row-b.row),left=Math.min(...list.map(n=>n.col))
+  const full=list.length===tree.nodes.length,used={},pos={}
+  let row=0,before=list[0].row
+  for(const r of [...new Set(list.map(n=>n.row))]){
+    const here=list.filter(n=>n.row===r)
+    row=full?r:Math.max(row+Math.min(r-before,.5),...here.map(n=>(used[n.col]??-1)+1))
+    for(const n of here){pos[n.id]=[(n.col-left)*(W+GX),row*GY];used[n.col]=row}
+    before=r
+  }
+  return pos
+}
+// Right-angled connectors. Links of one kind from one system share a trunk, and
+// trunks that would run over each other get their own lane between the columns.
+function connect(links){
+  const mid=id=>place[id][1],groups={}
+  for(const l of links)(groups[l.from+' '+l.kind]??=[]).push(l)
+  const trunks=Object.values(groups).map(g=>({g,from:g[0].from,x:place[g[0].from][0]+W,aim:g.reduce((s,l)=>s+mid(l.to),0)/g.length}))
+  const port=(id,list,item)=>place[id][1]+H*(list.indexOf(item)+1)/(list.length+1)
+  const lanes={}
+  for(const t of trunks){
+    const mine=trunks.filter(o=>o.from===t.from).sort((a,b)=>a.aim-b.aim)
+    t.y=port(t.from,mine,t)
+    t.ends=t.g.map(l=>[l,port(l.to,links.filter(o=>o.to===l.to).sort((a,b)=>mid(a.from)-mid(b.from)),l)])
+    t.low=Math.min(t.y,...t.ends.map(e=>e[1]));t.high=Math.max(t.y,...t.ends.map(e=>e[1]))
+  }
+  for(const t of trunks.sort((a,b)=>(a.high-a.low)-(b.high-b.low))){
+    const rows=lanes[t.x]??=[]
+    let i=0;while(rows[i]?.some(o=>o.low<t.high+10&&o.high>t.low-10))i++
+    ;(rows[i]??=[]).push(t);t.lane=i
+  }
+  return trunks.flatMap(t=>t.ends.map(([l,y])=>{
+    const x=t.x+GX-24-t.lane*LANE,end=t.x+GX,r=Math.min(9,Math.abs(y-t.y)/2),s=Math.sign(y-t.y)
+    const d=r<1?`M${t.x} ${t.y}H${end}`:`M${t.x} ${t.y}H${x-r}Q${x} ${t.y} ${x} ${t.y+s*r}V${y-s*r}Q${x} ${y} ${x+r} ${y}H${end}`
+    return [l,line(d,l.kind)]
+  }))
+}
+function draw(){
+  const v=visible()
+  shown=[...v.nodes];place=arrange(v.nodes)
+  size=[Math.max(...shown.map(id=>place[id][0]))+W,Math.max(...shown.map(id=>place[id][1]))+H]
+  canvas.style.width=size[0]+'px';canvas.style.height=size[1]+'px'
+  for(const [id,b] of Object.entries(buttons)){
+    b.hidden=!v.nodes.has(id)
+    if(!b.hidden){b.style.left=place[id][0]+'px';b.style.top=place[id][1]+'px'}
+    const t=twigs[id];if(!t)continue
+    t.hidden=b.hidden||!v.all.some(l=>l.from===id)
+    if(t.hidden)continue
+    t.style.left=place[id][0]+W-12+'px';t.style.top=place[id][1]+H/2-12+'px'
+    t.setAttribute('aria-expanded',!folded.has(id))
+    t.setAttribute('aria-label',(folded.has(id)?'Show':'Hide')+' what '+byId[id].name+' leads to')
+  }
+  paths=connect(v.links)
+  canvas.firstElementChild.replaceChildren(...paths.map(p=>p[1]))
+  $('#whole').hidden=!only
+  mark()
+}
+function mark(){
+  const f=chosen?family(chosen):{nodes:new Set,links:new Set}
+  canvas.classList.toggle('picked',!!chosen)
+  for(const [id,b] of Object.entries(buttons)){b.classList.toggle('on',f.nodes.has(id));b.setAttribute('aria-pressed',id===chosen)}
   for(const [l,p] of paths)p.classList.toggle('on',f.links.has(l))
-  if(id){describe(byId[id]);if(scroll)buttons[id].scrollIntoView({block:'nearest',inline:'nearest'})}else recent()
+}
+
+// Pan and zoom.
+const move=()=>{
+  // Keep some of the tree in view however far it is dragged.
+  panX=Math.min(view.clientWidth-80,Math.max(80-size[0]*zoom,panX))
+  panY=Math.min(view.clientHeight-80,Math.max(80-size[1]*zoom,panY))
+  canvas.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`
+}
+function scale(by,x=view.clientWidth/2,y=view.clientHeight/2){
+  const next=Math.min(2,Math.max(.2,zoom*by))
+  panX=x-(x-panX)*next/zoom;panY=y-(y-panY)*next/zoom;zoom=next;move()
+}
+function fit(least=.2){
+  const top=only?72:24,w=view.clientWidth-48,h=view.clientHeight-top-72
+  zoom=Math.max(least,Math.min(1,w/size[0],h/size[1]))
+  panX=Math.max(24,(view.clientWidth-size[0]*zoom)/2);panY=Math.max(top,top+(h-size[1]*zoom)/2);move()
+}
+function bring(id){
+  const [x,y]=place[id],l=x*zoom+panX,t=y*zoom+panY
+  panX+=Math.max(0,24-l)-Math.max(0,l+(W+16)*zoom-view.clientWidth+24)
+  panY+=Math.max(0,24-t)-Math.max(0,t+H*zoom-view.clientHeight+84);move()
+}
+view.addEventListener('wheel',e=>{
+  e.preventDefault()
+  const box=view.getBoundingClientRect()
+  if(e.ctrlKey||e.metaKey)scale(Math.exp(-e.deltaY*.01),e.clientX-box.left,e.clientY-box.top)
+  else{panX-=e.deltaX;panY-=e.deltaY;move()}
+},{passive:false})
+const fingers=new Map();let dragged=false
+view.addEventListener('pointerdown',e=>{
+  if(!fingers.size)dragged=false
+  if(e.target.closest('.float')||e.button)return
+  fingers.set(e.pointerId,[e.clientX,e.clientY])
+})
+addEventListener('pointermove',e=>{
+  const was=fingers.get(e.pointerId);if(!was)return
+  const dx=e.clientX-was[0],dy=e.clientY-was[1]
+  if(!dragged&&Math.hypot(dx,dy)<5)return
+  dragged=true;view.classList.add('drag')
+  const other=[...fingers].find(([k])=>k!==e.pointerId)?.[1]
+  if(other){
+    const box=view.getBoundingClientRect(),far=p=>Math.hypot(p[0]-other[0],p[1]-other[1])
+    scale(far([e.clientX,e.clientY])/Math.max(1,far(was)),other[0]-box.left,other[1]-box.top)
+  }else{panX+=dx;panY+=dy;move()}
+  fingers.set(e.pointerId,[e.clientX,e.clientY])
+})
+for(const type of ['pointerup','pointercancel'])addEventListener(type,e=>{fingers.delete(e.pointerId);if(!fingers.size)view.classList.remove('drag')})
+// The click that ends a drag must not also choose a system.
+view.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();e.preventDefault()}dragged=false},true)
+$('#in').onclick=()=>scale(1.25)
+$('#out').onclick=()=>scale(.8)
+$('#fit').onclick=()=>fit()
+$('#open').onclick=()=>{folded.clear();draw();fit()}
+$('#fold').onclick=()=>{Object.keys(twigs).forEach(id=>folded.add(id));draw();fit()}
+$('#whole').onclick=()=>show(null)
+function show(id){only=id;folded.clear();draw();fit(id?.2:.8);if(chosen){describe(byId[chosen]);bring(chosen)}}
+
+function pick(id,reach){
+  chosen=id
+  if(id&&!shown.includes(id)){
+    // Leave a family that lacks this system, and open any branch that hides it.
+    if(only&&!family(only).nodes.has(id))only=null
+    folded.clear();draw()
+  }else mark()
+  if(id){describe(byId[id]);if(reach)bring(id)}else recent()
   panel.scrollTop=0
 }
 const go=id=>make('button',{textContent:byId[id].name,onclick:()=>pick(id,true)})
@@ -95,6 +230,8 @@ function buildEntry(c,withName){
 function describe(n){
   panel.replaceChildren(make('h2',{textContent:n.name}),make('p',{textContent:n.text}))
   if(reports[n.study])panel.append(make('button',{className:'act',id:'study',textContent:'Read the study',onclick:()=>read(n.study)}))
+  if(tree.links.some(l=>l.from===n.id||l.to===n.id)&&only!==n.id)
+    panel.append(make('button',{className:'act',id:'focus',textContent:'Show only its family',onclick:()=>show(n.id)}))
   relations('Comes from',tree.links.filter(l=>l.to===n.id),'from')
   relations('Leads to',tree.links.filter(l=>l.from===n.id),'to')
   const h=historyOf(n)
@@ -121,9 +258,36 @@ function read(file){
 }
 $('#close').onclick=()=>reader.close()
 $('#recent').onclick=()=>pick(null)
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!reader.open)pick(null)})
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!reader.open){if(only)show(null);pick(null)}})
+
+const search=$('#search'),results=$('#results')
+let at=0
+function look(){
+  const q=search.value.trim().toLowerCase()
+  results.hidden=!q;at=0
+  if(!q)return
+  const named=tree.nodes.filter(n=>n.name.toLowerCase().includes(q))
+  const found=[...named,...tree.nodes.filter(n=>!named.includes(n)&&n.text.toLowerCase().includes(q))]
+  results.replaceChildren(...found.map(n=>make('button',{textContent:n.name,onclick:()=>{search.value='';look();pick(n.id,true)}})))
+  if(!found.length)results.append(make('p',{textContent:'No system found.'}))
+  results.firstElementChild.classList.add('at')
+}
+search.oninput=look
+search.onkeydown=e=>{
+  const all=[...results.querySelectorAll('button')]
+  if(e.key==='Escape'){e.stopPropagation();search.value='';look()}
+  if(results.hidden||!all.length)return
+  if(e.key==='Enter')all[at].click()
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();all[at].classList.remove('at')
+    at=(at+(e.key==='ArrowDown'?1:all.length-1))%all.length
+    all[at].classList.add('at');all[at].scrollIntoView({block:'nearest'})
+  }
+}
+addEventListener('pointerdown',e=>{if(!e.target.closest('#find'))results.hidden=true})
 for(const [kind,label] of Object.entries(tree.relations)){
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg')
   s.append(line('M0 4H38',kind));$('#legend').append(make('span',{},s,label))
 }
-pick(null)
+draw();fit(.8);recent()
+addEventListener('resize',()=>fit(.8))

@@ -62,3 +62,7 @@ Eight studies were added. Earlier reports and the December 25 snapshot are uncha
 - The first topic rules filed unrelated files, such as `code_fence.rs`, under ownership. The rules were corrected and every build was recorded again before publication here.
 - Rehearsals in a throwaway clone covered a new build, a repeat, a failed page rebuild, unrelated staged work and two runs at once. They found two faults, both fixed: the page did not rebuild from another folder, and the commit step tried to add an ignored file.
 - A daily job, `com.agent-orchestration.lineage`, was installed on this Mac. Earlier reports were not edited.
+
+## 2026-12-26 · 09 · Family tree layout
+
+The tree page was reworked after looking at the tree view in [TreeMonk](https://treemonk.eu/de/), a genealogy program. It now has a light and a dark scheme that follow the system, stepped connectors, search, pan and zoom, branches that fold, and a view of one family alone. The design was rebuilt here; no TreeMonk code or images were used. The systems, links and evidence are unchanged.

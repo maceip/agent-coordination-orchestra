@@ -20,22 +20,48 @@ try{
   assert.equal(await page.locator('#legend span').count(),Object.keys(tree.relations).length)
   assert.equal(await page.locator('#panel .build').count(),new Set(changes.map(c=>c.product)).size)
 
-  // No box may overlap another, hide its own text or have an unrelated line drawn through it.
-  assert.deepEqual(await page.evaluate(links=>{
-    const bad=[],nodes=[...document.querySelectorAll('.node')],box=nodes.map(n=>n.getBoundingClientRect())
+  // No box may overlap another, hide its own text or have an unrelated line drawn
+  // through it, and lines from different systems may not run along each other.
+  const layout=()=>page.evaluate(links=>{
+    const bad=[],nodes=[...document.querySelectorAll('.node')].filter(n=>!n.hidden)
+    const box=nodes.map(n=>({left:n.offsetLeft,top:n.offsetTop,right:n.offsetLeft+n.offsetWidth,bottom:n.offsetTop+n.offsetHeight}))
     nodes.forEach((n,i)=>{
       if(n.scrollHeight>n.clientHeight||n.scrollWidth>n.clientWidth)bad.push('text cut off: '+n.dataset.id)
       box.slice(i+1).forEach((b,j)=>{const a=box[i];if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)bad.push('overlap: '+n.dataset.id+' '+nodes[i+j+1].dataset.id)})
     })
-    const o=document.querySelector('#canvas').getBoundingClientRect()
-    document.querySelectorAll('#canvas path').forEach((p,k)=>{
-      for(let t=0;t<=80;t++){
-        const q=p.getPointAtLength(p.getTotalLength()*t/80),x=q.x+o.left,y=q.y+o.top
-        nodes.forEach((n,i)=>{const a=box[i];if(![links[k].from,links[k].to].includes(n.dataset.id)&&x>a.left&&x<a.right&&y>a.top&&y<a.bottom)bad.push(links[k].from+' to '+links[k].to+' crosses '+n.dataset.id)})
+    const taken={}
+    for(const p of document.querySelectorAll('#canvas path')){
+      const L=p.getTotalLength(),p0=p.getPointAtLength(0),p1=p.getPointAtLength(L)
+      const near=(q,side)=>nodes.filter((n,i)=>Math.abs(box[i][side]-q.x)<2&&q.y>box[i].top&&q.y<box[i].bottom).map(n=>n.dataset.id)
+      const from=near(p0,'right')[0],to=near(p1,'left')[0]
+      const link=links.find(l=>l.from===from&&l.to===to&&p.classList.contains(l.kind))
+      if(!link){bad.push('line joins nothing: '+from+' '+to);continue}
+      const mine={}
+      for(let t=0;t<=L;t+=2){
+        const q=p.getPointAtLength(t)
+        nodes.forEach((n,i)=>{const a=box[i];if(![from,to].includes(n.dataset.id)&&q.x>a.left&&q.x<a.right&&q.y>a.top&&q.y<a.bottom)bad.push(from+' to '+to+' crosses '+n.dataset.id)})
+        mine[Math.round(q.x/4)+','+Math.round(q.y/4)]=1
       }
-    })
+      const trunk=from+' '+link.kind
+      for(const o in taken)if(o!==trunk&&Object.keys(mine).filter(k=>taken[o][k]).length>6)bad.push(trunk+' runs along '+o)
+      Object.assign(taken[trunk]??={},mine)
+    }
     return [...new Set(bad)]
-  },tree.links),[])
+  },tree.links)
+  const seen=()=>page.locator('.node:visible').evaluateAll(a=>a.map(x=>x.dataset.id).sort())
+  const inside=id=>page.evaluate(id=>{
+    const a=document.querySelector(`[data-id="${id}"]`).getBoundingClientRect(),b=document.querySelector('#tree').getBoundingClientRect()
+    return a.left>=b.left&&a.right<=b.right&&a.top>=b.top&&a.bottom<=b.bottom
+  },id)
+  const kinOf=id=>{
+    const kin=new Set([id])
+    for(const [near,far] of [['to','from'],['from','to']])for(let q=[id];q.length;){const x=q.pop();for(const l of tree.links)if(l[near]===x){kin.add(l[far]);q.push(l[far])}}
+    return [...kin].sort()
+  }
+  const everyone=tree.nodes.map(n=>n.id).sort()
+  assert.deepEqual(await layout(),[])
+  await page.click('#fit')
+  for(const id of everyone)assert(await inside(id),id+' is outside after Fit')
 
   for(const n of tree.nodes){
     await page.click(`[data-id="${n.id}"]`)
@@ -47,9 +73,18 @@ try{
     for(const l of near)assert(text.includes(l.why))
     assert.deepEqual(await page.locator('#panel li a').evaluateAll(a=>a.map(x=>x.getAttribute('href')).sort()),near.filter(l=>l.url).map(l=>l.url).sort())
     // Every ancestor is lit, and nothing outside the family is.
-    const kin=new Set([n.id])
-    for(const [near,far] of [['to','from'],['from','to']])for(let q=[n.id];q.length;){const x=q.pop();for(const l of tree.links)if(l[near]===x){kin.add(l[far]);q.push(l[far])}}
-    assert.deepEqual((await page.locator('.node.on').evaluateAll(a=>a.map(x=>x.dataset.id))).sort(),[...kin].sort())
+    assert.deepEqual((await page.locator('.node.on').evaluateAll(a=>a.map(x=>x.dataset.id))).sort(),kinOf(n.id))
+    if(near.length){
+      await page.click('#focus')
+      assert.deepEqual(await seen(),kinOf(n.id))
+      assert.deepEqual(await layout(),[],'family of '+n.id)
+      assert(await inside(n.id))
+      assert.equal(await page.locator('#focus').count(),0)
+      await page.click('#whole')
+      assert(await page.locator('#whole').isHidden())
+      assert.deepEqual(await seen(),everyone)
+      await page.click('#fit')
+    }else assert.equal(await page.locator('#focus').count(),0)
     await page.click('#study')
     const title=readFileSync('../'+n.study,'utf8').match(/^# (.+)/m)[1]
     assert.equal(await page.textContent('#reader h2'),title)
@@ -76,6 +111,76 @@ try{
     await page.locator('#panel li>button',{hasText:name(l.to)}).first().click()
     assert((await page.textContent('#panel h2')).startsWith(name(l.to)))
   }
+  // Folding one system hides only what no open system still leads to.
+  const parents=[...new Set(tree.links.map(l=>l.from))]
+  for(const id of parents){
+    await page.click('#fit')
+    const twig=page.locator(`[data-fold="${id}"]`),keep=new Set()
+    for(const n of [...tree.nodes].sort((a,b)=>a.col-b.col)){
+      const up=tree.links.filter(l=>l.to===n.id)
+      if(!up.length||up.some(l=>l.from!==id&&keep.has(l.from)))keep.add(n.id)
+    }
+    await twig.click()
+    assert.equal(await twig.getAttribute('aria-expanded'),'false')
+    assert.deepEqual(await seen(),[...keep].sort(),'folding '+id)
+    assert.deepEqual(await layout(),[],'folding '+id)
+    await twig.click()
+    assert.deepEqual(await seen(),everyone)
+  }
+  await page.click('#fold')
+  assert.deepEqual(await seen(),everyone.filter(id=>!tree.links.some(l=>l.to===id)))
+  assert.deepEqual(await layout(),[])
+  // Search opens whatever hides the system it finds.
+  await page.fill('#search','qwen');await page.keyboard.press('Enter')
+  assert.equal(await page.textContent('#panel h2'),'Qwen Code')
+  assert(await inside('qwen'))
+  await page.click('#fold');await page.click('#open')
+  assert.deepEqual(await seen(),everyone)
+
+  for(const n of tree.nodes){
+    await page.fill('#search',n.name)
+    assert.equal(await page.locator('#results button').first().textContent(),tree.nodes.find(x=>x.name.toLowerCase().includes(n.name.toLowerCase())).name)
+    await page.locator('#results button',{hasText:n.name}).first().click()
+    assert(await page.locator('#results').isHidden())
+    assert.equal(await page.inputValue('#search'),'')
+  }
+  await page.fill('#search','lease')
+  const hits=await page.locator('#results button').allTextContents()
+  assert(hits.length>2&&hits.every(h=>{const n=tree.nodes.find(x=>x.name===h);return (n.name+n.text).toLowerCase().includes('lease')}))
+  await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter')
+  assert.equal(await page.textContent('#panel h2'),hits[1])
+  await page.fill('#search','zzzz')
+  assert.equal(await page.textContent('#results'),'No system found.')
+  await page.keyboard.press('Enter');await page.keyboard.press('Escape')
+  assert(await page.locator('#results').isHidden())
+
+  // Zoom, pan and drag.
+  const where=()=>page.evaluate(()=>{const m=new DOMMatrix(getComputedStyle(document.querySelector('#canvas')).transform);return {z:m.a,x:m.e,y:m.f}})
+  await page.click('#fit');let was=await where()
+  await page.click('#in');assert((await where()).z>was.z)
+  await page.click('#out');assert(Math.abs((await where()).z-was.z)<1e-6)
+  await page.mouse.move(300,300)
+  await page.mouse.wheel(30,40);let now=await where()
+  assert.deepEqual([Math.round(now.x-was.x),Math.round(now.y-was.y),now.z],[-30,-40,was.z])
+  await page.keyboard.down('Control');await page.mouse.wheel(0,-60);await page.keyboard.up('Control')
+  assert((await where()).z>now.z)
+  await page.click('#fit')
+  const title=await page.textContent('#panel h2')
+  const card=await page.locator('[data-id=cursor]').boundingBox();was=await where()
+  await page.mouse.move(card.x+20,card.y+10);await page.mouse.down();await page.mouse.move(card.x+80,card.y+60,{steps:4});await page.mouse.up()
+  now=await where()
+  assert(Math.abs(now.x-was.x-60)<1&&Math.abs(now.y-was.y-50)<1)
+  assert.equal(await page.textContent('#panel h2'),title,'a drag chose a system')
+  // A drag that ends outside the tree must not swallow the next click.
+  await page.mouse.move(400,700);await page.mouse.down();await page.mouse.move(1300,500,{steps:4});await page.mouse.up()
+  await page.click('#fit');assert(Math.abs((await where()).x-was.x)<1)
+  await page.locator('[data-id=cursor]').click();assert.equal(await page.textContent('#panel h2'),'Cursor')
+  for(let i=0;i<20;i++)await page.mouse.wheel(900,900)
+  await page.focus('#search');for(let i=0;i<4;i++)await page.keyboard.press('Tab')
+  const tabbed=await page.evaluate(()=>document.activeElement.dataset.id??'')
+  if(tabbed)assert(await inside(tabbed),'a card reached by keyboard is out of view')
+  await page.click('#fit')
+
   await page.keyboard.press('Escape')
   assert.equal(await page.textContent('#panel h2'),'Recent changes')
   await page.click('[data-id=codex]');await page.click('[data-id=codex]')
@@ -87,11 +192,25 @@ try{
   for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[360,740]]){
     await page.setViewportSize({width,height})
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflows at '+width)
+    await page.click('#fit')
     await page.click('[data-id=gg]')
     if(await page.locator('[data-id=gg][aria-pressed=false]').count())await page.click('[data-id=gg]')
     assert(await page.locator('#panel h2').isVisible())
+    assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight),'page scrolls at '+width)
+    await page.click('#focus');assert(await inside('gg'));await page.click('#whole');assert(await inside('gg'))
+    await page.fill('#search','codex');assert(await page.locator('#results').isVisible());await page.keyboard.press('Escape')
   }
   await page.setViewportSize({width:1440,height:900})
+  // Text must stay readable in both colour schemes.
+  for(const colorScheme of ['light','dark']){
+    await page.emulateMedia({colorScheme})
+    assert.deepEqual(await page.evaluate(()=>{
+      const lum=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+      const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(!/, 0\)$/.test(c))return c}return 'rgb(255,255,255)'}
+      return [...document.querySelectorAll('.node b,.node span,#panel *,header *,footer span,#tools button')].filter(e=>e.offsetParent&&e.textContent.trim()&&[...e.childNodes].some(n=>n.nodeType===3)).map(e=>{
+        const a=lum(getComputedStyle(e).color),b=lum(bg(e));return [e.textContent.slice(0,30),(Math.max(a,b)+.05)/(Math.min(a,b)+.05)]}).filter(x=>x[1]<4.5)
+    }),[],colorScheme)
+  }
   await page.click('nav a')
   assert.match(await page.title(),/^Agent Orbit/)
   await page.click('nav a')
