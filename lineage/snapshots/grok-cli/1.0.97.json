@@ -1,0 +1,772 @@
+{
+ "product": "grok-cli",
+ "version": "1.0.97",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "0b42371fb80db63b310a90cfef4ddcdab960dcaaae8ee6a7d23e7d18e190ecd1",
+ "functions": 307870,
+ "areas": {
+  "Messages and boards": {
+   "units": 4,
+   "functions": 10,
+   "instructions": 81217
+  },
+  "Ownership": {
+   "units": 8,
+   "functions": 46,
+   "instructions": 26083
+  },
+  "Resuming and saved state": {
+   "units": 13,
+   "functions": 113,
+   "instructions": 207421
+  },
+  "Starting and stopping agents": {
+   "units": 18,
+   "functions": 99,
+   "instructions": 223189
+  },
+  "Workers and background tasks": {
+   "units": 15,
+   "functions": 68,
+   "instructions": 56813
+  },
+  "Workflows and goals": {
+   "units": 24,
+   "functions": 166,
+   "instructions": 269800
+  }
+ },
+ "units": {
+  "crates/codegen/xai-chat-state/src/compaction_utils.rs": [
+   "9dfdb62ee1:867",
+   "d62f90b0ee:242"
+  ],
+  "crates/codegen/xai-compaction-transcript/src/lib.rs": [
+   "1f7b8b4ca6:38",
+   "1f7b8b4ca6:38",
+   "6871caf669:38",
+   "6871caf669:38",
+   "f17837e2fc:38",
+   "f17837e2fc:38"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/actor.rs": [
+   "52e89d14a7:328",
+   "7bd53b5de2:31",
+   "7f2e0c6fd1:4151",
+   "8435bdc8fc:380",
+   "919f6b45c4:694",
+   "d91b91aa45:564",
+   "f606b5471d:533"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/clone.rs": [
+   "267dc0da6f:195",
+   "4961fb3dd6:238",
+   "4ef9041eee:3597",
+   "507785763b:202",
+   "50d46456fe:164",
+   "5cc31b09a6:1909",
+   "6bb817eff2:500",
+   "6c7ca0d82a:149",
+   "81b525b566:150",
+   "8df5c46f1d:188",
+   "935a5bfc81:706",
+   "952ec19229:149",
+   "98001211c2:286",
+   "c687da4e88:999"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/env_overlay.rs": [
+   "05deab80a4:1896"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/lifecycle.rs": [
+   "1731e19271:248",
+   "4ef9041eee:3597",
+   "5cc31b09a6:1909",
+   "7203065714:178",
+   "c6de0d4733:1190",
+   "fd4124d586:269"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/mod.rs": [
+   "20e20cda45:760",
+   "63fdb3535b:222",
+   "c6de0d4733:1190"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/registry.rs": [
+   "14dffb9faf:296",
+   "1731e19271:248",
+   "4ef9041eee:3597",
+   "6a47f67598:286",
+   "7203065714:178",
+   "bdd8f7393f:445",
+   "c6de0d4733:1190",
+   "cb70ab2cfe:177",
+   "fd4124d586:269",
+   "fd77cc44b4:114"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/session_hooks.rs": [
+   "0e43da09a2:184",
+   "39a6b96834:148",
+   "3d21ac5ff8:64",
+   "4830b92e82:73",
+   "50e25e8523:55",
+   "6ee65da2f5:108",
+   "8bf2c9eb78:967",
+   "9f535b195d:95",
+   "f568bc7d4c:1041",
+   "f80cf3853a:847"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/worktree.rs": [
+   "3448c88ec3:12",
+   "527f3d9178:23",
+   "5cc31b09a6:1909",
+   "b775358d42:272",
+   "c6de0d4733:1190"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/extensibility/subagents.rs": [
+   "2899ef9ab0:1432"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/metrics.rs": [
+   "069c280adf:100",
+   "07e71dd167:100",
+   "3988ea2542:122",
+   "5c37ec58ab:100",
+   "66b1df7e31:148",
+   "8893e56a23:122",
+   "9591dabd93:100",
+   "ee12c3dc93:100"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/paths.rs": [
+   "fb400bd841:400"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/redact.rs": [
+   "0aee0fa909:148",
+   "2e15253f76:242",
+   "38e0fc1b0f:558",
+   "423ce3400c:80",
+   "4593d1058b:1145",
+   "4bde883f56:601",
+   "6ce75e7653:729",
+   "8403002db3:115",
+   "d14d1c9630:794",
+   "d14d1c9630:794",
+   "d67e156e23:926",
+   "daa92ec959:147",
+   "ec661af84b:238",
+   "f52fac16b1:162"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/repo_url.rs": [
+   "0f471cfe60:160",
+   "6bb817eff2:500",
+   "e02961c338:110",
+   "ef51201c12:234"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/cursor_worker_cmd.rs": [
+   "17b0ff0105:12432",
+   "3cc5f5e286:265",
+   "67cfda7cf1:156",
+   "70206ddacd:451",
+   "76269ec043:4470",
+   "952aa04eb8:512",
+   "97e19cb512:1582"
+  ],
+  "crates/codegen/xai-grok-pager/src/acp/spawn.rs": [
+   "5caecad072:188"
+  ],
+  "crates/codegen/xai-grok-pager/src/acp/subagent_label_registry.rs": [
+   "076e9da238:21",
+   "0b0749a510:13",
+   "33b46b1b95:100"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/agent_view/subagent_composer.rs": [
+   "a04c87fe68:117"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/dispatch/task_result.rs": [
+   "1b3caa6a60:42",
+   "6fda24c51a:176",
+   "8632641a75:10518"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/edit_highlight_worker.rs": [
+   "4dc927006f:156"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/effects/subagent_user_message.rs": [
+   "1ba04ba959:821"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/effects/workflow_stop.rs": [
+   "dde3572b94:262"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/mermaid_worker.rs": [
+   "d0e8d29846:480",
+   "e32db48ab8:770"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/resume_telemetry.rs": [
+   "b55c70a4de:293",
+   "b6a7ecf02c:1135"
+  ],
+  "crates/codegen/xai-grok-pager/src/worker_controller_cmd.rs": [
+   "dc9e5cadb3:46"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/mvp_agent/subagent_spawn.rs": [
+   "1b97f368de:3232",
+   "3f0071930c:111",
+   "586041199f:1520",
+   "a36c5d6891:3219",
+   "a976ee9fbd:1606",
+   "d224f26b95:103",
+   "d45e3f2664:314",
+   "f90b656618:242"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/attempt_runner.rs": [
+   "0bcb94040f:1249",
+   "5ab6cf803e:992",
+   "72f8615418:30713",
+   "ed8e1431f2:41168"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/child_runtime.rs": [
+   "3c8bf1c062:456",
+   "641b5be953:372",
+   "95a15f7636:94",
+   "95a15f7636:94",
+   "e19fc72bab:6496"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/handle_request.rs": [
+   "2f95a3d62b:2277",
+   "40a2317246:195",
+   "40a2317246:195",
+   "4ac88f8601:2018",
+   "54548dcf91:241",
+   "54548dcf91:241",
+   "72f8615418:30713",
+   "73bf56aafd:1674",
+   "746d22f62e:227",
+   "746d22f62e:227",
+   "77a64bf8d3:1680",
+   "9104c0a9d7:116",
+   "9104c0a9d7:116",
+   "9340d0af60:312",
+   "9340d0af60:312",
+   "a31625894f:80",
+   "a31625894f:80",
+   "bddf2ba9ce:281",
+   "bddf2ba9ce:281",
+   "ed8e1431f2:41168"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/mod.rs": [
+   "0bcb94040f:1249",
+   "10c0cd355a:256",
+   "152b77cd11:427",
+   "1a6a853cd2:725",
+   "2f95a3d62b:2277",
+   "37269f36d2:311",
+   "396f676054:36",
+   "3a4555ec13:1712",
+   "3afbcc778d:1870",
+   "49849284ce:154",
+   "586041199f:1520",
+   "5ab6cf803e:992",
+   "705c7d316e:478",
+   "72f8615418:30713",
+   "73bf56aafd:1674",
+   "8116000183:1513",
+   "9340d0af60:312",
+   "9340d0af60:312",
+   "985204ba04:113",
+   "a976ee9fbd:1606",
+   "b150b8fd74:2375",
+   "ed8e1431f2:41168",
+   "f1f91aca57:302",
+   "f59ff494bd:212"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/prompt_turn_receipt.rs": [
+   "0022d5677b:621",
+   "66d2141d92:314",
+   "68d06cf581:64",
+   "72f8615418:30713",
+   "e9d9ee09e3:254",
+   "ed8e1431f2:41168"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/spawn.rs": [
+   "0b4676bf8e:96",
+   "1b97f368de:3232",
+   "2104576199:639",
+   "68b388d1be:1045",
+   "860a954991:228",
+   "871ee823de:66",
+   "b15b6f8f27:550",
+   "b305309aea:219",
+   "f6ed7609df:217"
+  ],
+  "crates/codegen/xai-grok-shell/src/agent/subagent/start_artifact_publication.rs": [
+   "5bcee58bb9:793",
+   "76c9b14842:343"
+  ],
+  "crates/codegen/xai-grok-shell/src/extensions/subagent_message.rs": [
+   "586041199f:1520",
+   "73d71a29ad:3615",
+   "a976ee9fbd:1606"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door.rs": [
+   "6eba7f6641:179",
+   "c7b6b72f02:102"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/background_tasks.rs": [
+   "705e1a2bd8:950"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/compaction_headers.rs": [
+   "13d8436ac7:1275",
+   "3ae9dafc6b:289",
+   "43b087459c:674",
+   "43b087459c:674",
+   "44c4bf3eb0:3861",
+   "44dad8dc45:87",
+   "53535a7ad9:286",
+   "5502964cde:2516",
+   "8148d269b4:87",
+   "8148d269b4:87",
+   "9dfe2b550b:141",
+   "db206dd541:152",
+   "db206dd541:152",
+   "f9058f85c8:3961",
+   "f960b6f9e8:603"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal.rs": [
+   "03ec854f82:4603",
+   "055ac3aba8:1443",
+   "055ac3aba8:1443",
+   "087d6a0e00:117",
+   "1faa33672e:224",
+   "1feef37ca8:4851",
+   "252c0eccfc:826",
+   "3381a55606:21360",
+   "33891b307f:1609",
+   "3fd5b3046f:4615",
+   "41335e6d45:2231",
+   "50499e18c6:17936",
+   "5f41d5bda6:2007",
+   "6a332b8872:426",
+   "6ac3753895:3851",
+   "6cd2d54899:494",
+   "6d677cbd43:14521",
+   "720dc36f93:83",
+   "72f8615418:30713",
+   "794171c7d0:15444",
+   "7c0b4c6429:425",
+   "7c0b4c6429:425",
+   "7c0b4c6429:425",
+   "83f41b05e2:16611",
+   "88667767e4:4458",
+   "8a46ac13c8:401",
+   "8a46ac13c8:401",
+   "8a46ac13c8:401",
+   "8a46ac13c8:401",
+   "96291ee079:1442",
+   "9f3b5d77bf:80",
+   "9f3b5d77bf:80",
+   "a516ef7593:87",
+   "a5b50f035e:13647",
+   "b86158e8ad:1481",
+   "c07ca6b9ea:4470",
+   "c28d25be98:995",
+   "c306e5eb73:452",
+   "c306e5eb73:452",
+   "e0a79f6b5d:1636",
+   "e32cc1337a:240",
+   "e32cc1337a:240",
+   "e45a260c43:218",
+   "ed56faa735:264",
+   "ed56faa735:264",
+   "ed56faa735:264",
+   "ed56faa735:264",
+   "ef31fc8b38:223",
+   "fab5192121:75",
+   "fc432a312f:2416",
+   "fd1360eb4c:87",
+   "fd1360eb4c:87",
+   "fd1360eb4c:87",
+   "fd1360eb4c:87",
+   "fff17a1b9e:202"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal_support.rs": [
+   "14ecacd8a4:162",
+   "3381a55606:21360",
+   "3504c26f8b:296",
+   "3fd5b3046f:4615",
+   "3fd5cb6a0c:149",
+   "41335e6d45:2231",
+   "4a67ddb696:939",
+   "6277f8ca1a:107",
+   "794171c7d0:15444",
+   "79b7667c6b:966",
+   "88667767e4:4458",
+   "8dec7a4b3f:1505",
+   "9c6f2b25b7:90",
+   "c07ca6b9ea:4470",
+   "c957b6a724:151",
+   "d32cac1569:60",
+   "d3c65256c0:466",
+   "e065dda396:3930"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/hook_worker.rs": [
+   "57860f6a6f:30",
+   "6e619f6f75:35",
+   "71c67dec17:454",
+   "a9bd04b8eb:440",
+   "cc3e916b3f:3738"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/spawn.rs": [
+   "0ccac9372e:2633",
+   "15ddf71b67:1945",
+   "236048cbb4:1342",
+   "2deb91b4e4:197",
+   "309e14ce25:1379",
+   "3e0d1a8de9:14714",
+   "50499e18c6:17936",
+   "6ac3753895:3851",
+   "6e24c8b44c:181",
+   "6e24c8b44c:181",
+   "6f01d89d6b:130",
+   "6f01d89d6b:130",
+   "72f8615418:30713",
+   "87359ab209:2442",
+   "93bd0e31cf:1775",
+   "9e5988a398:460",
+   "a1a013fea4:927",
+   "a364b5f365:622",
+   "c0e024b1f1:79",
+   "c4d028fbfe:2218",
+   "c4fbe2e692:31285",
+   "d8ebef892a:1299",
+   "ed8e1431f2:41168",
+   "f4ec417abc:209"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/subagent_handoff.rs": [
+   "9feab53aaf:8393",
+   "d9c0bd46c3:6778"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/workflow.rs": [
+   "439dad78fd:1822",
+   "d710057a6a:179",
+   "d710057a6a:179",
+   "e60fe952f8:569"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/acp_session_impl/workflow_write_smoke_check.rs": [
+   "4fddec2f2f:1234",
+   "83a3dfd4ad:1302"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/compaction.rs": [
+   "0830f58ca1:44",
+   "0830f58ca1:44",
+   "0bd2cd0726:6265",
+   "160655e3d0:22595",
+   "189a36ff70:1743",
+   "262530d7f8:529",
+   "299a6f7043:2464",
+   "2c6ab5a6bb:954",
+   "344346d8c8:870",
+   "35837e7e4e:31",
+   "36b60c9662:7849",
+   "44aa3ea0c2:206",
+   "4fcf028bef:1055",
+   "514cc6e34a:77",
+   "514cc6e34a:77",
+   "5639fe38bc:231",
+   "5639fe38bc:231",
+   "6d677cbd43:14521",
+   "7b18429a9d:143",
+   "80095a055e:953",
+   "806808c7f4:538",
+   "83f41b05e2:16611",
+   "8fec157c43:657",
+   "92ef2d217e:683",
+   "93e32815d3:668",
+   "9960952298:3889",
+   "a5b50f035e:13647",
+   "b13a19d319:211",
+   "bc5aecc4d2:261",
+   "bc5aecc4d2:261",
+   "c0d62d2a3f:373",
+   "ce9dcb75e9:503",
+   "ce9dcb75e9:503",
+   "ce9dcb75e9:503",
+   "d98254b990:237",
+   "f6b3b663d4:13922",
+   "fb753436c9:80"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/compaction_config.rs": [
+   "0a279a5348:17",
+   "110a6d63aa:25",
+   "3ee75dc7ef:42",
+   "53d0617e50:11",
+   "596924a9db:23",
+   "6d677cbd43:14521",
+   "9166ed3413:14",
+   "9960952298:3889",
+   "a9d4920157:100",
+   "adaa49c23f:35",
+   "d9c0bd46c3:6778",
+   "e110305577:53",
+   "ed139ac922:18"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_classifier.rs": [
+   "0782cebbad:489",
+   "0782cebbad:489",
+   "0782cebbad:489",
+   "1e9795d483:411",
+   "2f67cc5afe:887",
+   "379437ed36:377",
+   "3d10c622d5:5386",
+   "73d43ec588:5293",
+   "9273f33454:5153",
+   "9ac47fc15e:488",
+   "bdcdbcbfd7:396",
+   "bdcdbcbfd7:396",
+   "bdcdbcbfd7:396",
+   "c132d3c707:5284",
+   "c28d25be98:995",
+   "ca0c91418d:484",
+   "dbc3f591ea:673"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_classifier/evidence.rs": [
+   "09b911a281:2321",
+   "1376984ecf:675",
+   "248c2f252c:2325",
+   "248c2f252c:2325",
+   "3d10c622d5:5386",
+   "4237ebe2ae:1230",
+   "73d43ec588:5293",
+   "9273f33454:5153",
+   "c132d3c707:5284",
+   "db0c3a5a42:686",
+   "db0c3a5a42:686",
+   "db0c3a5a42:686",
+   "db0c3a5a42:686",
+   "ec17fe3cf0:2332"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_planner.rs": [
+   "2c3934680d:318",
+   "3562133cb8:348",
+   "379437ed36:377",
+   "724f30fc0b:717",
+   "e065dda396:3930",
+   "ec8e6ebb26:318"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_stop_detector.rs": [
+   "1e6618e652:31",
+   "21343998f6:31",
+   "3b0a6c6b25:31",
+   "3dfa2494f4:31",
+   "abcebbfe4f:31",
+   "bc4d3081d1:31",
+   "de1d5fe4d8:31",
+   "f1d706fc36:31",
+   "f894841a28:31"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_strategist.rs": [
+   "1d06c51bb7:596",
+   "2c3934680d:318",
+   "3fd5b3046f:4615",
+   "41335e6d45:2231",
+   "88667767e4:4458",
+   "c07ca6b9ea:4470"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_summarizer.rs": [
+   "3562133cb8:348",
+   "3fd5b3046f:4615",
+   "80c7c6417a:595",
+   "88667767e4:4458",
+   "8dec7a4b3f:1505",
+   "c07ca6b9ea:4470"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_tracker.rs": [
+   "56aa9323b5:51"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/helpers/full_replace_compaction.rs": [
+   "57d1210c6d:46",
+   "5e083d3457:11517",
+   "6d677cbd43:14521",
+   "81bf81919e:55",
+   "8ed2194223:49",
+   "8fd495b65d:685",
+   "9859d005c1:53",
+   "9b6cb5206f:1142",
+   "d70a73baf8:83",
+   "df7cd86666:44"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/helpers/session_compact.rs": [
+   "1cc317df6f:3747",
+   "2914d39c57:307",
+   "5e32025e6e:168",
+   "6b9538e7c6:308",
+   "6d677cbd43:14521",
+   "81956fc4db:4976",
+   "83f41b05e2:16611",
+   "a5b50f035e:13647",
+   "acb4fdbcdb:306",
+   "c6fba26222:156",
+   "cc3e916b3f:3738",
+   "efd2915c38:4973",
+   "f630d2c137:159"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/telemetry/active_agent_message.rs": [
+   "5c875886ef:87",
+   "72f8615418:30713",
+   "ed8e1431f2:41168"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/host_service.rs": [
+   "201267bfbb:1636",
+   "53279e1590:30",
+   "6feefa3ffb:463",
+   "72d4e8a16a:374",
+   "7d63c1bdf2:446",
+   "909c00c00a:583",
+   "a50883c84e:1905"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/listing.rs": [
+   "d1eaa331e9:347"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/manager.rs": [
+   "013706a949:1416",
+   "447d9e8a8c:1237",
+   "9c72ee90dc:2095",
+   "e141f0369d:628"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/request_service.rs": [
+   "477c0552a3:28",
+   "608186ecf6:178",
+   "6efce3b961:277",
+   "9b2633e440:1275",
+   "db42cd6a9d:178"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/store.rs": [
+   "8216d43504:133"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/workflow/tracker.rs": [
+   "9d2a258fb6:80",
+   "d34119caa0:417"
+  ],
+  "crates/codegen/xai-grok-subagent-resolution/src/acp.rs": [
+   "24d2539597:81"
+  ],
+  "crates/codegen/xai-grok-subagent-resolution/src/context.rs": [
+   "af2a66b1c0:179"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/send_subagent_message.rs": [
+   "222fd7bf04:32",
+   "7742a4c03d:830",
+   "b6d6b768d3:345",
+   "de23c12dc8:1301"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/agent_message_sender.rs": [
+   "7742a4c03d:830",
+   "de23c12dc8:1301"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator.rs": [
+   "e8effe15b0:59"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator/active_message.rs": [
+   "918af92c47:60",
+   "c6c5e69244:131"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/mod.rs": [
+   "0ebe9fe664:426",
+   "0ebe9fe664:426",
+   "55a6ee4858:542",
+   "5e1b18da9a:1243",
+   "5e1b18da9a:1243",
+   "5f0ae18227:1542",
+   "620edda674:921",
+   "620edda674:921",
+   "71b558c0d6:93",
+   "8e86e0183c:87",
+   "949c3ab1ec:32",
+   "b2dc31442d:98",
+   "ca968bd2b6:82",
+   "d39f450f6a:1145",
+   "ff927bfc56:117"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/terminal_command.rs": [
+   "89bfab3b9a:621",
+   "baa0b6dc85:32",
+   "fee3c4da03:251"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/wait_tasks.rs": [
+   "406e29e846:32",
+   "5f0ae18227:1542",
+   "d39f450f6a:1145"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/update_goal/mod.rs": [
+   "0e756e028e:593",
+   "1ede6903ac:310",
+   "27ab3863da:984",
+   "da9b340276:32"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/workflow/mod.rs": [
+   "1619f1632a:32",
+   "1bc36270e3:724",
+   "266fee35db:1207",
+   "829a22d2b8:1193",
+   "d6757d5c53:376"
+  ],
+  "crates/codegen/xai-grok-tools/src/util/spawn.rs": [
+   "05ccdc430a:215",
+   "05ccdc430a:215",
+   "c113e1561f:234"
+  ],
+  "crates/codegen/xai-grok-workspace/src/session/checkpoint.rs": [
+   "18ce588055:4764",
+   "3285c2869c:2922",
+   "3d04ed2dad:3782",
+   "41246ea1d8:210",
+   "4be1769e0a:182",
+   "7c91a0829d:2101",
+   "8560e59a0d:209",
+   "8b4a06d566:4737",
+   "8c505d81c8:143",
+   "8c505d81c8:143",
+   "9599155408:2134",
+   "9e6f8664c9:3942",
+   "e4e1265c98:2912",
+   "eb1cf6ef31:207"
+  ],
+  "crates/codegen/xai-grok-workspace/src/session/checkpoint_store.rs": [
+   "18ce588055:4764",
+   "445cc143e6:422",
+   "61f9aad4d8:794",
+   "7c91a0829d:2101",
+   "8b4a06d566:4737",
+   "9599155408:2134",
+   "bb3b762728:415"
+  ],
+  "crates/codegen/xai-grok-workspace/src/worktree/resume.rs": [
+   "0a8197b650:1924",
+   "6ccf9a8952:2586"
+  ],
+  "crates/codegen/xai-sqlite-journal/src/lib.rs": [
+   "f2d8cfb26d:437"
+  ],
+  "crates/codegen/xai-workflow/src/engine.rs": [
+   "04abaf0a0c:742",
+   "0ae659232c:1583",
+   "34977c7302:721",
+   "37ab270768:793",
+   "4bbb830145:219",
+   "4f87e87e49:195",
+   "51b5b1a74c:164",
+   "5927bcc124:666",
+   "6f7f3477b0:668",
+   "7aa9dd5fe4:441",
+   "8feae27c42:128",
+   "8feae27c42:128",
+   "8ffbcbd027:189",
+   "9c19706a7d:164",
+   "da02b6795f:124",
+   "dd19cc4169:790",
+   "ee4e8ee84e:108"
+  ],
+  "crates/codegen/xai-workflow/src/validate.rs": [
+   "fd12e3bcff:1332"
+  ],
+  "crates/common/xai-grok-compaction/src/code_compaction/summary.rs": [
+   "0de6b99e76:788"
+  ]
+ }
+}

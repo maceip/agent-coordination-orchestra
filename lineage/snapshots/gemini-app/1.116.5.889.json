@@ -1,0 +1,271 @@
+{
+ "product": "gemini-app",
+ "version": "1.116.5.889",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "8e7c6a996655b14c3d5f63bf2e4e16fdbb5e4c4c52fb7d47cc7394e04239d80d",
+ "functions": 991947,
+ "areas": {
+  "Starting and stopping agents": {
+   "units": 1,
+   "functions": 1,
+   "instructions": 451
+  },
+  "Workflows and goals": {
+   "units": 46,
+   "functions": 154,
+   "instructions": 38368
+  }
+ },
+ "units": {
+  "assistant.mobile.robin.uiorchestration.AccessibilityMetadata": [
+   "724f18b738:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.AlertModule": [
+   "1c09068667:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.AnnotatedText": [
+   "939666d289:26",
+   "ece071747c:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.BrandModule": [
+   "1c09068667:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.ClientValidationRuleset": [
+   "5c8825f3e0:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.Divider": [
+   "363ba4d184:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.DynamicSlotSection": [
+   "2335fe52fa:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.GetSideNavConfigRequest": [
+   "5c8825f3e0:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.GetSideNavConfigResponse": [
+   "92f5536089:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.IconSpec": [
+   "51fb33dc5b:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.ListModule": [
+   "1c663007c5:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.QuickLink": [
+   "11c94e06af:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SearchBar": [
+   "11c94e06af:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.Settings": [
+   "0b82fbf626:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SettingsItem": [
+   "0324cfcfbf:7",
+   "237a9900f7:28",
+   "ca37ebad2c:28",
+   "ed1474ba6b:28"
+  ],
+  "assistant.mobile.robin.uiorchestration.SettingsModule": [
+   "144e4c445d:25",
+   "475ddfa67f:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavBadgeInfo": [
+   "9cefa3e19d:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavConfig": [
+   "ece071747c:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavConfigTtl": [
+   "9cefa3e19d:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavItem": [
+   "1c09068667:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavModule": [
+   "ece071747c:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavRenderingInfo": [
+   "97fdccdf98:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavSection": [
+   "475ddfa67f:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.SideNavWebLink": [
+   "475ddfa67f:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.StateCondition": [
+   "400087074c:28",
+   "475ddfa67f:7",
+   "a0f869d0a6:28",
+   "bbf86725e3:29",
+   "f383b62594:28"
+  ],
+  "assistant.mobile.robin.uiorchestration.StatefulIcon": [
+   "0324cfcfbf:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.Title": [
+   "3238cccb8b:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.UiAction": [
+   "0dba013c56:28",
+   "11d3a612a3:28",
+   "242a325b72:29",
+   "51fb33dc5b:7",
+   "5ef4c4f206:28",
+   "64850ef22f:28",
+   "77bdd4c729:28",
+   "cd96f6d308:28"
+  ],
+  "assistant.mobile.robin.uiorchestration.UiActionList": [
+   "0324cfcfbf:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.UiInteractionMetadata": [
+   "724f18b738:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.UiLoggingMetadata": [
+   "201b7b36fd:7"
+  ],
+  "assistant.mobile.robin.uiorchestration.UiStateCondition": [
+   "9cefa3e19d:7",
+   "b459023a27:29"
+  ],
+  "assistant.mobile.robin.uiorchestration.VisualElementMetadata": [
+   "724f18b738:7"
+  ],
+  "assistant.orchestration.migration": [
+   "2335fe52fa:7"
+  ],
+  "googlemac/Janus/MacApplication/Components/Chat/ChatMessageTree/NodeViews/ActionCard/GmailDraftSyncCoordinator.swift": [
+   "23aefc3159:82",
+   "2ffb578b6a:651",
+   "399ec4d411:759",
+   "5332233ff2:93",
+   "5e8021567c:185",
+   "71c279d3e8:118",
+   "71d3929ea4:285",
+   "758eec83e3:1344",
+   "7ea5c596f0:86",
+   "8cd7d610a6:568",
+   "9a5926f3cc:1318",
+   "c420c5a23e:139",
+   "cdd42622c8:218",
+   "d6fbc8d0af:527",
+   "e17a979c62:148",
+   "ec9d4d3f95:120",
+   "f5f1c69811:82"
+  ],
+  "googlemac/Janus/MacApplication/Components/Customize/JanusCustomizeAppsCoordinator.swift": [
+   "1765e0f270:1245",
+   "1c56e1eac9:600",
+   "48181b7d3e:236",
+   "5054cd7b36:162",
+   "779c002f53:127",
+   "919716867b:236",
+   "a0da26dcaa:108",
+   "b2ac43c01f:83",
+   "b4637f20f6:105",
+   "d51529f5fa:192",
+   "d88a95138b:175"
+  ],
+  "googlemac/Janus/MacApplication/Components/StreamToCursor/StreamToCursorCoordinator+Helpers.swift": [
+   "0926a8a367:85",
+   "8ceaf1c33f:490"
+  ],
+  "googlemac/Janus/MacApplication/Components/StreamToCursor/StreamToCursorCoordinator+ResponseDelegate.swift": [
+   "2d6f89077e:923",
+   "30f34fe441:950",
+   "3d7c6f97b2:238",
+   "640c82c96a:252",
+   "7bd8f1df7b:189",
+   "932c749411:922",
+   "bf79a6febc:816",
+   "d93e975b29:144",
+   "e72ea7aa91:102",
+   "ec0d3f3d28:1158"
+  ],
+  "googlemac/Janus/MacApplication/Components/StreamToCursor/StreamToCursorCoordinator.swift": [
+   "07ccaff31a:403",
+   "08d7421f38:136",
+   "1e35a65d52:711",
+   "21d8c33751:119",
+   "23ffc28448:206",
+   "258d51d5c6:254",
+   "294ce2ac2a:373",
+   "303404841a:833",
+   "3353c06388:254",
+   "3745897420:641",
+   "3e4397fca9:399",
+   "575de3607d:92",
+   "5b5501a597:382",
+   "649182eb8b:311",
+   "67a9b6651f:716",
+   "752c2c8709:91",
+   "75b1fc6cdc:154",
+   "7fb40d3549:149",
+   "89dd1efae6:552",
+   "8fd55edb05:916",
+   "91bd53140c:149",
+   "9c55098f34:91",
+   "a14d85d991:274",
+   "a2f476a549:589",
+   "a4266ac9e5:136",
+   "a623a35e88:693",
+   "a67ad4468a:262",
+   "a7b107c1d9:112",
+   "be1a1857d2:264",
+   "c5a0a0c890:501",
+   "c8143497e9:359",
+   "cbbf86e636:157",
+   "cf8deb52af:153",
+   "d80820ec2d:224",
+   "e1db1748a2:814",
+   "e206fe952b:390",
+   "e2e4058a8c:149",
+   "e60e04d14d:267",
+   "f072d30cf9:186",
+   "f0998261bd:114"
+  ],
+  "googlemac/Janus/MacApplication/GlobalData/AuthCoordinator.swift": [
+   "16eaef3f39:1023",
+   "2af753f192:381",
+   "8786151d00:335",
+   "d62fb677ca:723"
+  ],
+  "googlemac/Janus/MacApplication/GlobalData/HandoffCoordinator.swift": [
+   "0066c8e4b2:181"
+  ],
+  "googlemac/Janus/MacApplication/Services/ExternalExperiments/Implementation/JanusExternalExperimentIdOrchestratorImpl.swift": [
+   "36b48e2e7f:243",
+   "5b48906963:862",
+   "5d9cc515a0:328",
+   "87d69de20d:200"
+  ],
+  "googlemac/Janus/MacApplication/Services/GeminiLive/Orchestrator/GeminiLiveVoiceInputManager.swift": [
+   "245cb393e1:706"
+  ],
+  "googlemac/Janus/MacApplication/Services/GeminiLive/Orchestrator/MacConvModeOrchestratorImpl.swift": [
+   "3c1d4c8263:98",
+   "5d4ca76ff4:114",
+   "7320ffed92:618",
+   "73f013ca58:135",
+   "7b1ed60b90:485",
+   "cd037793d3:251"
+  ],
+  "googlemac/Janus/MacApplication/Utilities/SuspendedProcess+Spawn.swift": [
+   "4e1ca19f5d:451"
+  ],
+  "googlemac/Shared/Gemini/Services/StartupTask/Orchestrator/Implementation/StartupTaskLogger.swift": [
+   "30492e0a5c:74",
+   "3b04a22f37:74",
+   "44f5bdd93d:73",
+   "9dfaa0f7e3:75",
+   "a196fa0e87:75"
+  ],
+  "googlemac/Shared/Gemini/Services/StartupTask/Orchestrator/Implementation/StartupTaskOrchestratorImpl.swift": [
+   "0d46b290df:629",
+   "4922107b0f:136"
+  ]
+ }
+}

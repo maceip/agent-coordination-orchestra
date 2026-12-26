@@ -1,0 +1,306 @@
+{
+ "product": "perplexity",
+ "version": "26.51.1",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "afc5418ee39bafea169994227a92e28af75fcffe8d47f55554372e116920bc11",
+ "functions": 286174,
+ "areas": {
+  "Ownership": {
+   "units": 9,
+   "functions": 50,
+   "instructions": 22214
+  },
+  "Resuming and saved state": {
+   "units": 10,
+   "functions": 28,
+   "instructions": 30110
+  },
+  "Starting and stopping agents": {
+   "units": 6,
+   "functions": 37,
+   "instructions": 24526
+  },
+  "Workers and background tasks": {
+   "units": 1,
+   "functions": 25,
+   "instructions": 12387
+  },
+  "Workflows and goals": {
+   "units": 5,
+   "functions": 61,
+   "instructions": 161560
+  }
+ },
+ "units": {
+  "pplx/rust/libs/computer/execution-runtime/execution/local_subagent/http_service.rs": [
+   "28e28c583f:887",
+   "97080a7a34:869"
+  ],
+  "pplx/rust/libs/computer/execution-runtime/execution/local_subagent/privacy.rs": [
+   "27ed92f578:207",
+   "91e14fd11a:134"
+  ],
+  "pplx/rust/libs/computer/execution-runtime/execution/local_subagent/provider.rs": [
+   "0bdd8cb2ba:361",
+   "0c489352aa:92",
+   "170b6ed5a9:93",
+   "170b6ed5a9:93",
+   "1989850bb5:281",
+   "27f1d4f77c:165",
+   "7c19a598b4:132",
+   "980b129328:2190",
+   "a64fe10be0:4025",
+   "bfaae3948c:186"
+  ],
+  "pplx/rust/libs/computer/execution-runtime/execution/local_subagent/session.rs": [
+   "005d9bf17c:642",
+   "0bdd8cb2ba:361",
+   "0c8cee2e50:3082",
+   "5a0c94c7ef:439",
+   "684917b7a2:1177",
+   "6ac82512cf:369",
+   "945e9879a5:979",
+   "a2e1c77fdf:889",
+   "a64fe10be0:4025",
+   "bdc851bc5c:1182",
+   "c3501a8251:533"
+  ],
+  "pplx/rust/libs/computer/execution-runtime/execution/worker.rs": [
+   "04ab86f4ea:1598",
+   "13a2a237dc:1528",
+   "1cff57bbcb:3571",
+   "206d7fda6b:267",
+   "311427dc9a:276",
+   "3e7536d9dc:121",
+   "41339fc49a:138",
+   "4235641273:134",
+   "4bdc7abb35:88",
+   "4d26380d69:151",
+   "55b39671cd:581",
+   "581a869a4c:155",
+   "624b712c01:299",
+   "941bf254f8:188",
+   "9bd29f6f92:163",
+   "af556365f1:120",
+   "bb14dc1f65:193",
+   "c80577aa96:184",
+   "cc6b57d3bb:388",
+   "cc764c6bf9:1136",
+   "d7eb9475f2:227",
+   "dadf22de29:356",
+   "f43d33b8ae:117",
+   "f643d113d5:146",
+   "f809b32af1:262"
+  ],
+  "pplx/rust/libs/computer/inference-routing/inference/config_coordinator.rs": [
+   "04b22f78fb:1211",
+   "068052dcb5:1873",
+   "10f0fc1d2f:1352",
+   "299ddeeafb:3866",
+   "7a2291e4bb:415"
+  ],
+  "pplx/rust/libs/computer/remote-sessions/session/remote_handles/leases.rs": [
+   "26d9f17ff9:170",
+   "6500b2ec3b:171",
+   "77aa457b3d:236",
+   "942a7cafba:219",
+   "b5a23013e5:412",
+   "d159f4445b:2094",
+   "d272d82335:171",
+   "e52634c3c1:247"
+  ],
+  "pplx/rust/libs/computer/remote-sessions/session/remote_resume.rs": [
+   "18b1f7a08b:194",
+   "21be3de113:2359",
+   "2c89f48c89:433",
+   "9ec0e96e66:500",
+   "abedbd855d:561",
+   "b7aad730f1:517"
+  ],
+  "pplx/rust/libs/computer/remotebox/remotebox/authority_lease.rs": [
+   "1704a22e1b:497",
+   "280617a0b5:866",
+   "f3b63bc468:93",
+   "f3b63bc468:93"
+  ],
+  "pplx/rust/libs/computer/runtime-ffi/local_subagent.rs": [
+   "0c4fd93fee:222",
+   "12483a7cf3:312",
+   "2ac5454fa1:346",
+   "34a2cdcc02:619",
+   "4927c92518:634",
+   "5ddc4f7c41:300",
+   "880c468f74:266",
+   "89d24f2678:132",
+   "8a0592eaec:597",
+   "9f1adafb7c:133",
+   "a80fd64034:305",
+   "d12567e25e:210",
+   "e1df8d657d:315"
+  ],
+  "pplx/rust/libs/localharness/backend/backend/event_journal.rs": [
+   "228838cb1b:747",
+   "33b3b2ae31:4766",
+   "587bf1a021:940",
+   "7b07c0a31f:1349",
+   "9a591a6255:4567",
+   "d6c34e20be:178",
+   "e90b12c775:1207",
+   "ff5fbdb15e:4539"
+  ],
+  "pplx/rust/libs/localharness/backend/backend/run_coordinator.rs": [
+   "00cb3f4fcd:494",
+   "07e1b4a915:1344",
+   "07e1b4a915:1344",
+   "0ef4286356:544",
+   "11d521d084:876",
+   "16ad41354b:6730",
+   "1b9a3bd04f:136",
+   "20c7b58a35:9333",
+   "2a5aed12fa:818",
+   "2e5ad8ca31:2598",
+   "2f1b0bd198:9019",
+   "340ec1404a:6183",
+   "46c9537528:605",
+   "48489f17fa:2439",
+   "4ab6d3007f:6568",
+   "4baf7c5ace:8643",
+   "4e814b75a0:394",
+   "4e814b75a0:394",
+   "519e809394:2644",
+   "533a6102b6:9140",
+   "563b679526:3951",
+   "5710c2b501:802",
+   "5f62ae03cb:378",
+   "673b03d59b:1379",
+   "698e58ec79:1272",
+   "7476de2f46:1085",
+   "785431b702:8362",
+   "788c78c043:355",
+   "79118ccee2:4233",
+   "879dd6b0e4:1328",
+   "879dd6b0e4:1328",
+   "8e50540c02:1095",
+   "90d3453b5d:4274",
+   "968812437c:4234",
+   "a42dcb3feb:2592",
+   "b6e9746378:3976",
+   "c0690a84c3:1346",
+   "c4efe7fa2f:6738",
+   "c5b978e8ce:6653",
+   "cd6835850c:2432",
+   "cd6835850c:2432",
+   "d6ca9742a7:5635",
+   "ed7463cebc:762",
+   "ee140c2bf4:219",
+   "f50df81d18:3925",
+   "f75d6b2cdb:932"
+  ],
+  "pplx/rust/libs/localharness/compaction/atoms.rs": [
+   "9993c270a0:1093",
+   "9bbd2fbf63:93",
+   "cb278b71f5:193"
+  ],
+  "pplx/rust/libs/localharness/compaction/budget.rs": [
+   "7ebeeba51d:242",
+   "b60995f9a6:372"
+  ],
+  "pplx/rust/libs/localharness/compaction/execution.rs": [
+   "1600cca8e9:339",
+   "8322d2c2db:214",
+   "9028017587:346",
+   "9db689b8da:3281",
+   "b60995f9a6:372"
+  ],
+  "pplx/rust/libs/localharness/compaction/planning.rs": [
+   "9db689b8da:3281"
+  ],
+  "pplx/rust/libs/localharness/compaction/transcript.rs": [
+   "e135ea0d02:418"
+  ],
+  "pplx/rust/libs/localharness/orchestrator/clarification_inbox.rs": [
+   "0b92ee143d:6641"
+  ],
+  "pplx/rust/libs/localharness/orchestrator/compaction.rs": [
+   "9db689b8da:3281"
+  ],
+  "pplx/rust/libs/localharness/orchestrator/lib.rs": [
+   "0b92ee143d:6641",
+   "38a9fe3b59:151",
+   "54cf39b3d6:1191",
+   "8f7de0bbfb:262",
+   "d295ab9d1d:338",
+   "d295ab9d1d:338",
+   "f8f2264322:342"
+  ],
+  "pplx/rust/libs/localharness/tools/runners/spawn_agent.rs": [
+   "55e0d83d70:1128"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-config/audio/authority.rs": [
+   "33be27e4d1:79",
+   "6113542106:80"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-oai-client/entry/ledger.rs": [
+   "ba0670b0ef:134",
+   "c8b92d9373:82"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-relay-client/request_ledger/ledger.rs": [
+   "499440de0a:239",
+   "7aa81b1fb0:207"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-sdk/audio/authority/actor.rs": [
+   "18ae9319d6:345",
+   "19014e8ca5:634",
+   "2381e126a1:204",
+   "5ccd3136de:180",
+   "62609ff5d6:189",
+   "6e803266cd:78",
+   "7389338f10:132",
+   "8df4fe31aa:357",
+   "a11066d130:720",
+   "bb1f664e2f:418",
+   "cc7f0ebf21:183",
+   "f177ba737c:925"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-sdk/audio/authority/event_listener.rs": [
+   "fb0f83c23b:16"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-sdk/audio/authority/listener.rs": [
+   "5dc0bb0d4a:283",
+   "69503424c2:79",
+   "782e115bde:288",
+   "875d20ba66:267",
+   "d65401ff79:303",
+   "ef4bd3503a:355"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-sdk/audio/authority/session.rs": [
+   "4c9a5f080d:1185",
+   "8139695c22:572",
+   "a3bb77a1cc:628",
+   "bf2b323a2a:239",
+   "ef988b021f:166"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-sdk/remote_desktop/lease.rs": [
+   "4bde59d215:100",
+   "51160e8579:648",
+   "712e1211f5:163",
+   "862a224303:3741",
+   "d6c73027b9:1008",
+   "eac43a84f1:915"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-tools/orchestrator.rs": [
+   "09298227bc:355",
+   "7bf1655eff:141",
+   "7e0b7511e3:1120"
+  ],
+  "pplx/rust/libs/multimodal/multimodal-uniffi/audio/authority.rs": [
+   "38340d16b4:318",
+   "5c67e7cb17:147",
+   "711abf3b21:146",
+   "7bf2724a29:270",
+   "a919452a20:268",
+   "cde3490cfe:316"
+  ]
+ }
+}

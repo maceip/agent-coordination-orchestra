@@ -1,0 +1,271 @@
+{
+ "product": "ai-edge-gallery",
+ "version": "0.3.0",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "fa4a3104547ff89e2d5c72bce4c066eea05213b1b40b7aa50272569c777cdf59",
+ "functions": 256502,
+ "areas": {
+  "Resuming and saved state": {
+   "units": 81,
+   "functions": 81,
+   "instructions": 585
+  },
+  "Workflows and goals": {
+   "units": 2,
+   "functions": 2,
+   "instructions": 2
+  }
+ },
+ "units": {
+  "$s037third_party_ai_edge_gallery_ios_Data_G05ModelC0a1_b1_c1_d1_e1_f14_UI_AgentChat_jK21SamplingParamsManagerE03preJ9SkillTopKSiSgvM.resume.0": [
+   "0e5a38e5cc:3"
+  ],
+  "$s037third_party_ai_edge_gallery_ios_Data_G05ModelC0a1_b1_c1_d1_e1_f14_UI_AgentChat_jK21SamplingParamsManagerE03preJ9SkillTopKSiSgvM.resume.0Tm": [
+   "256c037b5f:33"
+  ],
+  "$s037third_party_ai_edge_gallery_ios_Data_G05ModelC0a1_b1_c1_d1_e1_f14_UI_AgentChat_jK21SamplingParamsManagerE14agentSkillTopKSiSgvM.resume.0": [
+   "0e5a38e5cc:3"
+  ],
+  "$s037third_party_ai_edge_gallery_ios_Data_G05ModelC0a1_b1_c1_d1_e1_f14_UI_AgentChat_jK21SamplingParamsManagerE22agentSkillTopKAdjustedSbvM.resume.0": [
+   "cc178674b5:12"
+  ],
+  "$s039third_party_ai_edge_gallery_ios_Skills_G012SkillManagerC08featuredG0Say0a1_b1_c1_d1_e1_f14_UI_AgentChat_H9Allowlist07AllowedH0VGvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s039third_party_ai_edge_gallery_ios_Skills_G012SkillManagerC09$featuredG07Combine9PublishedV9PublisherVySay0a1_b1_c1_d1_e1_f14_UI_AgentChat_H9Allowlist07AllowedH0VG_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_H5Tools0hJ4ImplC14skillsProvider0a1_b1_c1_d1_e1_f8_Skills_N00nM0_pSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_H5Tools0hJ4ImplC15isPythonEnabledSbvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_H5Tools0hJ4ImplC9modelNameSSSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_H5Tools0hJ4ImplCAA0hJ0A2aDP14skillsProvider0a1_b1_c1_d1_e1_f8_Skills_N00nM0_pSgvMTW.resume.0": [
+   "6ebea3cd54:11"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen0hI15ModelControllerC016modelManagerViewK00a1_b1_c1_d1_e1_f1_g1_kn1_knoK00knoK0CSgvM.resume.0": [
+   "81ec8b3912:27"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen0hI15ModelControllerC04viewK00a1_b1_c1_d1_e1_f1_g1_hi1_hi4ViewK00hinK0CSgvM.resume.0": [
+   "1a5b114ef8:27"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen0hI15ModelControllerC08chatViewK00a1_b1_c1_d1_e1_f1_g8_Common_i1_inK00inK0CSgvM.resume.0": [
+   "71e15ed721:27"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen0hI15ModelControllerC22showingSettingsOverlay05SwiftG07BindingVySbGvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen0hiJ0V21modelManagerViewModel0a1_b1_c1_d1_e1_f1_g1_nl1_nlmN00nlmN0CvM.resume.0": [
+   "58ae831eba:49"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen13HiddenWebViewV05SwiftG019NSViewRepresentableAadEP09dismantleO0_11coordinatory0O4TypeQz_11CoordinatorQztFZTW": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen13HiddenWebViewV05SwiftG019NSViewRepresentableAadEP15makeCoordinator0R0QzyFTW": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC012skillManagerM5Model0a1_b1_c1_d1_e1_f1_g1_hi6_SkillpmQ00rpmQ0CSgvM.resume.0": [
+   "5f056c6049:27"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC10jsCallbackySScSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC13actionSubject7Combine011PassthroughP0Cy0a1_b1_c1_d1_e1_F17_Tools_ToolAction0tU0Os5NeverOGSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC13pendingJsCallSSSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC19pendingJsCallSecretSSSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC24currentSkillIdForLoggingSSvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC26currentSkillNameForLoggingSSvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s045third_party_ai_edge_gallery_ios_UI_AgentChat_hI6Screen21HiddenWebViewDelegateC6taskIdSSvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s44third_party_ai_edge_gallery_ios_Skills_Skill0H0V10tryoutChip0a1_b1_c1_d1_e1_f20_UI_AgentChat_PromptJ00nJ0VSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s49third_party_ai_edge_gallery_ios_Data_FeatureFlags0hI0C15enableAgentChatSbvM.resume.0": [
+   "998f48dd1b:59"
+  ],
+  "$s49third_party_ai_edge_gallery_ios_Data_FeatureFlags0hI0C16$enableAgentChat7Combine9PublishedV9PublisherVySb_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s51third_party_ai_edge_gallery_ios_Tools_LoadSkillTool0hiJ0C0a1_b1_c1_d1_e1_f1_g1_J10Definition0jK0AadEP16executionContextAD0j9ExecutionM0VSgvMTW.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s51third_party_ai_edge_gallery_ios_Tools_LoadSkillTool0hiJ0C14skillsProvider0a1_b1_c1_d1_e1_f8_Skills_M00mL0_pSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s51third_party_ai_edge_gallery_ios_Tools_LoadSkillTool0hiJ0C16executionContext0a1_b1_c1_d1_e1_f1_g1_J10Definition0j9ExecutionL0VSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s51third_party_ai_edge_gallery_ios_Tools_LoadSkillTool0hiJ0C9skillNameSSvM.resume.0": [
+   "a6399ef39b:30"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V02jsJ3UrlSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V10tryoutChip0a1_b1_c1_d1_e1_f1_g1_hi7_PromptM00nM0VSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V11descriptionSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V12instructionsSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V13requireSecretSbSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V23applicationsAndServicesSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V24requireSecretDescriptionSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s54third_party_ai_edge_gallery_ios_UI_AgentChat_SkillInfo0jK0V4nameSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist07AllowedJ0V11descriptionSSvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist07AllowedJ0V14attributionUrlSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist07AllowedJ0V16attributionLabelSSSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist07AllowedJ0V4nameSSvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist07AllowedJ0V8skillUrlSSvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s59third_party_ai_edge_gallery_ios_UI_AgentChat_SkillAllowlist0jK0V14featuredSkillsSayAA07AllowedJ0VGvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J13SectionHeaderV10isExpandedSbvM.resume.0": [
+   "4a5a5c8321:25"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J13SectionHeaderV5titleSSvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J4CardV12onSecretEdityycvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J4CardV12onViewDetailyycSgvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J4CardV5skill0a1_b1_c1_d1_e1_f8_Skills_J00J0VvM.resume.0": [
+   "c68946e660:121"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J4CardV8onDeleteyycvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0J4CardV9viewModel0a1_b1_c1_d1_e1_f1_g1_hi1_jk4ViewO00jkpO0CvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s62third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerSheet0jkL0V9viewModel0a1_b1_c1_d1_e1_f1_g1_hi1_jk4ViewN00jkoN0CvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s65third_party_ai_edge_gallery_ios_UI_AgentChat_AllSkillsDetailSheet0jklM0V9viewModel0a1_b1_c1_d1_e1_f1_g1_hi17_SkillManagerViewO00pqrO0CvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C010pendingNewJ00a1_b1_c1_d1_e1_f8_Skills_J00J0VSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C07loadingJ9AllowlistSbvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C07pendingJ9ToReplace0a1_b1_c1_d1_e1_f8_Skills_J00J0VSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C08$loadingJ9Allowlist7Combine9PublishedV9PublisherVySb_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C10validatingSbvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C11$validating7Combine9PublishedV9PublisherVySb_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C13importHtmlUrl10Foundation3URLVSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C13importJsonUrl10Foundation3URLVSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C14$importHtmlUrl7Combine9PublishedV9PublisherVy10Foundation3URLVSg_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C14$importJsonUrl7Combine9PublishedV9PublisherVy10Foundation3URLVSg_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C14featuredSkillsSay0a1_b1_c1_d1_e1_f1_g1_hi1_J9Allowlist07AllowedJ0VGvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C15$featuredSkills7Combine9PublishedV9PublisherVySay0a1_b1_c1_d1_e1_f1_g1_hi1_J9Allowlist07AllowedJ0VG_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C15validationErrorSSSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C16$validationError7Combine9PublishedV9PublisherVySSSg_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C19skillAllowlistErrorSSSgvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C20$skillAllowlistError7Combine9PublishedV9PublisherVySSSg_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C26showingReplaceConfirmationSbvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C27$showingReplaceConfirmation7Combine9PublishedV9PublisherVySb_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C6skillsSay0a1_b1_c1_d1_e1_f8_Skills_J00J0VGvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C7$skills7Combine9PublishedV9PublisherVySay0a1_b1_c1_d1_e1_f8_Skills_J00J0VG_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C7loadingSbvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C7loadingSbvM.resume.0Tm": [
+   "4345193566:19"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C8$loading7Combine9PublishedV9PublisherVySb_GvM.resume.0": [
+   "a7911cdfdc:1"
+  ],
+  "$s66third_party_ai_edge_gallery_ios_UI_AgentChat_SkillManagerViewModel0jklM0C8$loading7Combine9PublishedV9PublisherVySb_GvM.resume.0Tm": [
+   "4393942b62:47"
+  ],
+  "$s74third_party_ai_edge_gallery_ios_UI_AgentChat_AddSkillFromFeaturedListSheet0jklmnO0V9viewModel0a1_b1_c1_d1_e1_f1_g1_hi1_k11ManagerViewQ00krsQ0CvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s74third_party_ai_edge_gallery_ios_UI_AgentChat_AddSkillFromFeaturedListSheet0mK4CardV02onJ5Clickyy0a1_b1_c1_d1_e1_f1_g1_hi1_K9Allowlist07AllowedK0VcvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s74third_party_ai_edge_gallery_ios_UI_AgentChat_AddSkillFromFeaturedListSheet0mK4CardV8isAddingSbvM.resume.0": [
+   "110f46b5b3:1"
+  ],
+  "$s74third_party_ai_edge_gallery_ios_UI_AgentChat_AddSkillFromFeaturedListSheet0mK4CardV9viewModel0a1_b1_c1_d1_e1_f1_g1_hi1_k11ManagerViewR00kstR0CvM.resume.0": [
+   "110f46b5b3:1"
+  ]
+ }
+}

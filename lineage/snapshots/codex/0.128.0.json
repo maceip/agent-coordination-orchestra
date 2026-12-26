@@ -1,0 +1,157 @@
+{
+ "product": "codex",
+ "version": "0.128.0",
+ "seen": "2026-12-26",
+ "released": "2026-04-30",
+ "method": "disassembly",
+ "sha256": "ff803d4b5c595af19b99c18db6def26539fdf4da23a035ab30809835631e8e4b",
+ "functions": 258734,
+ "areas": {
+  "Resuming and saved state": {
+   "units": 5,
+   "functions": 10,
+   "instructions": 18008
+  },
+  "Starting and stopping agents": {
+   "units": 16,
+   "functions": 21,
+   "instructions": 63988
+  },
+  "Workflows and goals": {
+   "units": 4,
+   "functions": 43,
+   "instructions": 48480
+  }
+ },
+ "units": {
+  "app-server/src/codex_message_processor/thread_goal_handlers.rs": [
+   "32ecab630e:2050",
+   "579fb14c44:3320",
+   "945c46a794:406",
+   "a11262b22a:8609",
+   "bfc63bd257:705"
+  ],
+  "app-server/src/config/external_agent_config.rs": [
+   "155b656445:19756",
+   "43bcc698ed:378",
+   "4b492216f5:3574",
+   "b3ac9d7a83:1607"
+  ],
+  "app-server/src/external_agent_config_api.rs": [
+   "155b656445:19756",
+   "8170f2f57c:2572"
+  ],
+  "core/src/compact.rs": [
+   "5f004b9d15:264",
+   "74ea38d343:179",
+   "80eae9e50e:2809",
+   "b595ebacff:785",
+   "f71f350cf5:486"
+  ],
+  "core/src/compact_remote.rs": [
+   "4ed9078ffd:2270",
+   "b595ebacff:785",
+   "f71f350cf5:486"
+  ],
+  "core/src/context/subagent_notification.rs": [
+   "6a93df35c4:197"
+  ],
+  "core/src/goals.rs": [
+   "04924e679a:129",
+   "058d5822f5:972",
+   "074556b3a1:34",
+   "1812dc7650:3543",
+   "2a04066ce2:125",
+   "3515fe2903:1333",
+   "37b21d328f:249",
+   "45029392f0:34",
+   "52eab126c6:61",
+   "596f43581e:79",
+   "5d7d624ff3:447",
+   "6070838263:817",
+   "6453cbcf25:953",
+   "77b190bf74:921",
+   "85bccc146d:618",
+   "b06a92b6c0:4615",
+   "bfd217308f:74",
+   "ca7ebbb51a:739",
+   "cecb07e013:210",
+   "d04fcc6a22:113",
+   "d314b23813:1532",
+   "d9b79c4001:109",
+   "da828a5d04:79",
+   "eb7dea4441:1303",
+   "ef427d75a3:60",
+   "f7895a3258:480",
+   "fe4024c3c1:64",
+   "fe484fc524:49"
+  ],
+  "core/src/spawn.rs": [
+   "402e8106d9:3849"
+  ],
+  "core/src/tasks/compact.rs": [
+   "b595ebacff:785"
+  ],
+  "core/src/tools/handlers/goal.rs": [
+   "b06a92b6c0:4615"
+  ],
+  "core/src/tools/handlers/multi_agents/close_agent.rs": [
+   "2de3bd668a:1897"
+  ],
+  "core/src/tools/handlers/multi_agents/resume_agent.rs": [
+   "63d2fe13bf:3910"
+  ],
+  "core/src/tools/handlers/multi_agents/send_input.rs": [
+   "69122c9f07:2574"
+  ],
+  "core/src/tools/handlers/multi_agents/spawn.rs": [
+   "08aa675551:3414"
+  ],
+  "core/src/tools/handlers/multi_agents/wait.rs": [
+   "65517ddf32:3522",
+   "8616869f75:692"
+  ],
+  "core/src/tools/handlers/multi_agents_common.rs": [
+   "cb1f255662:325"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/close_agent.rs": [
+   "3091c01dd9:1884"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/followup_task.rs": [
+   "d73399d3cd:1056"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/list_agents.rs": [
+   "48061e943c:1982"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/message_tool.rs": [
+   "e1d7b49917:1086"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/send_message.rs": [
+   "d0acb32c72:7137",
+   "d74dcb3f07:1055"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/spawn.rs": [
+   "f8c16a950b:3979"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/wait.rs": [
+   "705977da6c:1452"
+  ],
+  "core/src/tools/orchestrator.rs": [
+   "21c0d5f1a0:4513",
+   "73a0f30b85:595",
+   "8d400d1cba:619",
+   "8de9443344:3228",
+   "8eeb92f139:224",
+   "9bc49a10fd:1606",
+   "b074190090:291",
+   "d9e48199a9:236",
+   "e92fd4cbd3:2045",
+   "f3ac3e4d43:291"
+  ],
+  "tui/src/resume_picker.rs": [
+   "07880e6e13:2691",
+   "4c3bb50570:4063",
+   "ea637c7373:551"
+  ]
+ }
+}

@@ -1,0 +1,1359 @@
+[
+ {
+  "product": "codex",
+  "from": "0.79.0",
+  "to": "0.117.0",
+  "seen": "2026-12-26",
+  "released": "2026-03-26",
+  "same_functions_percent": 7.3,
+  "functions_before": 42563,
+  "functions_after": 194486,
+  "areas": [
+   {
+    "area": "Workflows and goals",
+    "added": [],
+    "removed": [],
+    "changed": 1,
+    "same": 0,
+    "instructions_change": 4346,
+    "rewritten": [
+     "core/src/tools/orchestrator.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "core/src/tools/handlers/multi_agents/resume_agent.rs"
+    ],
+    "removed": [],
+    "changed": 4,
+    "same": 0,
+    "instructions_change": 4816,
+    "rewritten": [
+     "core/src/compact_remote.rs",
+     "core/src/compact.rs",
+     "tui/src/resume_picker.rs",
+     "core/src/tasks/compact.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "app-server/src/external_agent_config_api.rs",
+     "core/src/external_agent_config.rs",
+     "core/src/tools/handlers/multi_agents/close_agent.rs",
+     "core/src/tools/handlers/multi_agents/send_input.rs",
+     "core/src/tools/handlers/multi_agents/spawn.rs",
+     "core/src/tools/handlers/multi_agents/wait.rs",
+     "core/src/tools/handlers/multi_agents_common.rs",
+     "core/src/tools/handlers/multi_agents_v2/assign_task.rs",
+     "core/src/tools/handlers/multi_agents_v2/close_agent.rs",
+     "core/src/tools/handlers/multi_agents_v2/list_agents.rs",
+     "core/src/tools/handlers/multi_agents_v2/message_tool.rs",
+     "core/src/tools/handlers/multi_agents_v2/send_message.rs",
+     "core/src/tools/handlers/multi_agents_v2/spawn.rs",
+     "core/src/tools/handlers/multi_agents_v2/wait.rs"
+    ],
+    "removed": [],
+    "changed": 1,
+    "same": 0,
+    "instructions_change": 50602,
+    "rewritten": [
+     "core/src/spawn.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "codex",
+  "from": "0.117.0",
+  "to": "0.128.0",
+  "seen": "2026-12-26",
+  "released": "2026-04-30",
+  "same_functions_percent": 65.8,
+  "functions_before": 194486,
+  "functions_after": 258734,
+  "areas": [
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "app-server/src/codex_message_processor/thread_goal_handlers.rs",
+     "core/src/goals.rs",
+     "core/src/tools/handlers/goal.rs"
+    ],
+    "removed": [],
+    "changed": 1,
+    "same": 0,
+    "instructions_change": 40402,
+    "rewritten": [
+     "core/src/tools/orchestrator.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [],
+    "removed": [],
+    "changed": 5,
+    "same": 0,
+    "instructions_change": 2783,
+    "rewritten": [
+     "tui/src/resume_picker.rs",
+     "core/src/compact_remote.rs",
+     "core/src/compact.rs",
+     "core/src/tools/handlers/multi_agents/resume_agent.rs",
+     "core/src/tasks/compact.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "app-server/src/config/external_agent_config.rs",
+     "core/src/context/subagent_notification.rs",
+     "core/src/tools/handlers/multi_agents_v2/followup_task.rs"
+    ],
+    "removed": [
+     "core/src/external_agent_config.rs",
+     "core/src/tools/handlers/multi_agents_v2/assign_task.rs"
+    ],
+    "changed": 13,
+    "same": 0,
+    "instructions_change": 31585,
+    "rewritten": [
+     "core/src/tools/handlers/multi_agents_v2/send_message.rs",
+     "core/src/tools/handlers/multi_agents_v2/wait.rs",
+     "app-server/src/external_agent_config_api.rs",
+     "core/src/tools/handlers/multi_agents_v2/message_tool.rs",
+     "core/src/tools/handlers/multi_agents/send_input.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "codex",
+  "from": "0.128.0",
+  "to": "0.164.0",
+  "seen": "2026-12-26",
+  "released": "2026-10-23",
+  "same_functions_percent": 12.1,
+  "functions_before": 258734,
+  "functions_after": 344233,
+  "areas": [
+   {
+    "area": "Messages and boards",
+    "added": [
+     "agent-message-board-client/src/client.rs",
+     "agent-message-board-client/src/notifications.rs",
+     "core/src/agent_message_board.rs",
+     "ext/agent-message-board/src/extension.rs",
+     "message-board/src/in_memory.rs",
+     "message-board/src/local.rs",
+     "message-board/src/permissions.rs",
+     "message-board/src/tools.rs",
+     "tui/src/app/agent_message_consolidation.rs"
+    ],
+    "removed": [],
+    "changed": 0,
+    "same": 0,
+    "instructions_change": 57937
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "app-server/src/request_processors/thread_fork_goal.rs",
+     "app-server/src/request_processors/thread_goal_processor.rs",
+     "app-server/src/request_processors/thread_goal_user_context.rs",
+     "core/src/context/user_goal.rs",
+     "ext/goal/src/accounting.rs",
+     "ext/goal/src/api.rs",
+     "ext/goal/src/extension.rs",
+     "ext/goal/src/runtime.rs",
+     "ext/goal/src/steering.rs",
+     "ext/goal/src/tool.rs",
+     "state/src/runtime/goals.rs",
+     "tui/src/app/thread_goal_actions.rs",
+     "tui/src/goal_files.rs",
+     "tui/src/startup_orchestration.rs"
+    ],
+    "removed": [
+     "app-server/src/codex_message_processor/thread_goal_handlers.rs",
+     "core/src/goals.rs",
+     "core/src/tools/handlers/goal.rs"
+    ],
+    "changed": 1,
+    "same": 0,
+    "instructions_change": 194847,
+    "rewritten": [
+     "core/src/tools/orchestrator.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "app-server/src/request_processors/persisted_resume_settings.rs",
+     "core/src/agent/control/resume.rs",
+     "core/src/compact_remote_history.rs",
+     "core/src/compact_remote_v2.rs",
+     "core/src/compact_remote_v2_attempt.rs",
+     "core/src/compact_remote_v2_images.rs",
+     "core/src/compact_remote_v2_installation.rs",
+     "core/src/compact_token_budget.rs",
+     "core/src/session/async_compaction.rs",
+     "core/src/session/guardian_checkpoint.rs",
+     "tui/src/app/resume_config.rs",
+     "tui/src/resume_picker_transcript_preview.rs",
+     "tui/src/session_resume.rs"
+    ],
+    "removed": [
+     "core/src/compact_remote.rs"
+    ],
+    "changed": 4,
+    "same": 0,
+    "instructions_change": 178702,
+    "rewritten": [
+     "tui/src/resume_picker.rs",
+     "core/src/compact.rs",
+     "core/src/tasks/compact.rs",
+     "core/src/tools/handlers/multi_agents/resume_agent.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "agent-graph-store/src/local.rs",
+     "app-server/src/external_agent_migration/processor.rs",
+     "app-server/src/external_agent_migration/session_importer.rs",
+     "core/src/agent/control/api.rs",
+     "core/src/agent/control/completion.rs",
+     "core/src/agent/control/inspection.rs",
+     "core/src/agent/control/interrupt.rs",
+     "core/src/agent/control/legacy.rs",
+     "core/src/agent/control/residency.rs",
+     "core/src/agent/control/runtime_context.rs",
+     "core/src/agent/control/sender_context.rs",
+     "core/src/agent/control/spawn.rs",
+     "core/src/agent/control/spawn_guard.rs",
+     "core/src/agent/control/target.rs",
+     "core/src/agent/control/user_authorization.rs",
+     "core/src/agent/control/watch.rs",
+     "core/src/thread_spawn.rs",
+     "core/src/tools/handlers/multi_agents_spec.rs",
+     "core/src/tools/handlers/multi_agents_v2.rs",
+     "core/src/tools/handlers/multi_agents_v2/interrupt_agent.rs",
+     "state/src/runtime/external_agent_config_imports.rs",
+     "tui/src/app_server_session/external_agent_config.rs",
+     "tui/src/external_agent_config_migration/flow.rs",
+     "tui/src/external_agent_config_migration/mod.rs",
+     "tui/src/external_agent_config_migration/model.rs",
+     "tui/src/external_agent_config_migration/render.rs",
+     "tui/src/external_agent_config_migration/source.rs"
+    ],
+    "removed": [
+     "app-server/src/config/external_agent_config.rs",
+     "app-server/src/external_agent_config_api.rs",
+     "core/src/tools/handlers/multi_agents_common.rs",
+     "core/src/tools/handlers/multi_agents_v2/close_agent.rs"
+    ],
+    "changed": 12,
+    "same": 0,
+    "instructions_change": 199848,
+    "rewritten": [
+     "core/src/tools/handlers/multi_agents_v2/spawn.rs",
+     "core/src/tools/handlers/multi_agents_v2/send_message.rs",
+     "core/src/tools/handlers/multi_agents_v2/message_tool.rs",
+     "core/src/spawn.rs",
+     "core/src/tools/handlers/multi_agents/spawn.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "app-server/src/models_refresh_worker.rs",
+     "app-server/src/turn_cost_worker.rs",
+     "app-server/src/turn_cost_worker_chatgpt.rs",
+     "tui/src/clipboard_copy/worker.rs"
+    ],
+    "removed": [],
+    "changed": 0,
+    "same": 0,
+    "instructions_change": 24819
+   }
+  ]
+ },
+ {
+  "product": "codex",
+  "from": "0.164.0",
+  "to": "0.174.0",
+  "seen": "2026-12-26",
+  "released": "2026-12-04",
+  "same_functions_percent": 58.2,
+  "functions_before": 344233,
+  "functions_after": 381655,
+  "areas": [
+   {
+    "area": "Messages and boards",
+    "added": [
+     "agent-message-board-host/src/lib.rs",
+     "ext/agent-message-board/src/backend.rs",
+     "ext/agent-message-board/src/mcp.rs",
+     "message-board/src/api.rs"
+    ],
+    "removed": [
+     "core/src/agent_message_board.rs"
+    ],
+    "changed": 8,
+    "same": 0,
+    "instructions_change": 22534,
+    "rewritten": [
+     "message-board/src/local.rs",
+     "message-board/src/in_memory.rs",
+     "message-board/src/tools.rs",
+     "tui/src/app/agent_message_consolidation.rs",
+     "message-board/src/permissions.rs"
+    ]
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "core/src/agent/helper_daybreak/goal.rs",
+     "ext/goal/src/metrics.rs"
+    ],
+    "removed": [],
+    "changed": 15,
+    "same": 0,
+    "instructions_change": 25031,
+    "rewritten": [
+     "app-server/src/request_processors/thread_goal_processor.rs",
+     "ext/goal/src/runtime.rs",
+     "tui/src/app/thread_goal_actions.rs",
+     "core/src/tools/orchestrator.rs",
+     "ext/goal/src/api.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "app-server/src/request_processors/thread_processor/resume_permit.rs",
+     "core/src/compact_remote_v2_media.rs",
+     "tui/src/app/resume_preparation.rs",
+     "tui/src/resume_permissions.rs",
+     "tui/src/resume_picker/sources.rs"
+    ],
+    "removed": [
+     "core/src/compact_remote_v2_images.rs"
+    ],
+    "changed": 16,
+    "same": 0,
+    "instructions_change": 161068,
+    "rewritten": [
+     "tui/src/resume_picker.rs",
+     "tui/src/app/resume_config.rs",
+     "core/src/session/guardian_checkpoint.rs",
+     "tui/src/session_resume.rs",
+     "core/src/compact.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "core/src/agent/control/guardian_root_evidence.rs",
+     "core/src/agent/control/runtime.rs",
+     "tui/src/app/sidebar_subagents.rs"
+    ],
+    "removed": [],
+    "changed": 39,
+    "same": 0,
+    "instructions_change": -2899,
+    "rewritten": [
+     "core/src/agent/control/spawn.rs",
+     "core/src/agent/control/spawn_guard.rs",
+     "core/src/agent/control/residency.rs",
+     "core/src/agent/control/runtime_context.rs",
+     "core/src/tools/handlers/multi_agents_v2/send_message.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "core/src/session/worker_stop.rs"
+    ],
+    "removed": [],
+    "changed": 4,
+    "same": 0,
+    "instructions_change": 3297,
+    "rewritten": [
+     "app-server/src/models_refresh_worker.rs",
+     "app-server/src/turn_cost_worker_chatgpt.rs",
+     "app-server/src/turn_cost_worker.rs",
+     "tui/src/clipboard_copy/worker.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "grok-cli",
+  "from": "1.0.62",
+  "to": "1.0.97",
+  "seen": "2026-12-26",
+  "same_functions_percent": 70.4,
+  "functions_before": 275145,
+  "functions_after": 307870,
+  "areas": [
+   {
+    "area": "Ownership",
+    "added": [
+     "crates/codegen/xai-grok-cursor-worker/src/claim/session_hooks.rs"
+    ],
+    "removed": [],
+    "changed": 7,
+    "same": 0,
+    "instructions_change": 6909,
+    "rewritten": [
+     "crates/codegen/xai-grok-cursor-worker/src/claim/env_overlay.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/registry.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/lifecycle.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/clone.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/actor.rs"
+    ]
+   },
+   {
+    "area": "Messages and boards",
+    "added": [],
+    "removed": [],
+    "changed": 4,
+    "same": 0,
+    "instructions_change": 306,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/extensions/subagent_message.rs",
+     "crates/codegen/xai-grok-shell/src/session/telemetry/active_agent_message.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/send_subagent_message.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/agent_message_sender.rs"
+    ]
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "crates/codegen/xai-grok-pager/src/app/effects/workflow_stop.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-grok-pager/src/views/goal_detail.rs",
+     "crates/codegen/xai-grok-pager/src/views/workflows.rs"
+    ],
+    "changed": 18,
+    "same": 5,
+    "instructions_change": 66849,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal_support.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/host_service.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier/evidence.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "crates/codegen/xai-grok-pager/src/app/resume_telemetry.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/compaction_headers.rs",
+     "crates/codegen/xai-grok-workspace/src/worktree/resume.rs"
+    ],
+    "removed": [],
+    "changed": 7,
+    "same": 3,
+    "instructions_change": 99006,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/compaction_config.rs",
+     "crates/codegen/xai-grok-shell/src/session/helpers/full_replace_compaction.rs",
+     "crates/codegen/xai-grok-shell/src/session/compaction.rs",
+     "crates/codegen/xai-grok-shell/src/session/helpers/session_compact.rs",
+     "crates/codegen/xai-grok-workspace/src/session/checkpoint_store.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "crates/codegen/xai-grok-pager/src/acp/subagent_label_registry.rs",
+     "crates/codegen/xai-grok-pager/src/app/agent_view/subagent_composer.rs",
+     "crates/codegen/xai-grok-pager/src/app/effects/subagent_user_message.rs"
+    ],
+    "removed": [],
+    "changed": 13,
+    "same": 2,
+    "instructions_change": -5425,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/agent/mvp_agent/subagent_spawn.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/child_runtime.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/spawn.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/handle_request.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/prompt_turn_receipt.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "crates/codegen/xai-grok-cursor-worker/src/redact.rs",
+     "crates/codegen/xai-grok-pager/src/worker_controller_cmd.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-fast-worktree/src/copy/worker.rs"
+    ],
+    "changed": 11,
+    "same": 1,
+    "instructions_change": 9822,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/hook_worker.rs",
+     "crates/codegen/xai-grok-pager-bin/src/cursor_worker_cmd.rs",
+     "crates/codegen/xai-grok-pager/src/app/edit_highlight_worker.rs",
+     "crates/codegen/xai-grok-pager/src/app/mermaid_worker.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/repo_url.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "grok-cli",
+  "from": "1.0.97",
+  "to": "1.0.116",
+  "seen": "2026-12-26",
+  "same_functions_percent": 32.2,
+  "functions_before": 307870,
+  "functions_after": 323474,
+  "areas": [
+   {
+    "area": "Ownership",
+    "added": [
+     "crates/codegen/xai-grok-cursor-worker/src/claim/home.rs"
+    ],
+    "removed": [],
+    "changed": 8,
+    "same": 0,
+    "instructions_change": 23043,
+    "rewritten": [
+     "crates/codegen/xai-grok-cursor-worker/src/claim/registry.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/lifecycle.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/worktree.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/mod.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/session_hooks.rs"
+    ]
+   },
+   {
+    "area": "Messages and boards",
+    "added": [],
+    "removed": [],
+    "changed": 4,
+    "same": 0,
+    "instructions_change": -7160,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/extensions/subagent_message.rs",
+     "crates/codegen/xai-grok-shell/src/session/telemetry/active_agent_message.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/send_subagent_message.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/agent_message_sender.rs"
+    ]
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator/wake.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator_state.rs"
+    ],
+    "removed": [],
+    "changed": 23,
+    "same": 1,
+    "instructions_change": 47809,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier/evidence.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/host_service.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "crates/codegen/xai-chat-state/src/handle/prompt_ledger.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume/remote_restore.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume/remote_restore/restore_login.rs",
+     "crates/codegen/xai-grok-pager/src/headless/resume.rs",
+     "crates/common/xai-grok-compaction/src/code_compaction/compact.rs",
+     "crates/common/xai-grok-compaction/src/code_compaction/sample.rs"
+    ],
+    "removed": [],
+    "changed": 13,
+    "same": 0,
+    "instructions_change": 111470,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/compaction.rs",
+     "crates/codegen/xai-grok-shell/src/session/helpers/full_replace_compaction.rs",
+     "crates/codegen/xai-grok-workspace/src/worktree/resume.rs",
+     "crates/codegen/xai-grok-shell/src/session/compaction_config.rs",
+     "crates/codegen/xai-grok-workspace/src/session/checkpoint_store.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "crates/codegen/grove/src/daemon_spawn.rs"
+    ],
+    "removed": [],
+    "changed": 18,
+    "same": 0,
+    "instructions_change": 77680,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/agent/subagent/child_runtime.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/handle_request.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/attempt_runner.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/spawn.rs",
+     "crates/codegen/xai-grok-pager/src/acp/subagent_label_registry.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "crates/codegen/xai-grok-memory-server/src/model_workers.rs",
+     "crates/codegen/xai-grok-pager/src/app/math_worker/cache.rs",
+     "crates/codegen/xai-grok-pager/src/app/math_worker/child.rs",
+     "crates/codegen/xai-grok-pager/src/app/math_worker/runner.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door_connection.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/login_mirror.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/management.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/mod.rs"
+    ],
+    "removed": [],
+    "changed": 15,
+    "same": 0,
+    "instructions_change": 85355,
+    "rewritten": [
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/mod.rs",
+     "crates/codegen/xai-grok-pager/src/worker_controller_cmd.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/repo_url.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/hook_worker.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "claude-code",
+  "from": "2.1.354",
+  "to": "2.1.355",
+  "seen": "2026-12-26",
+  "released": "2026-12-22",
+  "same_functions_percent": 95.2,
+  "functions_before": 441173,
+  "functions_after": 441173,
+  "areas": []
+ },
+ {
+  "product": "claude-code",
+  "from": "2.1.355",
+  "to": "2.1.356",
+  "seen": "2026-12-26",
+  "released": "2026-12-22",
+  "same_functions_percent": 65.6,
+  "functions_before": 441173,
+  "functions_after": 441203,
+  "areas": []
+ },
+ {
+  "product": "grok-cli",
+  "from": "1.0.116",
+  "to": "2.0.25",
+  "seen": "2026-12-26",
+  "same_functions_percent": 42.1,
+  "functions_before": 323474,
+  "functions_after": 483629,
+  "areas": [
+   {
+    "area": "Ownership",
+    "added": [
+     "crates/codegen/xai-grok-agent-host-backend/src/daemon/session_lease.rs",
+     "crates/codegen/xai-grok-agent-host-backend/src/ipc/unix_claim.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/hold.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/idle.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/prior.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/retry.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/take_back.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/unrestored.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease_sweep.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/claim.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_delete/lease.rs"
+    ],
+    "removed": [],
+    "changed": 8,
+    "same": 1,
+    "instructions_change": 85699,
+    "rewritten": [
+     "crates/codegen/xai-grok-cursor-worker/src/claim/registry.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/mod.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/lifecycle.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/session_hooks.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/claim/worktree.rs"
+    ]
+   },
+   {
+    "area": "Messages and boards",
+    "added": [],
+    "removed": [
+     "crates/codegen/xai-grok-shell/src/extensions/subagent_message.rs",
+     "crates/codegen/xai-grok-shell/src/session/telemetry/active_agent_message.rs"
+    ],
+    "changed": 1,
+    "same": 1,
+    "instructions_change": -71727,
+    "rewritten": [
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/send_subagent_message.rs"
+    ]
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [
+     "crates/codegen/xai-grok-agent-host-backend/src/client/goal.rs",
+     "crates/codegen/xai-grok-agent-host-backend/src/client/workflow.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_workflow.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/goal.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/goal.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/convert.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/launch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/manage.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/run_rows.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/stop.rs",
+     "crates/codegen/xai-grok-pager/src/agent_host/workflow_runtime.rs",
+     "crates/codegen/xai-grok-pager/src/headless/agent_host_goal.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/goal_support.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/workflow.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/workflow_write_smoke_check.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_classifier/evidence.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_planner.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_strategist.rs",
+     "crates/codegen/xai-grok-shell/src/session/goal_summarizer.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/host_service.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/listing.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/manager.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/request_service.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/store.rs",
+     "crates/codegen/xai-grok-shell/src/session/workflow/tracker.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator/active_message.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator/wake.rs",
+     "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/coordinator_state.rs",
+     "crates/codegen/xai-workflow/src/engine.rs",
+     "crates/codegen/xai-workflow/src/validate.rs"
+    ],
+    "changed": 2,
+    "same": 3,
+    "instructions_change": -294247,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/session/goal_tracker.rs",
+     "crates/codegen/xai-grok-pager/src/app/effects/workflow_stop.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "crates/codegen/xai-grok-agent-host-backend/src/client/resume_action.rs",
+     "crates/codegen/xai-grok-memory-server/src/export_ledger.rs",
+     "crates/codegen/xai-grok-memory-server/src/import_ledger.rs",
+     "crates/codegen/xai-grok-memory-server/src/usage_ledger.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/api_setting_notice.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/attachment.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_end.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_awaits.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_reader.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_row.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/bash.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/call_records.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/call_usage.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/checkpoint.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_calls.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_compaction.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_descendant_questions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_finish.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_follower.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_hydrate.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_load.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_prefetch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_replay.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_shell_ends.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_task_turn.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_turns.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/compact_prompt_row.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/execute_task.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/follow_registry.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/held_across_attach.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/hunk_feed.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/hunk_feed/edit_preview.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/journal_source.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/lifecycle_watch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/mcp_auth_titles.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/mod.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/overdue_reattach.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/page_checkpoint.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/prompt_numbers.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/prompt_step.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reader.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reattach.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reattach_restored_log.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/recorded_time.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/replayed_calls.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/replayed_runs.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/resumed_child.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/rows.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/saved_state.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/saved_task_ends.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/send_update.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/session_source.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/shell_watch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/task_child_ledger.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/turn_activity.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/turn_text.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/types_echoes.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/wake.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/acp_resume.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/checkpoint_read.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/compact.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/compact_prompt.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/resume_status.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/resumed_records.rs",
+     "crates/codegen/xai-grok-pager-state/src/journal.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-chat-state/src/handle/prompt_ledger.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume/remote_restore.rs",
+     "crates/codegen/xai-grok-pager/src/acp/native/resume/remote_restore/restore_login.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/compaction_headers.rs",
+     "crates/codegen/xai-grok-shell/src/session/compaction.rs",
+     "crates/codegen/xai-grok-shell/src/session/compaction_config.rs",
+     "crates/codegen/xai-grok-shell/src/session/helpers/full_replace_compaction.rs",
+     "crates/codegen/xai-grok-shell/src/session/helpers/session_compact.rs",
+     "crates/codegen/xai-grok-workspace/src/session/checkpoint.rs",
+     "crates/codegen/xai-grok-workspace/src/session/checkpoint_store.rs",
+     "crates/common/xai-grok-compaction/src/code_compaction/compact.rs",
+     "crates/common/xai-grok-compaction/src/code_compaction/sample.rs",
+     "crates/common/xai-grok-compaction/src/code_compaction/summary.rs"
+    ],
+    "changed": 6,
+    "same": 0,
+    "instructions_change": 440654,
+    "rewritten": [
+     "crates/codegen/xai-grok-workspace/src/worktree/resume.rs",
+     "crates/codegen/xai-chat-state/src/compaction_utils.rs",
+     "crates/codegen/xai-grok-pager/src/headless/resume.rs",
+     "crates/codegen/xai-sqlite-journal/src/lib.rs",
+     "crates/codegen/xai-grok-pager/src/app/resume_telemetry.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "crates/codegen/xai-grok-agent-host-backend/src/daemon/spawn.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/subagent.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/subagent_bundle.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_subagent.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subagent_lookup.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subagent_snapshots.rs",
+     "crates/codegen/xai-grok-pager/src/cloud_cmd/projects/teammates.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-grok-shell/src/agent/mvp_agent/subagent_spawn.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/attempt_runner.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/child_runtime.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/handle_request.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/mod.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/prompt_turn_receipt.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/spawn.rs",
+     "crates/codegen/xai-grok-shell/src/agent/subagent/start_artifact_publication.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/spawn.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/subagent_handoff.rs",
+     "crates/codegen/xai-grok-subagent-resolution/src/context.rs"
+    ],
+    "changed": 7,
+    "same": 1,
+    "instructions_change": -510723,
+    "rewritten": [
+     "crates/codegen/xai-grok-pager/src/acp/spawn.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/extensibility/subagents.rs",
+     "crates/codegen/xai-grok-pager/src/acp/subagent_label_registry.rs",
+     "crates/codegen/xai-grok-pager/src/app/effects/subagent_user_message.rs",
+     "crates/codegen/xai-grok-subagent-resolution/src/acp.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "crates/codegen/xai-grok-cursor-worker/src/debug.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/config/worker_settings.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account_restart.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account_usage.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/announcements.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/answer_delivery.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/answer_delivery/answer_sender.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/api_key.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/approvals.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/approvals/copies.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/at_start.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/at_start/team_network_lists.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/auto_mode_gate.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/background_terminal.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/background_work.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/btw.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/builtin_wait.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/bundle_sync.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_rewind.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_rewind/release.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancelling_turns.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog/daemon_list.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog_cache.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_message.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_questions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_queue_actions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_queues.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/client_hooks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/client_mcp_servers.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/projects.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/repositories.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/session_actions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_catalog.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_gate.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_launch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open/questions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open/side_chat.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_sessions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/command_sign_in.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/commands.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/config_reload.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/configured_mode.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/consent.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/consent/permit.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cursor_cli.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cursor_marketplace.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_agent.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_crash.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_flags.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_log_cleanup.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_rows.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/failure_note.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/leader_join.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_asks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_profile.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_said.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/start_failure.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/delivery_tools.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ended_session.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ext_handlers.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ext_notification.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/extensions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/draft_send.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/drafts.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/enabled_push.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/native_send.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/bounded_read.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/pages.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/resolve.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/wait.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_trust.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/fork_turn.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/fs_watch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git_head.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git_head/ticker.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/grok_build_terms.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/halted_run.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/headless_team.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_behind.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_env_asks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_prompts.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hidden_count.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/history_send.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/history_tree.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hooks_builtin.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hooks_plugins.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hunk_tracker.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/imported_pick.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/imported_tally.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/info.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interactions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interactions/cursor_ask_question.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject/dropped.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject/withdraw.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interrupt.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interrupted_turn.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/key_switch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/kill_task.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/creation.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/fork_copy.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/idle_asks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/open_read.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/repo_git.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/leader_link.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_grok.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_import.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_tool_calls.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/limit_hit.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/link_reads.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/link_reads/guest.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/list_retry.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/list_timer.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/listing_tasks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/live_mark.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/load_replay.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/load_steps.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_sources.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_sources/worktrees_made.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_workspace.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_catalog.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_recovery.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_telemetry.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/logout.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/main_agent.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_elicitation.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/cloud_listing.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/edits.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/read_resource.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/setup.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/sign_in_again.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_sign_in.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory/setting.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory_dreams.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/miss_answer.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/missing_checkout.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mode.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mode/start.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/model_rows.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/model_switch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/models_refresh.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/native_summaries.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/opening_load.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/opening_model.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/outgoing.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/paged_history.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pager_notify.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pairings.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pasted_xai_key.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pending_open.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions/by_name.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions/legacy_cursor_policy.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions_push.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/picked_mode.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/piped_terminal.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plain_send.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plain_send/taken_look.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan/cursor_create_plan.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan_switch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugin_dirs.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugin_refresh.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugins_builtin.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/portable_decision.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/portable_restore.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/projection.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_attachments.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_history.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_suggestion.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_actions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_actions/cloud.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_drop.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reader_exit.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/recap.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reconnect.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/recorded_folder.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_copy_lookup.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_into_worktree.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_native.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_saved_elsewhere.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rehydrate.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/relay_idle_detach.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/controller_permissions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/serving.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote_history.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote_title.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reopen.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reopen/shown_reopen.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/repair.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/restored_worktree.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/retry_status.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/review.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/cancel.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/cloud.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/prompt_history.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/saved.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/types.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roots.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roots/agent_folders.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roster.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/route.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/route_rebuild.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/run_question.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/saved_parameters.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/saved_turn_lines.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/search.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/send_lane.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/send_now.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/cut_create.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/local_create.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/open_reader.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/open_records.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/opened_grants.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/required_plugins.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/user_local_switch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_access.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_calls.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_close.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_delete.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_end_wait.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_environment.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_folder.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/cloud_fork.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/fork_title.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/plain_fork.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_describe.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_find.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_marks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_query.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_roots.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_row.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_load.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_miss.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_open.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page_meta.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page_unrun_imports.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_prompt.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_reads.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_record.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/abort_safe.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/active_at.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_effort.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_model.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_turns.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_search.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_skills.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_stop.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_summaries.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_title_lookup.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_updates.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_updates_kept_rows.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/sessions.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/settings_answer.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shortcut_counts.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shown_report.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shutdown.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shutdown/leader_unload.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/sign_in_chooser.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skill_stand_in.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills_folder.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills_watch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/slash_builtin.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state/pending_ask.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state_replies.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/status_line.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subscription_re_sign_in.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subscription_sign_in.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/suggest.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/surface.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tab_close.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/task_join.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/task_list.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/held_requests.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/worktree_creates.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/worktree_forks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_auto_run.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_sandbox.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_switch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/conversation.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/queue_edit.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/session_starts.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/skill_block.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_catalog_watch.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_legacy_read.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_refresh.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_rename.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_rename_wait.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_end.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_lines.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_summary.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unconfirmed_delete.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_check.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_notice.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_standing.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/usage.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/usage_file_writes.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/waiting_load.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspace_reads.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspaces.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspaces_file.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_auto_gc.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_forks.rs",
+     "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_walks.rs",
+     "crates/codegen/xai-grok-pager-bin/src/ts_worker_cmd.rs",
+     "crates/codegen/xai-grok-pager-bin/src/ts_worker_logout.rs",
+     "crates/codegen/xai-grok-pager-bin/src/ts_worker_mcp.rs",
+     "crates/codegen/xai-grok-pager-bin/src/worker_debug_cmd.rs",
+     "crates/codegen/xai-grok-pager/src/acp/agent_host/worker_calls.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/debug.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/ts_worker.rs",
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker_doors.rs"
+    ],
+    "removed": [
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/background_tasks.rs",
+     "crates/codegen/xai-grok-shell/src/session/acp_session_impl/hook_worker.rs"
+    ],
+    "changed": 16,
+    "same": 5,
+    "instructions_change": 3596527,
+    "rewritten": [
+     "crates/codegen/xai-grok-shell/src/leader/cursor_worker/mod.rs",
+     "crates/codegen/xai-grok-pager-bin/src/cursor_worker_cmd.rs",
+     "crates/codegen/xai-grok-pager/src/worker_controller_cmd.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/repo_url.rs",
+     "crates/codegen/xai-grok-cursor-worker/src/metrics.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "codex",
+  "from": "0.174.0",
+  "to": "0.180.0",
+  "seen": "2026-12-26",
+  "same_functions_percent": 65,
+  "functions_before": 381655,
+  "functions_after": 411227,
+  "areas": [
+   {
+    "area": "Messages and boards",
+    "added": [],
+    "removed": [],
+    "changed": 12,
+    "same": 0,
+    "instructions_change": -6958,
+    "rewritten": [
+     "agent-message-board-host/src/lib.rs",
+     "message-board/src/local.rs",
+     "tui/src/app/agent_message_consolidation.rs",
+     "message-board/src/in_memory.rs",
+     "message-board/src/tools.rs"
+    ]
+   },
+   {
+    "area": "Workflows and goals",
+    "added": [],
+    "removed": [
+     "core/src/agent/helper_daybreak/goal.rs"
+    ],
+    "changed": 16,
+    "same": 0,
+    "instructions_change": 632,
+    "rewritten": [
+     "app-server/src/request_processors/thread_goal_processor.rs",
+     "tui/src/startup_orchestration.rs",
+     "tui/src/app/thread_goal_actions.rs",
+     "ext/goal/src/api.rs",
+     "app-server/src/request_processors/thread_goal_user_context.rs"
+    ]
+   },
+   {
+    "area": "Resuming and saved state",
+    "added": [
+     "core/src/compact_audio.rs",
+     "core/src/compact_audio/retry.rs",
+     "tui/src/app/terminal_resume.rs"
+    ],
+    "removed": [],
+    "changed": 21,
+    "same": 0,
+    "instructions_change": 113288,
+    "rewritten": [
+     "tui/src/app/resume_preparation.rs",
+     "tui/src/app/resume_config.rs",
+     "core/src/compact_remote_v2_attempt.rs",
+     "tui/src/resume_picker.rs",
+     "core/src/session/guardian_checkpoint.rs"
+    ]
+   },
+   {
+    "area": "Starting and stopping agents",
+    "added": [
+     "core/src/agent/control/root_handoff.rs"
+    ],
+    "removed": [],
+    "changed": 40,
+    "same": 2,
+    "instructions_change": 89670,
+    "rewritten": [
+     "core/src/agent/control/spawn.rs",
+     "core/src/agent/control/residency.rs",
+     "core/src/agent/control/runtime_context.rs",
+     "app-server/src/external_agent_migration/session_importer.rs",
+     "core/src/agent/control/spawn_guard.rs"
+    ]
+   },
+   {
+    "area": "Workers and background tasks",
+    "added": [
+     "app-server/src/turn_metadata/worker.rs",
+     "core/src/tasks/worker.rs"
+    ],
+    "removed": [],
+    "changed": 5,
+    "same": 0,
+    "instructions_change": 14657,
+    "rewritten": [
+     "app-server/src/turn_cost_worker.rs",
+     "app-server/src/models_refresh_worker.rs",
+     "app-server/src/turn_cost_worker_chatgpt.rs",
+     "tui/src/clipboard_copy/worker.rs",
+     "core/src/session/worker_stop.rs"
+    ]
+   }
+  ]
+ },
+ {
+  "product": "claude-code",
+  "from": "2.1.356",
+  "to": "2.1.358",
+  "seen": "2026-12-26",
+  "same_functions_percent": 66.7,
+  "functions_before": 441203,
+  "functions_after": 441297,
+  "areas": []
+ }
+]

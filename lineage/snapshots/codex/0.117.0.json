@@ -1,0 +1,103 @@
+{
+ "product": "codex",
+ "version": "0.117.0",
+ "seen": "2026-12-26",
+ "released": "2026-03-26",
+ "method": "disassembly",
+ "sha256": "89b83ea8e7a16f8ea6d35cf6015e89cc98c2ef64e84065d8a65415ebf8a53b0f",
+ "functions": 194486,
+ "areas": {
+  "Resuming and saved state": {
+   "units": 5,
+   "functions": 7,
+   "instructions": 15445
+  },
+  "Starting and stopping agents": {
+   "units": 15,
+   "functions": 17,
+   "instructions": 52159
+  },
+  "Workflows and goals": {
+   "units": 1,
+   "functions": 6,
+   "instructions": 12693
+  }
+ },
+ "units": {
+  "app-server/src/external_agent_config_api.rs": [
+   "00be4160de:23606"
+  ],
+  "core/src/compact.rs": [
+   "41553a1f18:2717",
+   "b8d8138d35:689",
+   "c381c3880f:458"
+  ],
+  "core/src/compact_remote.rs": [
+   "5f36800a4d:3428",
+   "767a9447e9:1686",
+   "b8d8138d35:689",
+   "c381c3880f:458"
+  ],
+  "core/src/external_agent_config.rs": [
+   "43bcc698ed:378"
+  ],
+  "core/src/spawn.rs": [
+   "d788a6d792:3591"
+  ],
+  "core/src/tasks/compact.rs": [
+   "b8d8138d35:689"
+  ],
+  "core/src/tools/handlers/multi_agents/close_agent.rs": [
+   "c6d198197c:1535"
+  ],
+  "core/src/tools/handlers/multi_agents/resume_agent.rs": [
+   "e5c27da7f4:3731"
+  ],
+  "core/src/tools/handlers/multi_agents/send_input.rs": [
+   "31c3b1ebea:2012"
+  ],
+  "core/src/tools/handlers/multi_agents/spawn.rs": [
+   "c45f964f39:3458"
+  ],
+  "core/src/tools/handlers/multi_agents/wait.rs": [
+   "1ec2362b5b:3435",
+   "b7a9fc5c28:692"
+  ],
+  "core/src/tools/handlers/multi_agents_common.rs": [
+   "b382686b2c:271"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/assign_task.rs": [
+   "e297a6aecb:66"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/close_agent.rs": [
+   "2b6c15d870:1496"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/list_agents.rs": [
+   "5c3638356e:2406"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/message_tool.rs": [
+   "d08a73153c:1818"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/send_message.rs": [
+   "8b28cc6174:65"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/spawn.rs": [
+   "b9d8d1a314:3872"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/wait.rs": [
+   "3e5cddcf0f:2766",
+   "b7a9fc5c28:692"
+  ],
+  "core/src/tools/orchestrator.rs": [
+   "21a9c09e77:1450",
+   "379a668c1f:3617",
+   "3be0ca09a2:4999",
+   "6f36803b76:807",
+   "9d11558b18:502",
+   "f8d027b1c4:1318"
+  ],
+  "tui/src/resume_picker.rs": [
+   "ab20ccc759:2736"
+  ]
+ }
+}

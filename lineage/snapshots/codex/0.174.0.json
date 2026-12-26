@@ -1,0 +1,685 @@
+{
+ "product": "codex",
+ "version": "0.174.0",
+ "seen": "2026-12-26",
+ "released": "2026-12-04",
+ "method": "disassembly",
+ "sha256": "5a636cfee64f3f39399a37ba9808fdeb737c6d90c5534dfa90deab7b8b9126c7",
+ "functions": 381655,
+ "areas": {
+  "Messages and boards": {
+   "units": 12,
+   "functions": 80,
+   "instructions": 73896
+  },
+  "Resuming and saved state": {
+   "units": 21,
+   "functions": 100,
+   "instructions": 244673
+  },
+  "Starting and stopping agents": {
+   "units": 42,
+   "functions": 105,
+   "instructions": 198325
+  },
+  "Workers and background tasks": {
+   "units": 5,
+   "functions": 12,
+   "instructions": 21465
+  },
+  "Workflows and goals": {
+   "units": 17,
+   "functions": 82,
+   "instructions": 153494
+  }
+ },
+ "units": {
+  "agent-graph-store/src/local.rs": [
+   "93ba4901a6:274",
+   "93ba4901a6:274",
+   "9cf00f1a05:249",
+   "9ef21dafb6:297"
+  ],
+  "agent-message-board-client/src/client.rs": [
+   "1d045c67a3:46",
+   "23b9196a19:1034",
+   "319bf8d965:31",
+   "4cd0455121:1020",
+   "5a4d80883f:478",
+   "614b8ea776:3380",
+   "935c3c4286:1032",
+   "9d97ee651e:1030",
+   "9d97ee651e:1030",
+   "c26e50e1e9:1036",
+   "c714251d42:1032",
+   "caeefaf38c:1036",
+   "de3cef0c73:215",
+   "fa35ebcb16:45"
+  ],
+  "agent-message-board-client/src/notifications.rs": [
+   "2020b7d073:34",
+   "2020b7d073:34",
+   "2020b7d073:34",
+   "5edd2f2335:328",
+   "614b8ea776:3380"
+  ],
+  "agent-message-board-host/src/lib.rs": [
+   "14db0c978f:2606",
+   "22a59e35d0:610",
+   "24add5d937:467",
+   "38899d7a89:490",
+   "84940c3eec:184",
+   "9a98f44ea1:284",
+   "a715f46eb5:7781",
+   "a8c421ee7e:276"
+  ],
+  "app-server/src/external_agent_migration/processor.rs": [
+   "0380e50ada:1477",
+   "09e98409cd:1984",
+   "12a26f601b:519",
+   "2c0e938004:299",
+   "2fec1dfaf9:129",
+   "31780d2838:760",
+   "466b74ebcd:1069",
+   "4d516dc499:345",
+   "6045417706:331",
+   "67075f3def:126",
+   "9780ffe72f:377",
+   "ae92b07ca3:738",
+   "b5ebf904fb:540"
+  ],
+  "app-server/src/external_agent_migration/session_importer.rs": [
+   "09e98409cd:1984",
+   "73377867d0:2787",
+   "fd944bc839:4020"
+  ],
+  "app-server/src/models_refresh_worker.rs": [
+   "46c72bfbe7:6378",
+   "e9df9fe0ce:1635"
+  ],
+  "app-server/src/request_processors/persisted_resume_settings.rs": [
+   "9443fb9cd6:384"
+  ],
+  "app-server/src/request_processors/thread_fork_goal.rs": [
+   "a181505cab:13721"
+  ],
+  "app-server/src/request_processors/thread_goal_processor.rs": [
+   "0376dfd6ec:9976",
+   "03992efe60:4688",
+   "1a3c8dccca:2954",
+   "5bd5fb4c5f:637",
+   "8431a19e5c:12358",
+   "90707c0fcf:771",
+   "a181505cab:13721",
+   "bedce7b780:3219",
+   "e780ce879b:2167",
+   "e7b452c78b:368",
+   "e9ada90fe0:99",
+   "f8e5adae4a:1211"
+  ],
+  "app-server/src/request_processors/thread_goal_user_context.rs": [
+   "4d8b8d2d0e:4951"
+  ],
+  "app-server/src/request_processors/thread_processor/resume_permit.rs": [
+   "7cacbc00bc:537",
+   "8431a19e5c:12358"
+  ],
+  "app-server/src/turn_cost_worker.rs": [
+   "0c5cab96a0:1548",
+   "4058599c7a:237",
+   "71415ab533:6651",
+   "73cfe2dbe9:1047",
+   "807edcc1ea:381",
+   "9d9826e1d4:378"
+  ],
+  "app-server/src/turn_cost_worker_chatgpt.rs": [
+   "71415ab533:6651"
+  ],
+  "core/src/agent/control/api.rs": [
+   "0c5eb1c0c0:36",
+   "36adc7d47d:33",
+   "37cee6f702:956",
+   "47c9ad99ae:333",
+   "5c9d809eec:471",
+   "74a878697f:2452",
+   "8c08cb7299:59",
+   "d2c8655ef6:1876",
+   "e0df66ed84:633",
+   "ebce9a0aba:130"
+  ],
+  "core/src/agent/control/completion.rs": [
+   "7e58bb4c68:2725"
+  ],
+  "core/src/agent/control/guardian_root_evidence.rs": [
+   "f1f597bbcf:982"
+  ],
+  "core/src/agent/control/inspection.rs": [
+   "9474c89ea8:512"
+  ],
+  "core/src/agent/control/interrupt.rs": [
+   "74a878697f:2452"
+  ],
+  "core/src/agent/control/legacy.rs": [
+   "861a1ad20b:625",
+   "935b117ae7:2657",
+   "c2f033f589:657"
+  ],
+  "core/src/agent/control/residency.rs": [
+   "08f6ac349a:581",
+   "14db0c978f:2606",
+   "2e0832f343:932",
+   "3648bc216e:797",
+   "4f03c45d0c:928",
+   "6a0e367069:15967",
+   "7af2d14583:1077",
+   "be5e2309f2:584",
+   "c2f020fa0c:1282",
+   "c9abd6b883:866",
+   "d2d775b6af:3076",
+   "e1e9a29256:2098"
+  ],
+  "core/src/agent/control/resume.rs": [
+   "942b1cceaf:3045"
+  ],
+  "core/src/agent/control/runtime.rs": [
+   "58349b1c80:1188",
+   "ef5217f546:18443"
+  ],
+  "core/src/agent/control/runtime_context.rs": [
+   "06f2bcb8dd:6886",
+   "1d52b7d3e5:889",
+   "3c517dd933:520",
+   "761f6da734:7336",
+   "861a1ad20b:625",
+   "8c4097b769:6464",
+   "939bcaabee:529",
+   "a1caa51a46:657",
+   "bbc457c0c9:6056",
+   "dc52c6afd4:6976"
+  ],
+  "core/src/agent/control/sender_context.rs": [
+   "8efe232592:1137",
+   "ee7702e7d2:1189"
+  ],
+  "core/src/agent/control/spawn.rs": [
+   "0a9c4f8974:102",
+   "1a8bd52c48:1442",
+   "2f0f30cb5b:13487",
+   "6a0e367069:15967",
+   "771d39ab55:5998",
+   "893d951030:505",
+   "974cd4201f:677",
+   "ef5217f546:18443"
+  ],
+  "core/src/agent/control/spawn_guard.rs": [
+   "5efd46fa10:115",
+   "6a0e367069:15967",
+   "85ae88d293:5055",
+   "d540fefa73:110",
+   "e45ef2a6bf:960"
+  ],
+  "core/src/agent/control/target.rs": [
+   "f7aeb66263:116"
+  ],
+  "core/src/agent/control/user_authorization.rs": [
+   "f1f597bbcf:982"
+  ],
+  "core/src/agent/control/watch.rs": [
+   "0fecddea13:125",
+   "1a1d34ca28:740",
+   "a50f7dfdec:3630",
+   "fa9f79926c:3424"
+  ],
+  "core/src/agent/helper_daybreak/goal.rs": [
+   "bedce7b780:3219"
+  ],
+  "core/src/compact.rs": [
+   "3070c6c3ca:7924",
+   "3fc723a63b:3388",
+   "4bf03b52a4:1622",
+   "5f9d72bcf7:4928",
+   "637631f6a0:1392",
+   "85ae88d293:5055",
+   "8e9f345a2f:353",
+   "8e9f345a2f:353",
+   "9d67aa6ac2:853",
+   "d6a4855349:181",
+   "d6a4855349:181"
+  ],
+  "core/src/compact_remote_history.rs": [
+   "8892350fc5:948"
+  ],
+  "core/src/compact_remote_v2.rs": [
+   "0860b98dc8:4037",
+   "10fe9e60f5:3796",
+   "4bf03b52a4:1622",
+   "5f9d72bcf7:4928",
+   "637631f6a0:1392",
+   "844a19f308:1136",
+   "b018ebeac1:247",
+   "f097548e86:1738",
+   "f7c56109a6:2936"
+  ],
+  "core/src/compact_remote_v2_attempt.rs": [
+   "22b39edaa0:1245",
+   "4f558ab563:840",
+   "7ba597a8e9:1365",
+   "a65786a0a8:4594",
+   "e903e2de2c:3029"
+  ],
+  "core/src/compact_remote_v2_installation.rs": [
+   "11b5bf2853:326",
+   "3fc723a63b:3388"
+  ],
+  "core/src/compact_remote_v2_media.rs": [
+   "be6fc63c98:1010"
+  ],
+  "core/src/compact_token_budget.rs": [
+   "4bf03b52a4:1622",
+   "5f9d72bcf7:4928",
+   "637631f6a0:1392",
+   "ad3cf24e43:2840"
+  ],
+  "core/src/context/subagent_notification.rs": [
+   "15a6c0d979:199"
+  ],
+  "core/src/context/user_goal.rs": [
+   "6c7c0fdede:287"
+  ],
+  "core/src/session/async_compaction.rs": [
+   "0860b98dc8:4037",
+   "10fe9e60f5:3796",
+   "21e7e4a998:336",
+   "22b39edaa0:1245",
+   "39888e9972:4743",
+   "5f9d72bcf7:4928",
+   "7ba597a8e9:1365",
+   "7c3ee0ff44:814",
+   "a82f3e430e:7154",
+   "d0fed80580:8913",
+   "f097548e86:1738"
+  ],
+  "core/src/session/guardian_checkpoint.rs": [
+   "82bbee4eae:4930",
+   "9585b090a5:373",
+   "9585b090a5:373",
+   "c85c089277:3900",
+   "f8b3eefb9f:3417"
+  ],
+  "core/src/session/worker_stop.rs": [
+   "74a878697f:2452"
+  ],
+  "core/src/spawn.rs": [
+   "7f5b398bd7:3899",
+   "8d73e1de69:3918"
+  ],
+  "core/src/tasks/compact.rs": [
+   "4bf03b52a4:1622"
+  ],
+  "core/src/thread_spawn.rs": [
+   "c4bc60239b:3957"
+  ],
+  "core/src/tools/handlers/multi_agents/close_agent.rs": [
+   "36e7187ba7:947",
+   "935b117ae7:2657"
+  ],
+  "core/src/tools/handlers/multi_agents/resume_agent.rs": [
+   "942b1cceaf:3045"
+  ],
+  "core/src/tools/handlers/multi_agents/send_input.rs": [
+   "3141636182:2288"
+  ],
+  "core/src/tools/handlers/multi_agents/spawn.rs": [
+   "7588d695e7:3308",
+   "def4973132:109"
+  ],
+  "core/src/tools/handlers/multi_agents/wait.rs": [
+   "a50f7dfdec:3630",
+   "e46452effe:655"
+  ],
+  "core/src/tools/handlers/multi_agents_spec.rs": [
+   "0b1702d21d:504",
+   "1c15bb0c02:228",
+   "388e55bd46:1377",
+   "97a227126d:1172",
+   "fe396f1274:644"
+  ],
+  "core/src/tools/handlers/multi_agents_v2.rs": [
+   "47f561e714:132",
+   "82fff70e7b:2306"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/followup_task.rs": [
+   "82fff70e7b:2306"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/interrupt_agent.rs": [
+   "3c007b2d3e:957"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/list_agents.rs": [
+   "1456d64786:684"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/message_tool.rs": [
+   "196c2d82a1:1943",
+   "82fff70e7b:2306"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/send_message.rs": [
+   "196c2d82a1:1943"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/spawn.rs": [
+   "2c328d5bb4:587",
+   "c4bc60239b:3957"
+  ],
+  "core/src/tools/handlers/multi_agents_v2/wait.rs": [
+   "2c449ef8a6:1070"
+  ],
+  "core/src/tools/orchestrator.rs": [
+   "37e5c7151e:710",
+   "4681f8d94d:176",
+   "4681f8d94d:176",
+   "6c83ca0845:4048",
+   "6db130f79e:1312",
+   "7c4d2e1db7:4301",
+   "7e86dbc7c7:688",
+   "9974c1ae51:4662",
+   "bb98cf0678:4289",
+   "c94098dd19:174",
+   "da3f8bc950:2998",
+   "eac36ef0fe:3906"
+  ],
+  "ext/agent-message-board/src/backend.rs": [
+   "350cfa7a7e:108",
+   "7bd19f4c38:3195",
+   "e2f05ade77:13"
+  ],
+  "ext/agent-message-board/src/extension.rs": [
+   "54dfa9dbba:707"
+  ],
+  "ext/agent-message-board/src/mcp.rs": [
+   "49ac5f94b4:37",
+   "7bd19f4c38:3195",
+   "fb83c73438:193",
+   "fbc3f7fec1:503"
+  ],
+  "ext/goal/src/accounting.rs": [
+   "346124f190:65",
+   "7a997612dd:3132",
+   "b4c56da5c5:2238",
+   "f77efeb26f:65"
+  ],
+  "ext/goal/src/api.rs": [
+   "1a3c8dccca:2954",
+   "66e2673b1f:2496",
+   "994a5551f0:142",
+   "a181505cab:13721",
+   "bedce7b780:3219",
+   "e780ce879b:2167"
+  ],
+  "ext/goal/src/extension.rs": [
+   "014899ef83:3555",
+   "18440013cf:54",
+   "1858dba091:86",
+   "714c9dfde2:875",
+   "8eaaa90edb:323",
+   "91966b2037:304",
+   "94395846c2:2084",
+   "9f6da79eab:1334",
+   "be9fbdb25b:406",
+   "c2e95eebdf:390",
+   "cc88d9af62:376"
+  ],
+  "ext/goal/src/metrics.rs": [
+   "874e08108d:4797"
+  ],
+  "ext/goal/src/runtime.rs": [
+   "014899ef83:3555",
+   "2840509b78:180",
+   "6515528a19:3326",
+   "7a2891cd3a:1821",
+   "874e08108d:4797",
+   "94395846c2:2084",
+   "9f852395ee:158",
+   "a181505cab:13721",
+   "b17fd432d5:1368",
+   "b4c56da5c5:2238",
+   "c2e95eebdf:390",
+   "ccfd98df2f:161",
+   "dadc394c03:103",
+   "dadc394c03:103",
+   "e780ce879b:2167"
+  ],
+  "ext/goal/src/steering.rs": [
+   "0a0b59e0c9:23",
+   "0a0b59e0c9:23",
+   "6557c710b5:41",
+   "9dac6f0c9b:41",
+   "db72868ea1:60",
+   "db82d34be9:41",
+   "fef86b54e8:30"
+  ],
+  "ext/goal/src/tool.rs": [
+   "34c458675f:141",
+   "43eeba4600:327",
+   "6515528a19:3326",
+   "7a997612dd:3132",
+   "bedce7b780:3219"
+  ],
+  "message-board/src/api.rs": [
+   "2407df0391:49"
+  ],
+  "message-board/src/in_memory.rs": [
+   "06740f9e84:237",
+   "118eccbe14:231",
+   "2109f74bcc:113",
+   "23ed70802f:881",
+   "28bd3a96c6:668",
+   "3ab92beb53:89",
+   "3d0fae03aa:113",
+   "5e2a277f6b:511",
+   "5fdd4b68e5:90",
+   "68ad593d37:116",
+   "6a8853b4c1:184",
+   "6d90666551:154",
+   "6e07f52150:111",
+   "72e2cf36e5:242",
+   "7a02ac0b3f:3231",
+   "802b9ea013:72",
+   "81b1fea5c2:57",
+   "8d65e55e26:560",
+   "8fa2f313ae:72",
+   "a1898344ea:556",
+   "a774344b60:380",
+   "beccf40ef1:1728",
+   "c93e5a1ee6:245",
+   "cec73716d5:1660",
+   "d71929903c:163",
+   "e240d71ffa:668",
+   "f552b36ab6:548"
+  ],
+  "message-board/src/local.rs": [
+   "05bcdbd1ba:3031",
+   "0b46385401:5759",
+   "0d4dc192c2:201",
+   "3c61d0a1eb:369",
+   "403e939c23:4066",
+   "668d715654:323",
+   "707aaaac32:3126",
+   "99b2562df5:548",
+   "a387cf86f0:86",
+   "a8f9c47471:72",
+   "b2f5c054c0:1649",
+   "cefab4861e:489",
+   "e661342fbb:2254",
+   "f3ddf54b6f:68"
+  ],
+  "message-board/src/permissions.rs": [
+   "4f1cf2ea6f:589"
+  ],
+  "message-board/src/tools.rs": [
+   "4dfb51ab38:340",
+   "8d1fab9f5f:5548"
+  ],
+  "state/src/runtime/external_agent_config_imports.rs": [
+   "12a26f601b:519",
+   "2c0e938004:299"
+  ],
+  "state/src/runtime/goals.rs": [
+   "014899ef83:3555",
+   "4629944b9d:1082",
+   "6515528a19:3326",
+   "68e318cff7:2305",
+   "7a2891cd3a:1821",
+   "7a997612dd:3132",
+   "874e08108d:4797",
+   "8c6fd0a2ff:924",
+   "90b952ba09:299",
+   "987e9ede6d:2874",
+   "9f6da79eab:1334",
+   "a181505cab:13721",
+   "aab60e3e70:797",
+   "b4c56da5c5:2238",
+   "bedce7b780:3219",
+   "bffd87d59f:209",
+   "d907e0201e:294",
+   "e780ce879b:2167",
+   "fe6c93ddc9:793"
+  ],
+  "tui/src/app/agent_message_consolidation.rs": [
+   "8f464732e3:313",
+   "d52f6fd70e:1007"
+  ],
+  "tui/src/app/resume_config.rs": [
+   "04886df2b7:1472",
+   "1132881e15:3739",
+   "5d9e8a303e:5864",
+   "80b84659e0:4485",
+   "beedaaf3dd:5048",
+   "c3525926ce:5086",
+   "c7d156add2:133",
+   "c8041ec712:4649",
+   "d54f05aa2f:7175"
+  ],
+  "tui/src/app/resume_preparation.rs": [
+   "06b3cfee67:642",
+   "28dd0480da:3365",
+   "47d87b2414:817",
+   "6ccd0eb296:37737",
+   "71139ce1b7:5434",
+   "b2d024505e:1098",
+   "b88d9ca7a2:5238",
+   "c3525926ce:5086",
+   "de1cc91223:382",
+   "e7775a08d4:491",
+   "fdcb8dff47:106",
+   "fdcb8dff47:106",
+   "ffcdeb864c:1004"
+  ],
+  "tui/src/app/sidebar_subagents.rs": [
+   "39a6b42a70:516",
+   "3ff47dd51d:850",
+   "d4e40fc9fb:405",
+   "f359464757:2832"
+  ],
+  "tui/src/app/thread_goal_actions.rs": [
+   "2784e353dc:216",
+   "3030ff3d7b:4947",
+   "33401b8a24:685",
+   "732093ab3d:555",
+   "968eeff20f:318",
+   "ba78b24218:558",
+   "c047dc1ba3:212",
+   "c5f27ebf1e:1981",
+   "e5e1080623:196"
+  ],
+  "tui/src/app_server_session/external_agent_config.rs": [
+   "3d858768e4:2777"
+  ],
+  "tui/src/clipboard_copy/worker.rs": [
+   "04477a1671:143",
+   "06a7239a6c:342",
+   "dc0eec7f71:273"
+  ],
+  "tui/src/external_agent_config_migration/flow.rs": [
+   "3d858768e4:2777"
+  ],
+  "tui/src/external_agent_config_migration/mod.rs": [
+   "3d858768e4:2777",
+   "8bbec75477:218"
+  ],
+  "tui/src/external_agent_config_migration/model.rs": [
+   "716cdaf8bf:101",
+   "8fb815198b:485"
+  ],
+  "tui/src/external_agent_config_migration/render.rs": [
+   "52d0e38648:1975"
+  ],
+  "tui/src/external_agent_config_migration/source.rs": [
+   "3d858768e4:2777"
+  ],
+  "tui/src/goal_files.rs": [
+   "ba78b24218:558",
+   "c5f27ebf1e:1981",
+   "fab1eafa2d:342"
+  ],
+  "tui/src/resume_permissions.rs": [
+   "6d47998154:928"
+  ],
+  "tui/src/resume_picker.rs": [
+   "01f9a84207:47",
+   "064ef99c22:64",
+   "0b1d0e2893:225",
+   "0c6fb327fd:508",
+   "1132881e15:3739",
+   "129f20e1a2:230",
+   "16609d3558:550",
+   "20aae67013:83",
+   "2326a0ed64:64",
+   "2880dead32:89",
+   "28dd0480da:3365",
+   "2c87868a87:4003",
+   "2d4026c924:39",
+   "360fa02516:2797",
+   "3b7f9a5823:85",
+   "4a31c993b9:3731",
+   "630e697d9c:261",
+   "6ccd0eb296:37737",
+   "71139ce1b7:5434",
+   "80b84659e0:4485",
+   "82089f53b2:134",
+   "85773d6f7e:432",
+   "87fdeea311:304",
+   "8e960f1ed6:452",
+   "9b5b011ef6:5407",
+   "9c5e8bc2df:239",
+   "afe7bd1ff0:957",
+   "b3117568a9:742",
+   "bb3c947c8a:117",
+   "c3525926ce:5086",
+   "ce0ca8ab4c:514",
+   "df08d0684f:112",
+   "dfea89528f:684",
+   "dfea89528f:684",
+   "e62ec39d9c:603",
+   "ea96eb6cd8:203",
+   "eb0f9f2524:519",
+   "f731ec56dd:10768"
+  ],
+  "tui/src/resume_picker/sources.rs": [
+   "4c2be1cbfc:3063",
+   "afe7bd1ff0:957",
+   "f679dbfd2f:111"
+  ],
+  "tui/src/resume_picker_transcript_preview.rs": [
+   "d1e931fc19:988"
+  ],
+  "tui/src/session_resume.rs": [
+   "1132881e15:3739",
+   "15d6d8078e:340",
+   "6387e9bb19:956",
+   "80b84659e0:4485",
+   "87e0fed7f9:975"
+  ],
+  "tui/src/startup_orchestration.rs": [
+   "345c38385f:608",
+   "a070b9ef15:17783"
+  ]
+ }
+}

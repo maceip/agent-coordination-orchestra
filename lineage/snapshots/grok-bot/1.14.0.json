@@ -1,0 +1,524 @@
+{
+ "product": "grok-bot",
+ "version": "1.14.0",
+ "seen": "2026-12-26",
+ "method": "script",
+ "sha256": "9d30d801890220a65b6482f51202cd2f53ea9e5b2ed39c97a42f9eae995d1ebc",
+ "areas": {
+  "Messages and boards": {
+   "units": 5
+  },
+  "Ownership": {
+   "units": 14
+  },
+  "Resuming and saved state": {
+   "units": 25
+  },
+  "Starting and stopping agents": {
+   "units": 98
+  },
+  "Workers and background tasks": {
+   "units": 9
+  },
+  "Workflows and goals": {
+   "units": 14
+  }
+ },
+ "units": {
+  "local-exec-daemon/Arabic_heh_goal": [
+   "08d26bc5ba"
+  ],
+  "local-exec-daemon/BackgroundShellSpawnArgs": [
+   "899cd5fd2d"
+  ],
+  "local-exec-daemon/BackgroundShellSpawnError": [
+   "1d637d8b8c"
+  ],
+  "local-exec-daemon/BackgroundShellSpawnResult": [
+   "15f07dbfb5"
+  ],
+  "local-exec-daemon/BackgroundShellSpawnSuccess": [
+   "26df657cc6"
+  ],
+  "local-exec-daemon/CheckSubagent": [
+   "977ff28e95"
+  ],
+  "local-exec-daemon/ClaimEmailInbox": [
+   "21ffa521e8"
+  ],
+  "local-exec-daemon/CustomSubagent": [
+   "de49e93655"
+  ],
+  "local-exec-daemon/CustomSubagentPermissionMode": [
+   "5703aef6d1"
+  ],
+  "local-exec-daemon/ForceBackgroundSubagentArgs": [
+   "9e1ba2f206"
+  ],
+  "local-exec-daemon/ForceBackgroundSubagentResult": [
+   "a2d073eacf"
+  ],
+  "local-exec-daemon/ForceBackgroundSubagentStatus": [
+   "3ee354b515"
+  ],
+  "local-exec-daemon/MessageSubagent": [
+   "ab11de1018"
+  ],
+  "local-exec-daemon/PostCompactRequestQuery": [
+   "8180b3c558"
+  ],
+  "local-exec-daemon/PostCompactRequestResponse": [
+   "0a302143b2"
+  ],
+  "local-exec-daemon/PreCompactRequestQuery": [
+   "51fceb5402"
+  ],
+  "local-exec-daemon/PreCompactRequestResponse": [
+   "b8b334e184"
+  ],
+  "local-exec-daemon/SUBAGENT": [
+   "e1d034cfa0"
+  ],
+  "local-exec-daemon/SelectedSubagent": [
+   "560415493b"
+  ],
+  "local-exec-daemon/ShellSpawnError": [
+   "be796c0218"
+  ],
+  "local-exec-daemon/StopSubagent": [
+   "439a0a98c2"
+  ],
+  "local-exec-daemon/SubagentArgs": [
+   "c9c497dbf3"
+  ],
+  "local-exec-daemon/SubagentAwaitArgs": [
+   "c34e9314ce"
+  ],
+  "local-exec-daemon/SubagentAwaitComplete": [
+   "545adb7267"
+  ],
+  "local-exec-daemon/SubagentAwaitError": [
+   "713078ac21"
+  ],
+  "local-exec-daemon/SubagentAwaitNotFound": [
+   "23f7ff283b"
+  ],
+  "local-exec-daemon/SubagentAwaitResult": [
+   "a7de3dce7a"
+  ],
+  "local-exec-daemon/SubagentAwaitStillRunning": [
+   "dae36be96d"
+  ],
+  "local-exec-daemon/SubagentBackgroundReason": [
+   "e0e74cec65"
+  ],
+  "local-exec-daemon/SubagentControlFailure": [
+   "cea84c9075"
+  ],
+  "local-exec-daemon/SubagentError": [
+   "05a11cf14c"
+  ],
+  "local-exec-daemon/SubagentExecutionEnvironment": [
+   "c09ffeefb2"
+  ],
+  "local-exec-daemon/SubagentResult": [
+   "f3587d0eb1"
+  ],
+  "local-exec-daemon/SubagentStartRequestQuery": [
+   "ba1eadb403"
+  ],
+  "local-exec-daemon/SubagentStartRequestResponse": [
+   "a7178f63ec"
+  ],
+  "local-exec-daemon/SubagentStopRequestQuery": [
+   "c4753a89ce"
+  ],
+  "local-exec-daemon/SubagentStopRequestResponse": [
+   "6a815634b8"
+  ],
+  "local-exec-daemon/SubagentSuccess": [
+   "3a1333cb6f"
+  ],
+  "local-exec-daemon/XF86Journal": [
+   "467a5e51af"
+  ],
+  "local-exec-daemon/agent_message": [
+   "c6470b4d67"
+  ],
+  "local-exec-daemon/authority": [
+   "a40ca22f74"
+  ],
+  "local-exec-daemon/backgroundShellSpawnArgs": [
+   "e6073cf7e1"
+  ],
+  "local-exec-daemon/background_shell_spawn_args": [
+   "914b9526fe"
+  ],
+  "local-exec-daemon/background_shell_spawn_result": [
+   "734b420a77"
+  ],
+  "local-exec-daemon/compact": [
+   "4f19bfcb84"
+  ],
+  "local-exec-daemon/compactSummary": [
+   "23c1311dd0"
+  ],
+  "local-exec-daemon/compact_summary": [
+   "7b019392d1"
+  ],
+  "local-exec-daemon/customSubagents": [
+   "66449f0463"
+  ],
+  "local-exec-daemon/custom_subagents": [
+   "863eeb0c7d"
+  ],
+  "local-exec-daemon/custom_subagents_info_complete": [
+   "590a17886f"
+  ],
+  "local-exec-daemon/desktop_lease": [
+   "62c67f1449"
+  ],
+  "local-exec-daemon/desktop_lease_actor_id": [
+   "da8d04ad81"
+  ],
+  "local-exec-daemon/direct_meta_parent_child_subagent": [
+   "2e96c79418"
+  ],
+  "local-exec-daemon/force_background_subagent_args": [
+   "5d1e520738"
+  ],
+  "local-exec-daemon/force_background_subagent_result": [
+   "9cb7fbde2c"
+  ],
+  "local-exec-daemon/holdsLease": [
+   "54a0da7048"
+  ],
+  "local-exec-daemon/isFirstCompaction": [
+   "3f0787e6a5"
+  ],
+  "local-exec-daemon/isParallelWorker": [
+   "44c06762de"
+  ],
+  "local-exec-daemon/is_first_compaction": [
+   "60a05eb8ca"
+  ],
+  "local-exec-daemon/is_parallel_worker": [
+   "7dd57dd68c"
+  ],
+  "local-exec-daemon/journal": [
+   "3887a188e4"
+  ],
+  "local-exec-daemon/journalEpoch": [
+   "04c6ef0315"
+  ],
+  "local-exec-daemon/journal_epoch": [
+   "758eee6097"
+  ],
+  "local-exec-daemon/leaseHeld": [
+   "2877246d82"
+  ],
+  "local-exec-daemon/leaseLaunch": [
+   "d3df42988c"
+  ],
+  "local-exec-daemon/mailbox": [
+   "23c5f3fbd7"
+  ],
+  "local-exec-daemon/mailbox_not_found": [
+   "f469bc1531"
+  ],
+  "local-exec-daemon/messagesToCompact": [
+   "c7b4122478"
+  ],
+  "local-exec-daemon/messages_to_compact": [
+   "cb3690fe4a"
+  ],
+  "local-exec-daemon/messages_worker_exited": [
+   "ebd564fea0"
+  ],
+  "local-exec-daemon/messages_worker_failed": [
+   "b159dddfce"
+  ],
+  "local-exec-daemon/onSpawnError": [
+   "f59270f12e"
+  ],
+  "local-exec-daemon/outageLedger": [
+   "09e3023c1c"
+  ],
+  "local-exec-daemon/pausedLeaseRetryMs": [
+   "3d1272906b"
+  ],
+  "local-exec-daemon/posix_spawn_probe": [
+   "88d5648bb2"
+  ],
+  "local-exec-daemon/post_compact": [
+   "cea7d19716"
+  ],
+  "local-exec-daemon/pre_compact": [
+   "4446f7f0c4"
+  ],
+  "local-exec-daemon/resumeArmDelayMs": [
+   "c3066b37d9"
+  ],
+  "local-exec-daemon/resume_agent_id": [
+   "3b6c56271c"
+  ],
+  "local-exec-daemon/selectedSubagents": [
+   "98255492ae"
+  ],
+  "local-exec-daemon/selected_subagents": [
+   "0ed4e34b25"
+  ],
+  "local-exec-daemon/sendLease": [
+   "259a96017f"
+  ],
+  "local-exec-daemon/spawnArgs": [
+   "bfbef0f34e"
+  ],
+  "local-exec-daemon/spawnErrorCode": [
+   "23083b3f55"
+  ],
+  "local-exec-daemon/spawnSandboxedDesktopStdioChild": [
+   "459e4bb49f"
+  ],
+  "local-exec-daemon/spawnSidecar": [
+   "bbe1d97ec3"
+  ],
+  "local-exec-daemon/spawnSidecarProcess": [
+   "6603bbb956"
+  ],
+  "local-exec-daemon/spawn_error": [
+   "1c11302856"
+  ],
+  "local-exec-daemon/subagentId": [
+   "b00d25e55a"
+  ],
+  "local-exec-daemon/subagentType": [
+   "aa8bd1f1a1"
+  ],
+  "local-exec-daemon/subagent_args": [
+   "571aa59ee2"
+  ],
+  "local-exec-daemon/subagent_await_args": [
+   "c7cf3e8a65"
+  ],
+  "local-exec-daemon/subagent_await_result": [
+   "d397e16ee1"
+  ],
+  "local-exec-daemon/subagent_id": [
+   "64326ad5ae"
+  ],
+  "local-exec-daemon/subagent_model": [
+   "261524ac0b"
+  ],
+  "local-exec-daemon/subagent_result": [
+   "ee6781d329"
+  ],
+  "local-exec-daemon/subagent_start": [
+   "1cb5b6eb4b"
+  ],
+  "local-exec-daemon/subagent_stop": [
+   "0eb29b2edb"
+  ],
+  "local-exec-daemon/subagent_type": [
+   "64b7cc650b"
+  ],
+  "local-exec-daemon/subagents": [
+   "5ad4bbd5c1"
+  ],
+  "local-exec-daemon/teammates": [
+   "b70bdeb919"
+  ],
+  "local-exec-daemon/windows_spawn_probe": [
+   "cc0becaca0"
+  ],
+  "local-exec-daemon/workerData": [
+   "3e8ac1fb0a"
+  ],
+  "local-exec-daemon/workerEntryPath": [
+   "6456b85f24"
+  ],
+  "local-exec-daemon/worker_threads": [
+   "a995874aab"
+  ],
+  "node-agent-coordinator/AddGrokBotAgentManager": [
+   "dfc3bb2e5a"
+  ],
+  "node-agent-coordinator/CheckSubagent": [
+   "977ff28e95"
+  ],
+  "node-agent-coordinator/ClaimEmailInbox": [
+   "21ffa521e8"
+  ],
+  "node-agent-coordinator/GROK_BOT_POOL_WORKER_REFUSED": [
+   "0b6c81aacc"
+  ],
+  "node-agent-coordinator/GetGrokBotTeammateCreateOptions": [
+   "c807ca1a95"
+  ],
+  "node-agent-coordinator/GrokBotSubagentActivityChange": [
+   "50cc4c0722"
+  ],
+  "node-agent-coordinator/ListGrokBotAgentManagers": [
+   "46c33029bc"
+  ],
+  "node-agent-coordinator/MessageSubagent": [
+   "ab11de1018"
+  ],
+  "node-agent-coordinator/PRIVATE_WORKERS_DISABLED": [
+   "e8c9be5796"
+  ],
+  "node-agent-coordinator/RemoveGrokBotAgentManager": [
+   "232d621b65"
+  ],
+  "node-agent-coordinator/StopSubagent": [
+   "439a0a98c2"
+  ],
+  "node-agent-coordinator/TEAMMATE": [
+   "51668b6985"
+  ],
+  "node-agent-coordinator/allow_command_links_potentially_unsafe_please_only_": [
+   "b90ffd2a10"
+  ],
+  "node-agent-coordinator/authority": [
+   "73cc85132a"
+  ],
+  "node-agent-coordinator/claim_offer": [
+   "904183971f"
+  ],
+  "node-agent-coordinator/claim_tapped": [
+   "50bcd53f30"
+  ],
+  "node-agent-coordinator/clearUnlistedTeammateBot": [
+   "fe4cf9ce99"
+  ],
+  "node-agent-coordinator/compact": [
+   "e4b5886f7f"
+  ],
+  "node-agent-coordinator/coordinator": [
+   "dc91f29707"
+  ],
+  "node-agent-coordinator/createAgentWorkflow": [
+   "409851aeb5"
+  ],
+  "node-agent-coordinator/deleteAgentWorkflow": [
+   "29ef8b4fa4"
+  ],
+  "node-agent-coordinator/emitSubagentsChanged": [
+   "06c407b0e8"
+  ],
+  "node-agent-coordinator/getAgentWorkflows": [
+   "9f69609470"
+  ],
+  "node-agent-coordinator/getSubagents": [
+   "234d1a1bc2"
+  ],
+  "node-agent-coordinator/hasRunningSubagents": [
+   "c077cf31d2"
+  ],
+  "node-agent-coordinator/has_running_subagents": [
+   "cac737d924"
+  ],
+  "node-agent-coordinator/helper_spawn_failed": [
+   "84ee05c26c"
+  ],
+  "node-agent-coordinator/importAgentWorkflowText": [
+   "3628f2b92c"
+  ],
+  "node-agent-coordinator/importAgentWorkflowUrl": [
+   "ce9d345dc6"
+  ],
+  "node-agent-coordinator/invite_teammates": [
+   "1226cf0c55"
+  ],
+  "node-agent-coordinator/isTeammateBuilderRequested": [
+   "ad6e9d7fa2"
+  ],
+  "node-agent-coordinator/journal": [
+   "478432cf58"
+  ],
+  "node-agent-coordinator/presumed": [
+   "5851668837"
+  ],
+  "node-agent-coordinator/promotedWorkflowId": [
+   "d819fb9c4e"
+  ],
+  "node-agent-coordinator/received_agent_message": [
+   "bf5efa3992"
+  ],
+  "node-agent-coordinator/respawn": [
+   "45665d8567"
+  ],
+  "node-agent-coordinator/respawn_limit": [
+   "31d8be1644"
+  ],
+  "node-agent-coordinator/restoredWorkflowId": [
+   "58edaa7869"
+  ],
+  "node-agent-coordinator/resume_lower_s": [
+   "8c2c63d5e0"
+  ],
+  "node-agent-coordinator/resume_upper_s": [
+   "33d858c040"
+  ],
+  "node-agent-coordinator/runAgentWorkflowNow": [
+   "a4cf459752"
+  ],
+  "node-agent-coordinator/sent_agent_message": [
+   "88947b21cb"
+  ],
+  "node-agent-coordinator/sharedInPlaceTeammates": [
+   "eb79a9bdce"
+  ],
+  "node-agent-coordinator/sharedWithTeammates": [
+   "d637fae0ed"
+  ],
+  "node-agent-coordinator/spawnLocalExecDaemon": [
+   "7a26ea63b5"
+  ],
+  "node-agent-coordinator/spawned": [
+   "54e693dcc9"
+  ],
+  "node-agent-coordinator/subagent": [
+   "04e42b1d22"
+  ],
+  "node-agent-coordinator/subagentActivity": [
+   "289f42da17"
+  ],
+  "node-agent-coordinator/subagentId": [
+   "e70879db2d"
+  ],
+  "node-agent-coordinator/subagent_activity": [
+   "70a328b54c"
+  ],
+  "node-agent-coordinator/subagent_id": [
+   "0e103011ff"
+  ],
+  "node-agent-coordinator/subagents": [
+   "78c609f9e8"
+  ],
+  "node-agent-coordinator/teammate": [
+   "504f032830"
+  ],
+  "node-agent-coordinator/teammates": [
+   "9d40758c67"
+  ],
+  "node-agent-coordinator/teammatesAddAccounts": [
+   "78fd51d617"
+  ],
+  "node-agent-coordinator/updateAgentWorkflow": [
+   "0b9f50e80a"
+  ],
+  "node-agent-coordinator/updateUnlistedTeammateBotsFromRoster": [
+   "c83c88c3ee"
+  ],
+  "node-agent-coordinator/workflow": [
+   "345317e959"
+  ],
+  "node-agent-coordinator/workflowId": [
+   "09c3677896"
+  ],
+  "node-agent-coordinator/workflows": [
+   "fbd198a3c7"
+  ]
+ }
+}

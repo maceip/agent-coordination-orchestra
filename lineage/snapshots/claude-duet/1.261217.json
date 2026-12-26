@@ -1,0 +1,734 @@
+{
+ "product": "claude-duet",
+ "version": "1.261217",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "7c3f8936722e11867507879b648ce78703d486f68e17dc8f96d2a6302cfca726",
+ "functions": 1154766,
+ "areas": {
+  "Ownership": {
+   "units": 1,
+   "functions": 1,
+   "instructions": 30
+  },
+  "Resuming and saved state": {
+   "units": 126,
+   "functions": 129,
+   "instructions": 43250
+  },
+  "Starting and stopping agents": {
+   "units": 4,
+   "functions": 6,
+   "instructions": 5591
+  },
+  "Workers and background tasks": {
+   "units": 4,
+   "functions": 8,
+   "instructions": 522
+  },
+  "Workflows and goals": {
+   "units": 63,
+   "functions": 103,
+   "instructions": 21865
+  }
+ },
+ "units": {
+  "AiboFeatureCore/AiboCoordinatorModelSetting.swift": [
+   "8d2ef92e57:390",
+   "97228a71ae:111",
+   "ee7b74c0de:366",
+   "fdad8b2aba:237"
+  ],
+  "AiboMacGoToFeature/AppKitAiboGoToTableCoordinator.swift": [
+   "6ae42cffcb:37",
+   "71ee605e7c:209",
+   "d5f95a3c79:37"
+  ],
+  "AiboMacWhatsNewFeature/AppKitAiboMacWhatsNewResumeOffer.swift": [
+   "8410dd9f0a:5",
+   "e9a40a19d4:5"
+  ],
+  "AiboTasksModels/AiboSharedRooms+Teammates.swift": [
+   "ab41f35351:40",
+   "d68c025c4b:145"
+  ],
+  "AiboTasksUI/AiboCompactList.swift": [
+   "625851349b:7"
+  ],
+  "AiboVoiceFeature/AppKitAiboCallPanelCompact.swift": [
+   "80ed003ce4:6"
+  ],
+  "ClaudeCode/ResumeWarmPing+ProjectComposer.swift": [
+   "67f92f1eb6:202"
+  ],
+  "ClaudeCode/ResumeWarmPing.swift": [
+   "5224860907:32"
+  ],
+  "ClaudeCompositeTextSelection/AppKitCompositeTextSelectionCoordinator+Geometry.swift": [
+   "4ace20bef6:141"
+  ],
+  "ClaudeCompositeTextSelection/AppKitCompositeTextSelectionCoordinator+Pointer.swift": [
+   "0dbf9878ad:8",
+   "2e0daae074:24",
+   "3e7847fe6e:8",
+   "44c29d40b2:8",
+   "4c9059f801:8",
+   "70ea113a31:7",
+   "9b16f133d7:65",
+   "b2605f1034:8",
+   "bd320ec593:8",
+   "d5f2e16a53:8",
+   "fed678899e:63",
+   "ffd7c00a3f:45"
+  ],
+  "ClaudeCompositeTextSelection/AppKitCompositeTextSelectionCoordinator+Translation.swift": [
+   "aef34df90f:8"
+  ],
+  "ClaudeCompositeTextSelection/AppKitCompositeTextSelectionCoordinator.swift": [
+   "185b208768:293",
+   "389e49a44f:5",
+   "843eec7608:7",
+   "855fd65830:8",
+   "92f8dccbe6:7",
+   "9934d31dca:5",
+   "9b572d501e:7",
+   "a891d3a730:7",
+   "c71a0ca67e:8",
+   "c76c8bd515:5",
+   "cae60f7ef8:7",
+   "cb54e6cf41:5"
+  ],
+  "ClaudeCompositeTextSelection/CompositeTextSelectionCoordinator+Geometry.swift": [
+   "cb9250e462:158"
+  ],
+  "ClaudeNetworkingCommon/RefusedAuthorityKeys.swift": [
+   "7dd76b8de7:30"
+  ],
+  "ClaudeScriptedWindow/AppKitScriptWorker.swift": [
+   "96b7ef5aa3:9",
+   "a897a2b3e0:10",
+   "e2931e6761:9"
+  ],
+  "ClaudeScriptedWindow/AppKitScriptWorkerView.swift": [
+   "6f6d9047f9:27",
+   "84f0c911dd:27"
+  ],
+  "aibo_approval_headline_resume_routine": [
+   "1c21ff666f:5468"
+  ],
+  "aibo_approval_note_later_workflows": [
+   "40e61304df:161"
+  ],
+  "aibo_chat_pdf_teammate": [
+   "34399baccc:3611",
+   "5f8ffadc7a:1514"
+  ],
+  "aibo_code_routines_ask_resume": [
+   "54337daf29:81",
+   "6de0c44c4a:4"
+  ],
+  "aibo_code_routines_confirm_resume": [
+   "1974483174:120",
+   "47e5feade6:568",
+   "9883c09a42:353"
+  ],
+  "aibo_code_routines_resume": [
+   "026e42c74f:841",
+   "0c464155ab:1140",
+   "1885eed5d5:633",
+   "4c7c92c40e:731",
+   "707fe499d5:486",
+   "853479c47a:862",
+   "9883c09a42:353"
+  ],
+  "aibo_code_routines_resume_failed": [
+   "1a3f2ece79:109"
+  ],
+  "aibo_code_routines_resumed": [
+   "0281099e45:160",
+   "776dd18152:231",
+   "dcc53e6ae9:4"
+  ],
+  "aibo_coordinator_fast_mode_needs_credits": [
+   "a9e2ed0bd6:458"
+  ],
+  "aibo_coordinator_fast_mode_needs_credits_in_settings": [
+   "2001172192:868"
+  ],
+  "aibo_coordinator_fast_mode_needs_credits_usage": [
+   "2001172192:868"
+  ],
+  "aibo_coordinator_fast_mode_needs_plan_desktop": [
+   "2001172192:868",
+   "a9e2ed0bd6:458"
+  ],
+  "aibo_coordinator_fast_mode_note_every_chat_desktop": [
+   "c862b0b461:130"
+  ],
+  "aibo_coordinator_fast_mode_note_grouped": [
+   "c862b0b461:130"
+  ],
+  "aibo_coordinator_fast_mode_off_failed": [
+   "7da22ba6b6:96",
+   "bff091d874:149"
+  ],
+  "aibo_coordinator_fast_mode_on_failed": [
+   "4fb2bd8110:96",
+   "bff091d874:149"
+  ],
+  "aibo_coordinator_fast_mode_toggle": [
+   "563ba64b59:499",
+   "69d8ba0a68:96",
+   "8d2915a237:194",
+   "e85f2bdc69:117"
+  ],
+  "aibo_coordinator_model_header": [
+   "f6527f4bd8:96"
+  ],
+  "aibo_coordinator_model_not_saved": [
+   "714679f882:124"
+  ],
+  "aibo_coordinator_model_saved": [
+   "695de0db73:96"
+  ],
+  "aibo_coordinator_model_swapped": [
+   "03acb70c1b:212",
+   "a54785e096:504"
+  ],
+  "aibo_coordinator_model_swapped_from_default": [
+   "03acb70c1b:212",
+   "a54785e096:504"
+  ],
+  "aibo_coordinator_model_swapped_to_default": [
+   "03acb70c1b:212",
+   "a54785e096:504"
+  ],
+  "aibo_coordinator_runtime_default": [
+   "5e301f984a:155",
+   "a59d8e4c0f:244",
+   "b0fed2ff81:312"
+  ],
+  "aibo_data_delete_resumes_at": [
+   "c1f2d6ca37:269"
+  ],
+  "aibo_data_delete_resumes_on": [
+   "c1f2d6ca37:269"
+  ],
+  "aibo_draft_unfinished_edit_resume": [
+   "a8a818fd48:319"
+  ],
+  "aibo_duet_usage_resume": [
+   "0b915ae828:136",
+   "c1bdcc200f:590",
+   "c87edff42a:1337"
+  ],
+  "aibo_find_failure_compact": [
+   "ff400f2747:131"
+  ],
+  "aibo_first_run_welcome_coordinator": [
+   "43f41358db:166"
+  ],
+  "aibo_first_run_welcome_coordinator_unnamed": [
+   "43f41358db:166"
+  ],
+  "aibo_memory_payoff_goal": [
+   "d7753c6654:125"
+  ],
+  "aibo_memory_question_goal": [
+   "7ca8978624:338",
+   "82d34451f4:125",
+   "f902fd3d31:957"
+  ],
+  "aibo_memory_setting_note_resumes_sensitive_topics": [
+   "e9508658d8:174"
+  ],
+  "aibo_menu_bar_phones_resume_desktop": [
+   "bea6943f06:128"
+  ],
+  "aibo_menu_resume_speaking_desktop": [
+   "b8ad2834ea:544"
+  ],
+  "aibo_notice_routine_resumed_before_name_named": [
+   "a10c26d930:488"
+  ],
+  "aibo_notice_routine_resumed_named": [
+   "46c4f40b17:515"
+  ],
+  "aibo_notice_task_usage_limit_resumes_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_task_usage_limit_resumes_date_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_task_usage_limit_resumes_day_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_task_usage_limit_resuming": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_usage_limit_resumes_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_usage_limit_resumes_date_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_usage_limit_resumes_day_at": [
+   "5f1e540dd9:187"
+  ],
+  "aibo_notice_usage_limit_resuming": [
+   "5f1e540dd9:187",
+   "6e9611ef80:504"
+  ],
+  "aibo_now_later_resumes_day": [
+   "5f70992b62:418"
+  ],
+  "aibo_now_later_resumes_time": [
+   "5f70992b62:418"
+  ],
+  "aibo_now_later_resumes_weekday_time": [
+   "5f70992b62:418"
+  ],
+  "aibo_other_devices_confirm_resume": [
+   "ce873d73de:110"
+  ],
+  "aibo_phone_card_resume": [
+   "0043a22919:120"
+  ],
+  "aibo_project_act_resume_failed": [
+   "f1a7fef280:186"
+  ],
+  "aibo_project_band_compact_done": [
+   "18d6c3c23e:374"
+  ],
+  "aibo_project_band_compact_failed": [
+   "18d6c3c23e:374"
+  ],
+  "aibo_project_band_compact_running": [
+   "18d6c3c23e:374"
+  ],
+  "aibo_project_box_command_compact": [
+   "844a2b6b1e:196"
+  ],
+  "aibo_project_box_command_compact_asks": [
+   "08cfc78f55:350"
+  ],
+  "aibo_project_box_command_compact_files": [
+   "08cfc78f55:350"
+  ],
+  "aibo_project_box_command_compact_hint": [
+   "b22710f612:484"
+  ],
+  "aibo_project_box_command_compact_unread": [
+   "38aca6caaa:290"
+  ],
+  "aibo_project_box_command_compact_working": [
+   "08cfc78f55:350"
+  ],
+  "aibo_project_menu_resume": [
+   "aaff5e805c:215"
+  ],
+  "aibo_project_resume": [
+   "eedf5c40cc:1420"
+  ],
+  "aibo_project_resumed": [
+   "c2a6d54336:40"
+  ],
+  "aibo_project_resuming": [
+   "eedf5c40cc:1420"
+  ],
+  "aibo_project_routines_resume_failed": [
+   "1a3f2ece79:109"
+  ],
+  "aibo_project_settings_not_resumed": [
+   "42aa346db0:927"
+  ],
+  "aibo_project_settings_resume": [
+   "10765aed2e:461",
+   "695de0db73:96"
+  ],
+  "aibo_project_settings_resumed": [
+   "0c1d285ba1:150"
+  ],
+  "aibo_routines_resume_button_desktop": [
+   "458955a7f1:370"
+  ],
+  "aibo_routines_resume_failed": [
+   "65e371e914:157"
+  ],
+  "aibo_routines_resume_failed_notice_desktop": [
+   "d353b0a469:467"
+  ],
+  "aibo_routines_resume_refused_title_desktop": [
+   "d353b0a469:467"
+  ],
+  "aibo_routines_resume_title": [
+   "47090121b4:2717",
+   "b744698821:810",
+   "f3a2626a9b:112"
+  ],
+  "aibo_routines_resumed_announcement": [
+   "6e5bee762b:203"
+  ],
+  "aibo_routines_resuming": [
+   "f31b51c43a:145"
+  ],
+  "aibo_scheduled_failed_resume": [
+   "2c1d00affa:297",
+   "fdc7f88ace:522"
+  ],
+  "aibo_scheduled_hold_note_subscription_resume_desktop": [
+   "222be07d42:249"
+  ],
+  "aibo_scheduled_resume": [
+   "6f492852e3:627",
+   "a6194746c2:96",
+   "ed34457ce5:593"
+  ],
+  "aibo_scheduled_resumed": [
+   "35d6c31787:4",
+   "426e6224b6:5"
+  ],
+  "aibo_sensitive_topics_resumes_with_memory": [
+   "e033f0bea8:281"
+  ],
+  "aibo_session_composer_command_resume": [
+   "60c159ae55:644"
+  ],
+  "aibo_session_composer_command_workflows": [
+   "60c159ae55:644"
+  ],
+  "aibo_session_context_auto_compact_left": [
+   "6108b87f78:264"
+  ],
+  "aibo_session_context_auto_compact_soon": [
+   "6108b87f78:264"
+  ],
+  "aibo_session_context_compact": [
+   "a0890f48ac:593",
+   "f6deacf1f8:800"
+  ],
+  "aibo_session_context_compact_after_limit": [
+   "b0454d6d61:490"
+  ],
+  "aibo_session_context_compact_after_turn": [
+   "b0454d6d61:490"
+  ],
+  "aibo_session_context_compact_failed": [
+   "5a2d9de804:994"
+  ],
+  "aibo_session_context_compact_note": [
+   "a0890f48ac:593"
+  ],
+  "aibo_session_context_compact_unreachable": [
+   "b0454d6d61:490"
+  ],
+  "aibo_session_context_compacted": [
+   "c95f10a27c:872"
+  ],
+  "aibo_session_context_compacted_ago": [
+   "2467d1d611:146"
+  ],
+  "aibo_session_context_compacted_just_now": [
+   "2467d1d611:146"
+  ],
+  "aibo_session_context_compacting": [
+   "7a31db2c2e:179"
+  ],
+  "aibo_session_context_compacting_short": [
+   "63925e715b:114"
+  ],
+  "aibo_session_details_goal": [
+   "79e9889452:270",
+   "fb11778ce4:339"
+  ],
+  "aibo_session_details_goal_box_taken": [
+   "41ebe4539f:359",
+   "8bb5c6ced9:409",
+   "b68f912e17:267",
+   "f6ad3fb5ce:328"
+  ],
+  "aibo_session_details_goal_clear": [
+   "d655773f72:311",
+   "fcad6ba653:954"
+  ],
+  "aibo_session_details_goal_clear_short": [
+   "fcad6ba653:954"
+  ],
+  "aibo_session_details_goal_edit": [
+   "d655773f72:311",
+   "fcad6ba653:954"
+  ],
+  "aibo_session_details_goal_edit_short": [
+   "fcad6ba653:954"
+  ],
+  "aibo_session_details_goal_help": [
+   "5dc7d60c7c:110"
+  ],
+  "aibo_session_details_goal_met": [
+   "79e9889452:270",
+   "fb11778ce4:339"
+  ],
+  "aibo_session_details_goal_not_yet": [
+   "2bb94fe90a:120"
+  ],
+  "aibo_session_details_terminal_background_tasks": [
+   "c091ae7126:115"
+  ],
+  "aibo_session_details_workflow": [
+   "0e56d3439e:552"
+  ],
+  "aibo_session_page_act_no_worker": [
+   "650915caf3:96",
+   "7ee6aedfdc:229"
+  ],
+  "aibo_session_page_running_work_workflows": [
+   "1f67a83a4a:1063"
+  ],
+  "aibo_session_page_terminal_waiting_workflows": [
+   "2a34c6aa61:133"
+  ],
+  "aibo_session_page_terminal_workflow": [
+   "e18b19eefe:327"
+  ],
+  "aibo_session_page_terminal_workflow_running": [
+   "69bab94d27:717"
+  ],
+  "aibo_session_page_workflow_alone": [
+   "1f67a83a4a:1063",
+   "4a967801ec:133",
+   "70ccf46444:221",
+   "ce90d5fbec:127"
+  ],
+  "aibo_session_page_workflow_completed": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_ended_unknown": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_failed": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_failed_after": [
+   "14df5bdcd9:206"
+  ],
+  "aibo_session_page_workflow_failed_within": [
+   "14df5bdcd9:206"
+  ],
+  "aibo_session_page_workflow_last_heard_running": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_paused": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_stopped": [
+   "70ccf46444:221"
+  ],
+  "aibo_session_page_workflow_stopped_nothing_runs": [
+   "14df5bdcd9:206"
+  ],
+  "aibo_session_rewind_may_resume_turn": [
+   "5699b52a81:1115"
+  ],
+  "aibo_session_side_may_resume_turn": [
+   "1a6c8871fe:299"
+  ],
+  "aibo_session_workflow_size_agents": [
+   "b3523d3650:143"
+  ],
+  "aibo_session_workflow_size_both": [
+   "47920413f3:143"
+  ],
+  "aibo_session_workflow_size_named": [
+   "8b50381db2:135"
+  ],
+  "aibo_session_workflow_size_stop_spoken": [
+   "18fc313e67:600",
+   "449d8aaeec:110",
+   "7aba7c1666:637"
+  ],
+  "aibo_session_workflow_size_tokens": [
+   "b3523d3650:143"
+  ],
+  "aibo_session_workflow_size_unnamed": [
+   "8b50381db2:135"
+  ],
+  "aibo_session_workflow_size_view": [
+   "18fc313e67:600",
+   "7aba7c1666:637"
+  ],
+  "aibo_session_workflow_size_view_spoken": [
+   "18fc313e67:600",
+   "7aba7c1666:637"
+  ],
+  "aibo_task_menu_resume": [
+   "5f2892860b:948",
+   "60e8ad4a51:206",
+   "c78b8b916f:210",
+   "e15945f219:210"
+  ],
+  "aibo_task_resume_failed": [
+   "8bec56505d:349"
+  ],
+  "aibo_task_resumed": [
+   "166adcde3e:111"
+  ],
+  "aibo_teammate_byline": [
+   "b176970af0:185"
+  ],
+  "aibo_this_mac_card_note_workflow": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_card_plan_subagent": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_host_resume_failed": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_resume_all_folders": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_resume_claude_desktop": [
+   "80dfb354f4:96"
+  ],
+  "aibo_this_mac_resume_close": [
+   "cfa42fab37:96"
+  ],
+  "aibo_this_mac_resume_close_first": [
+   "2d7f82e93a:7"
+  ],
+  "aibo_this_mac_resume_confirm": [
+   "695de0db73:96"
+  ],
+  "aibo_this_mac_resume_confirm_copy": [
+   "69d8ba0a68:96"
+  ],
+  "aibo_this_mac_resume_copy_note": [
+   "d0c8ec70da:7"
+  ],
+  "aibo_this_mac_resume_copy_shows_note": [
+   "4fb2bd8110:96"
+  ],
+  "aibo_this_mac_resume_editor": [
+   "2fb8e4b13a:96"
+  ],
+  "aibo_this_mac_resume_folder": [
+   "2fb8e4b13a:96"
+  ],
+  "aibo_this_mac_resume_hand_back_body": [
+   "80dfb354f4:96"
+  ],
+  "aibo_this_mac_resume_hand_back_confirm": [
+   "24fd88bdd5:96"
+  ],
+  "aibo_this_mac_resume_hand_back_copy_body": [
+   "8f1d86e744:96"
+  ],
+  "aibo_this_mac_resume_hand_back_done": [
+   "80dfb354f4:96"
+  ],
+  "aibo_this_mac_resume_hand_back_failed": [
+   "7da22ba6b6:96"
+  ],
+  "aibo_this_mac_resume_hand_back_menu": [
+   "80dfb354f4:96"
+  ],
+  "aibo_this_mac_resume_hand_back_title": [
+   "4fb2bd8110:96"
+  ],
+  "aibo_this_mac_resume_left_out": [
+   "f6527f4bd8:96"
+  ],
+  "aibo_this_mac_resume_left_out_short": [
+   "80dfb354f4:96"
+  ],
+  "aibo_this_mac_resume_list": [
+   "d64ac6d57c:96"
+  ],
+  "aibo_this_mac_resume_menu": [
+   "d64ac6d57c:96"
+  ],
+  "aibo_this_mac_resume_needs_set_up": [
+   "69d8ba0a68:96"
+  ],
+  "aibo_this_mac_resume_new_folder_note": [
+   "4fb2bd8110:96"
+  ],
+  "aibo_this_mac_resume_no_match": [
+   "f6527f4bd8:96"
+  ],
+  "aibo_this_mac_resume_no_worktree": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_resume_no_worktree_note": [
+   "7da22ba6b6:96"
+  ],
+  "aibo_this_mac_resume_none": [
+   "d64ac6d57c:96"
+  ],
+  "aibo_this_mac_resume_note": [
+   "d64ac6d57c:96"
+  ],
+  "aibo_this_mac_resume_other_account": [
+   "1575162435:96"
+  ],
+  "aibo_this_mac_resume_other_account_body": [
+   "63af94e5b5:96"
+  ],
+  "aibo_this_mac_resume_other_account_title": [
+   "8f1d86e744:96"
+  ],
+  "aibo_this_mac_resume_recent_copy": [
+   "ebd7693a07:96"
+  ],
+  "aibo_this_mac_resume_recent_shared": [
+   "1575162435:96"
+  ],
+  "aibo_this_mac_resume_recent_used": [
+   "96b8d459ee:9"
+  ],
+  "aibo_this_mac_resume_refused": [
+   "695de0db73:96"
+  ],
+  "aibo_this_mac_resume_search": [
+   "2fb8e4b13a:96"
+  ],
+  "aibo_this_mac_resume_set_up": [
+   "2fb8e4b13a:96"
+  ],
+  "aibo_this_mac_resume_still_open": [
+   "4ef2a43e0e:7"
+  ],
+  "aibo_this_mac_resume_terminal": [
+   "f6527f4bd8:96"
+  ],
+  "aibo_this_mac_resume_title": [
+   "cfa42fab37:96"
+  ],
+  "aibo_this_mac_terminal_menu_resume": [
+   "1575162435:96"
+  ],
+  "aibo_voice_call_status_unmute_to_resume": [
+   "daf08f5268:166"
+  ],
+  "code_projects_coordinator": [
+   "0531810e3d:156",
+   "12f140741d:61",
+   "3e6a34a47c:146",
+   "4a3a5b6d9b:149",
+   "50e8399f4c:121",
+   "54e430b72f:201",
+   "6873389f5e:671",
+   "69a4f16e51:62",
+   "7ebd36de3b:112",
+   "886c539748:99",
+   "9adb3c4d0a:52",
+   "aab3a7af0e:45",
+   "ab3f0904e8:647",
+   "bd153bb902:344",
+   "c35b379bd7:99",
+   "e9b3f60f6b:67",
+   "ee43ca2253:551",
+   "f41e2495c5:192"
+  ]
+ }
+}

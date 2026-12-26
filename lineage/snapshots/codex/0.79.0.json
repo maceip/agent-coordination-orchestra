@@ -1,0 +1,55 @@
+{
+ "product": "codex",
+ "version": "0.79.0",
+ "seen": "2026-12-26",
+ "released": "2026-01-07",
+ "method": "disassembly",
+ "sha256": "db7bddb55c6b57d99fb667673c705340e09556e4303be97a31f341326b63cfee",
+ "functions": 42563,
+ "areas": {
+  "Resuming and saved state": {
+   "units": 4,
+   "functions": 8,
+   "instructions": 10788
+  },
+  "Starting and stopping agents": {
+   "units": 1,
+   "functions": 1,
+   "instructions": 1557
+  },
+  "Workflows and goals": {
+   "units": 1,
+   "functions": 3,
+   "instructions": 8347
+  }
+ },
+ "units": {
+  "core/src/compact.rs": [
+   "8d0514225b:658",
+   "d6909af305:2885",
+   "d7f5d81b58:445",
+   "e7e58d9e1b:361"
+  ],
+  "core/src/compact_remote.rs": [
+   "75620bf839:158",
+   "8d0514225b:658",
+   "e7e58d9e1b:361",
+   "f351a00d17:3459"
+  ],
+  "core/src/spawn.rs": [
+   "3fa6b62178:1557"
+  ],
+  "core/src/tasks/compact.rs": [
+   "8d0514225b:658"
+  ],
+  "core/src/tools/orchestrator.rs": [
+   "16f02b691d:1690",
+   "576256f03f:5937",
+   "e016cc0a67:720"
+  ],
+  "tui/src/resume_picker.rs": [
+   "23e5e5727b:48",
+   "f5f1d111dc:2774"
+  ]
+ }
+}

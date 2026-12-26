@@ -1,0 +1,71 @@
+{
+  "relations": {
+    "code": "Shares code",
+    "runs": "Includes or runs",
+    "idea": "Published idea"
+  },
+  "nodes": [
+    {"id": "godel", "name": "Gödel machine", "col": 0, "row": 0, "when": "2007", "text": "A program that may rewrite any part of itself once it can prove that the change helps.", "study": "self-improving-agents.md"},
+    {"id": "adas", "name": "ADAS", "col": 1, "row": 0, "when": "2024", "text": "A fixed meta agent writes new agents in code and keeps an archive of them.", "study": "self-improving-agents.md"},
+    {"id": "dgm", "name": "Darwin Gödel Machine", "col": 2, "row": 0, "when": "2025", "text": "A coding agent edits its own code. Benchmarks replace proof, and an archive keeps earlier versions.", "study": "self-improving-agents.md"},
+    {"id": "hyper", "name": "Hyperagents", "col": 3, "row": 0, "when": "2026", "text": "The procedure that proposes changes can be edited too.", "study": "self-improving-agents.md"},
+
+    {"id": "hearsay", "name": "Hearsay-II", "col": 0, "row": 1, "when": "1980", "text": "Independent experts share a blackboard. A scheduler picks what runs next, and a separate rule decides when to stop.", "study": "history.md"},
+    {"id": "linda", "name": "Linda", "col": 0, "row": 2, "when": "", "text": "Processes coordinate by posting and taking records in a shared store. Known here through the Agent Board paper.", "study": "history.md"},
+    {"id": "contract", "name": "Contract Net", "col": 0, "row": 3, "when": "1980", "text": "A manager announces work, idle nodes bid, and the winner reports back. No later system in this tree was found to credit it.", "study": "history.md"},
+    {"id": "agentboard", "name": "Agent Board", "col": 1, "row": 1.5, "when": "2026", "text": "Agents share a durable table of tasks and can wait without holding a process open. Exclusive ownership is left to the workflow.", "study": "history.md"},
+
+    {"id": "vscode", "name": "VS Code", "col": 0, "row": 5, "when": "", "text": "The editor that several agent applications are built on.", "study": "desktop-coding-agents.md"},
+    {"id": "cursor", "name": "Cursor", "col": 1, "row": 4, "when": "", "text": "Has a project coordinator prompt, queued subagent completions and leases on events.", "study": "desktop-coding-agents.md"},
+    {"id": "windsurf", "name": "Windsurf", "col": 1, "row": 6, "when": "", "text": "The editor made by Codeium. Its names survive inside both Devin and Antigravity.", "study": "desktop-coding-agents.md"},
+    {"id": "grok-bot", "name": "Grok Bot", "col": 2, "row": 3.5, "when": "", "target": "grok-bot", "text": "Its desktop coordinator is JavaScript that contains Cursor's own packages.", "study": "grok-bot.md"},
+    {"id": "grok-cli", "name": "Grok command line", "col": 2, "row": 4.5, "when": "", "target": "grok-cli", "text": "Version 2.0 moved agents out of the terminal program into a background agent host. That release added session leases, a journal for each agent and teammates. The three earlier builds have none of those lease files.", "study": "lineage/README.md"},
+    {"id": "devin", "name": "Devin", "col": 2, "row": 5.5, "when": "", "text": "The desktop application is Windsurf under a new name. A lead directs one persistent sidekick.", "study": "desktop-coding-agents.md"},
+    {"id": "antigravity", "name": "Antigravity", "col": 2, "row": 6.5, "when": "", "target": "antigravity", "text": "Google's Jet Ski engine. It adds the native swarm, with channel boards and wake rules, to a code base that still carries Codeium names.", "study": "jet-ski-original.md"},
+    {"id": "antigravity-cli", "name": "Antigravity command line", "col": 3, "row": 6, "when": "", "target": "antigravity-cli", "text": "The same engine in a terminal program.", "study": "lineage/README.md"},
+    {"id": "gg", "name": "GG with ABB", "col": 3, "row": 7, "when": "2026", "text": "A Go reconstruction of the Jet Ski engine, joined to a board server with leases and fences.", "study": "jet-ski-abb.md"},
+    {"id": "abb", "name": "ABB", "col": 2, "row": 7.5, "when": "2026", "text": "A bulletin board server. A task has one holder at a time, and a holder that stops renewing loses it.", "study": "fault-tests.md"},
+
+    {"id": "opencode", "name": "OpenCode", "col": 1, "row": 8.5, "when": "", "text": "Child sessions with a process-local job registry.", "study": "open-runtimes.md"},
+    {"id": "codex", "name": "Codex", "col": 1, "row": 9.5, "when": "", "target": "codex", "text": "Began with one controller for child agents, then added a second set of agent tools, a saved agent graph, goals and a message board.", "study": "open-runtimes.md"},
+    {"id": "chatgpt", "name": "ChatGPT desktop", "col": 2, "row": 9, "when": "", "text": "Ships its own copy of the Codex command line.", "study": "desktop-coding-agents.md"},
+    {"id": "claude-code", "name": "Claude Code", "col": 1, "row": 11.5, "when": "", "target": "claude-code", "text": "Subagents and experimental agent teams with a shared task list. Its compiled code can be compared between builds, but changes cannot be tied to a feature.", "study": "open-runtimes.md"},
+    {"id": "claude-app", "name": "Claude desktop", "col": 2, "row": 11.5, "when": "", "text": "Runs Claude Code sessions and leases a git worktree to each one.", "study": "desktop-coding-agents.md"},
+    {"id": "pi", "name": "Pi", "col": 1, "row": 10.5, "when": "", "text": "An open agent core that other products build on. Its source was not studied here.", "study": "desktop-coding-agents.md"},
+    {"id": "agensh", "name": "Agensh", "col": 2, "row": 10, "when": "2026", "text": "Up to 1,024 workers with no coordinator. A claim is an announcement that expires, not a lock.", "study": "leaderless-swarms.md"},
+    {"id": "minimax", "name": "MiniMax Code", "col": 2, "row": 10.75, "when": "", "text": "A coordinator with a restricted tool list, and 30-second leases on queued prompts.", "study": "desktop-coding-agents.md"},
+
+    {"id": "geminicli", "name": "Gemini CLI", "col": 1, "row": 12.5, "when": "", "text": "Google's open command line agent. Its source was not studied here.", "study": "open-runtimes.md"},
+    {"id": "qwen", "name": "Qwen Code", "col": 2, "row": 12.5, "when": "", "text": "Agent teams with file locks, plus a separate board with no expiry.", "study": "open-runtimes.md"},
+
+    {"id": "perplexity", "name": "Perplexity", "col": 0, "row": 9, "when": "", "target": "perplexity", "text": "Local subagents in Rust and Swift, with a local harness and a run coordinator. No ancestor was found.", "study": "perplexity.md"},
+    {"id": "gemini-app", "name": "Gemini", "col": 0, "row": 10, "when": "", "target": "gemini-app", "text": "Shows subagent updates sent by a server. No ancestor was found.", "study": "desktop-coding-agents.md"},
+    {"id": "ai-edge-gallery", "name": "Google AI Edge Gallery", "col": 0, "row": 11, "when": "", "target": "ai-edge-gallery", "text": "An agent loop with skills that runs on the device. No ancestor was found.", "study": "google-edge.md"},
+    {"id": "claude-duet", "name": "Claude Duet", "col": 0, "row": 12, "when": "", "target": "claude-duet", "text": "A native Mac client with a channel lead and helpers. No ancestor was established.", "study": "claude-duet.md"}
+  ],
+  "links": [
+    {"from": "godel", "to": "dgm", "kind": "idea", "why": "The paper presents itself as a practical alternative to the Gödel machine.", "url": "https://arxiv.org/abs/2505.22954"},
+    {"from": "adas", "to": "dgm", "kind": "idea", "why": "The paper names ADAS as earlier work with a fixed meta agent. The two share authors.", "url": "https://arxiv.org/abs/2505.22954"},
+    {"from": "dgm", "to": "hyper", "kind": "idea", "why": "The paper says it extends the Darwin Gödel Machine.", "url": "https://arxiv.org/abs/2603.19461"},
+    {"from": "hearsay", "to": "agentboard", "kind": "idea", "why": "The paper calls its board a blackboard with two additions and cites Hearsay-II.", "url": "https://arxiv.org/abs/2611.04100"},
+    {"from": "linda", "to": "agentboard", "kind": "idea", "why": "The paper calls Linda's tuple space its closest structural ancestor.", "url": "https://arxiv.org/abs/2611.04100"},
+    {"from": "vscode", "to": "cursor", "kind": "code", "why": "Cursor's product file records the VS Code version it is built on.", "proof": [{"file": "/Applications/Cursor.app/Contents/Resources/app/product.json", "find": "\"vscodeVersion\""}]},
+    {"from": "vscode", "to": "windsurf", "kind": "code", "why": "Devin, the current form of Windsurf, ships the VS Code workbench with Microsoft's copyright notice.", "proof": [{"file": "/Applications/Devin.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js", "find": "Microsoft Corporation"}]},
+    {"from": "windsurf", "to": "devin", "kind": "code", "why": "Devin's product file gives a Windsurf version, and its application identifier is com.exafunction.windsurf.", "proof": [{"file": "/Applications/Devin.app/Contents/Resources/app/product.json", "find": "\"windsurfVersion\""}]},
+    {"from": "windsurf", "to": "antigravity", "kind": "code", "why": "The engine contains packages named codeium_common_pb and a line of Windsurf's own prompt.", "proof": [{"file": "/Applications/Antigravity.app/Contents/Resources/bin/language_server", "find": "google3/third_party/jetski/codeium_common_pb"}, {"file": "/Applications/Antigravity.app/Contents/Resources/bin/language_server", "find": "Exclusively available in Windsurf"}]},
+    {"from": "antigravity", "to": "antigravity-cli", "kind": "code", "why": "77.4% of the command line's 274,986 functions also occur in the application engine, version 2.43.1 against 1.6.4. An unrelated pair, Codex and Grok, shares 9.6%.", "proof": [{"file": "~/.local/bin/agy", "find": "google3/third_party/jetski"}]},
+    {"from": "antigravity", "to": "gg", "kind": "idea", "why": "Rebuilt in Go from recovered function names, at commit 4f9abce. The code was rewritten, not copied."},
+    {"from": "abb", "to": "gg", "kind": "runs", "why": "GG's board interface was connected to an ABB server at commit b258811."},
+    {"from": "cursor", "to": "grok-bot", "kind": "code", "why": "The application contains Cursor's @anysphere packages. Twelve of their names also appear in the installed Cursor.", "proof": [{"file": "/Applications/Grok Bot.app/Contents/Resources/app.asar", "find": "@anysphere/"}, {"file": "/Applications/Grok Bot.app/Contents/Resources/app.asar", "find": "cursorsandbox"}]},
+    {"from": "cursor", "to": "grok-cli", "kind": "code", "why": "A component named xai-grok-cursor-worker is in all four builds. Version 2.0.25 adds a library named anysphere-auth.", "proof": [{"file": "~/.local/bin/grok", "find": "xai-grok-cursor-worker"}, {"file": "~/.local/bin/grok", "find": "anysphere-auth"}]},
+    {"from": "codex", "to": "grok-cli", "kind": "idea", "why": "Grok has a set of tools filed under codex, including apply_patch. The names show the model for the tools, not copied code.", "proof": [{"file": "~/.local/bin/grok", "find": "implementations/codex/apply_patch"}]},
+    {"from": "opencode", "to": "grok-cli", "kind": "idea", "why": "Grok has a set of tools filed under opencode, including todowrite. The names show the model for the tools, not copied code.", "proof": [{"file": "~/.local/bin/grok", "find": "implementations/opencode/todowrite"}]},
+    {"from": "codex", "to": "chatgpt", "kind": "runs", "why": "The application bundles Codex. 97.6% of the bundled 0.180.0-alpha.5 matches the public 0.180.0.", "proof": [{"file": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-package.json", "find": "\"variant\": \"codex\""}]},
+    {"from": "claude-code", "to": "claude-app", "kind": "runs", "why": "The application uses the Claude Agent SDK and starts Claude Code sessions.", "proof": [{"file": "/Applications/Claude.app/Contents/Resources/app.asar", "find": "claude-agent-sdk"}, {"file": "/Applications/Claude.app/Contents/Resources/app.asar", "find": "CLAUDE_CODE_ENTRYPOINT"}]},
+    {"from": "pi", "to": "minimax", "kind": "runs", "why": "The application imports the package @earendil-works/pi-agent-core.", "proof": [{"file": "/Applications/MiniMax Code.app/Contents/Resources/app.asar", "find": "from '@earendil-works/pi-agent-core'"}]},
+    {"from": "codex", "to": "agensh", "kind": "runs", "why": "Agensh can use Codex as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
+    {"from": "claude-code", "to": "agensh", "kind": "runs", "why": "Agensh can use Claude Code as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
+    {"from": "pi", "to": "agensh", "kind": "runs", "why": "Agensh can use Pi as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
+    {"from": "geminicli", "to": "qwen", "kind": "code", "why": "The project says it was originally based on Gemini CLI 0.8.2 and later stopped following it.", "url": "https://github.com/QwenLM/qwen-code"}
+  ]
+}

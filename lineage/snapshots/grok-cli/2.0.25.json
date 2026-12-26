@@ -1,0 +1,4779 @@
+{
+ "product": "grok-cli",
+ "version": "2.0.25",
+ "seen": "2026-12-26",
+ "method": "disassembly",
+ "sha256": "56a61d1d2a0636ef581fa187f9e1eaf13d707576035c8bfb06453c6737428ad6",
+ "functions": 483629,
+ "areas": {
+  "Messages and boards": {
+   "units": 2,
+   "functions": 4,
+   "instructions": 2357
+  },
+  "Ownership": {
+   "units": 21,
+   "functions": 141,
+   "instructions": 120522
+  },
+  "Resuming and saved state": {
+   "units": 73,
+   "functions": 479,
+   "instructions": 344529
+  },
+  "Starting and stopping agents": {
+   "units": 15,
+   "functions": 46,
+   "instructions": 90844
+  },
+  "Workers and background tasks": {
+   "units": 361,
+   "functions": 2055,
+   "instructions": 1321671
+  },
+  "Workflows and goals": {
+   "units": 18,
+   "functions": 101,
+   "instructions": 109904
+  }
+ },
+ "units": {
+  "crates/codegen/grove/src/daemon_spawn.rs": [
+   "bc3dc1e803:426"
+  ],
+  "crates/codegen/xai-chat-state/src/compaction_utils.rs": [
+   "a81ecde292:181"
+  ],
+  "crates/codegen/xai-compaction-transcript/src/lib.rs": [
+   "1f7b8b4ca6:38",
+   "1f7b8b4ca6:38",
+   "6871caf669:38",
+   "6871caf669:38",
+   "f17837e2fc:38",
+   "f17837e2fc:38"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/client/goal.rs": [
+   "0c5dc4aee0:1263",
+   "38b3499662:292",
+   "68de261b4b:790",
+   "7f961a753b:702",
+   "bb429948a9:902"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/client/resume_action.rs": [
+   "dd6f1cc46b:2208"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/client/workflow.rs": [
+   "201b38fb1b:656",
+   "27ac2c7a46:951",
+   "2aedaeee8b:389",
+   "4de07d26aa:1415",
+   "5b39a21f84:421",
+   "6d619475f2:356",
+   "a3b23d0032:2846",
+   "c3794f5831:680"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/daemon/session_lease.rs": [
+   "24c4c030fe:399"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/daemon/spawn.rs": [
+   "1b88530018:75",
+   "21a06d816f:17",
+   "2366c27d46:5668",
+   "70f7e028e6:150",
+   "80d5aa9133:5620",
+   "a7645de052:2269",
+   "a857402b25:603",
+   "ffec1c6628:4842"
+  ],
+  "crates/codegen/xai-grok-agent-host-backend/src/ipc/unix_claim.rs": [
+   "e1db55db1a:1026",
+   "fa4e5749ca:1096"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/actor.rs": [
+   "560665eb1d:298",
+   "561cc98d41:568",
+   "71a04f3cf2:280",
+   "7bd53b5de2:31",
+   "d26b3b6329:435",
+   "ddcb1c5119:3531",
+   "e290087468:303"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/clone.rs": [
+   "117e857ff3:163",
+   "15f622f57f:3626",
+   "1d35b5f6b0:1004",
+   "20787f4a34:166",
+   "426d89db83:191",
+   "48226a1913:179",
+   "6564d41474:483",
+   "771c7fe5cd:220",
+   "888a23f0e1:260",
+   "95fc70c7ab:150",
+   "c410784822:137",
+   "df0fd20ef1:1867",
+   "ec6afada09:150",
+   "f5fb000000:609"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/env_overlay.rs": [
+   "0afe3ac8e3:1033"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/home.rs": [
+   "875c5797f6:363"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/lifecycle.rs": [
+   "0a995b7116:73",
+   "11bac88f9a:302",
+   "15f622f57f:3626",
+   "27150da321:127",
+   "2ee268f46f:391",
+   "317f89c8fb:285",
+   "6fe9976716:1255",
+   "d797ba0ef0:171",
+   "df0fd20ef1:1867"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/mod.rs": [
+   "6db280c638:1527",
+   "6fe9976716:1255",
+   "afa342161e:5897",
+   "bd2ce59d74:687",
+   "d044f42ef3:197"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/registry.rs": [
+   "0000f69196:277",
+   "0ee63a6742:4467",
+   "11bac88f9a:302",
+   "15f622f57f:3626",
+   "1fbbbf1ea6:411",
+   "27150da321:127",
+   "317f89c8fb:285",
+   "6e499a11ad:365",
+   "6fe9976716:1255",
+   "89aec2935d:19",
+   "c6791e4057:141",
+   "ca1105e6ca:271",
+   "d4085742fc:355",
+   "d4085742fc:355",
+   "d797ba0ef0:171"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/session_hooks.rs": [
+   "103a9dac72:132",
+   "2ee268f46f:391",
+   "4830b92e82:73",
+   "50e25e8523:55",
+   "5159aa6038:810",
+   "8b7571bc01:1164",
+   "908f1ca1a5:231",
+   "b7fede2eed:185",
+   "c1542d1def:190",
+   "c1e2886d7d:151",
+   "c5decc0160:858",
+   "df44565732:51"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/claim/worktree.rs": [
+   "15f622f57f:3626",
+   "4fc7774bba:139",
+   "527f3d9178:23",
+   "6fe9976716:1255",
+   "9cee80d732:162",
+   "df0fd20ef1:1867",
+   "f8487a3e06:244"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/debug.rs": [
+   "1af5aa06c3:352",
+   "443d3bc1bf:310",
+   "5dc3ed2cce:264",
+   "ada6a24f10:4482",
+   "b81ce2d51b:4402",
+   "ecbf854f00:88",
+   "ecbf854f00:88",
+   "ecbf854f00:88"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/extensibility/subagents.rs": [
+   "5c54467a26:76",
+   "7b408f6edd:90",
+   "85398d98c4:406",
+   "909b013c91:1395",
+   "f4aaeb8667:31"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/metrics.rs": [
+   "085f79b3a4:3350",
+   "0ec415a7de:97",
+   "0ee63a6742:4467",
+   "1f45d67a8a:119",
+   "290323bbe7:97",
+   "3e20066712:108",
+   "47ff2c6d33:97",
+   "77287ca97f:97",
+   "b22a780444:119",
+   "db0ea0118f:97"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/paths.rs": [
+   "3526e24550:367"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/redact.rs": [
+   "17e6295ae1:1124",
+   "522da5f7c8:128",
+   "61a3eca0ac:223",
+   "7c3951eff8:587",
+   "8ee977db9a:227",
+   "a653fede6b:131",
+   "baf79fb0f7:780",
+   "baf79fb0f7:780",
+   "c1401ae786:837",
+   "c2bb9ff18b:162",
+   "db6112a915:115",
+   "ff9efc384b:74"
+  ],
+  "crates/codegen/xai-grok-cursor-worker/src/repo_url.rs": [
+   "085f79b3a4:3350",
+   "1db3cc9208:236",
+   "23463f16bb:271",
+   "5ecdb82324:236",
+   "6564d41474:483",
+   "7e591fbf40:225",
+   "ada6a24f10:4482",
+   "b81ce2d51b:4402",
+   "bf6a8a66a0:3782",
+   "d53a15f273:125",
+   "d8c7884aa8:396",
+   "ddc260ca5a:5010",
+   "f8f1fcf4a5:192",
+   "ffd6a2d6e6:4304"
+  ],
+  "crates/codegen/xai-grok-memory-server/src/export_ledger.rs": [
+   "0526f9a1a7:178",
+   "2b5c0e3f36:127",
+   "4f7e4ae592:137",
+   "7b3da60fa6:357",
+   "b4be49bdbd:131"
+  ],
+  "crates/codegen/xai-grok-memory-server/src/import_ledger.rs": [
+   "73177c1173:81",
+   "a572b87c53:68",
+   "f15abfacce:246"
+  ],
+  "crates/codegen/xai-grok-memory-server/src/model_workers.rs": [
+   "4111770222:257",
+   "426826a40a:233",
+   "47cf9a35a3:67",
+   "ca5b050283:235"
+  ],
+  "crates/codegen/xai-grok-memory-server/src/usage_ledger.rs": [
+   "5db6cdec8b:96"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/config/worker_settings.rs": [
+   "7cff169c9a:254"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/api_setting_notice.rs": [
+   "0c5a4b16aa:167",
+   "0c5a4b16aa:167",
+   "119ea5fc16:175"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/attachment.rs": [
+   "53ae82ac7e:10505",
+   "d542af745e:893",
+   "d859d41690:689"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_end.rs": [
+   "0be9528f3f:335",
+   "2e3789ca71:303",
+   "57896c0c7a:564",
+   "7a201628d9:1952",
+   "809d75fef0:500",
+   "d8693ddc6e:317",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229",
+   "f10c9b8479:1121"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell.rs": [
+   "0c23f3144c:181",
+   "2b9d956750:170",
+   "2b9d956750:170",
+   "3a943d6f70:234",
+   "c50106d0fe:172",
+   "d677935f00:712"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_awaits.rs": [
+   "011a5eaddd:8220",
+   "24fe429c96:8310",
+   "53e8105b74:808",
+   "658f8099c5:813",
+   "6b826e9711:8161",
+   "8770b4f3f6:935",
+   "a0912badcc:119",
+   "aba5d22324:745"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_reader.rs": [
+   "0eb64acf23:288",
+   "1b42ea8365:461",
+   "384ca25fb9:900",
+   "44922dee9d:111",
+   "45e84b75e5:336",
+   "8770b4f3f6:935",
+   "946085b8fb:344",
+   "99d724011b:92"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/background_shell_row.rs": [
+   "6ecc6d58f5:3473",
+   "99ced4cc45:637",
+   "ceb2f3d911:621",
+   "d32061731d:7071",
+   "f10c9b8479:1121"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/bash.rs": [
+   "2ba3a2452c:109",
+   "4b6f34f580:71"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/call_records.rs": [
+   "21cd9ff2d1:475",
+   "95e20ca309:492",
+   "cecf169988:466",
+   "d32061731d:7071"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/call_usage.rs": [
+   "18b61f4b9a:181",
+   "39c4f02561:215",
+   "553b50ffe7:125",
+   "723512b00d:119",
+   "7eab81328e:109",
+   "dc5600499f:135"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/checkpoint.rs": [
+   "01a5f50033:1088",
+   "19d807d8da:2932",
+   "21ed64e6e5:1636",
+   "235c9a425e:126",
+   "26c5325deb:251",
+   "33486f4b7c:589",
+   "401df4aa1a:7162",
+   "54ce74ffec:10916",
+   "5683ecc93b:320",
+   "64e30110bc:315",
+   "64e30110bc:315",
+   "85d98ff9ef:2959",
+   "90778227f5:88",
+   "a696af5276:1205",
+   "c91ede6eb5:109",
+   "c91ede6eb5:109",
+   "ca825f2b11:1034"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child.rs": [
+   "0458a92a69:3208",
+   "061718d7eb:621",
+   "100fad21fe:124",
+   "15719ee66b:511",
+   "178a41e75b:195",
+   "1d3e948662:4563",
+   "2dead71840:87",
+   "311bf927d1:130",
+   "3cd0557d4f:167",
+   "3cd0557d4f:167",
+   "53e8105b74:808",
+   "56b9cb8a61:174",
+   "658f8099c5:813",
+   "6c9ceb6900:561",
+   "6feb308814:2330",
+   "760decce2e:234",
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "802e2737f9:657",
+   "88113a2f8b:4910",
+   "8bd16218dc:112",
+   "8d1448c26c:784",
+   "9b32fe51ff:265",
+   "9b32fe51ff:265",
+   "9c88e9081c:200",
+   "a5bc2cf83f:483",
+   "a696af5276:1205",
+   "a6a430b95a:258",
+   "aba5d22324:745",
+   "afa155531d:508",
+   "b2125085bf:139",
+   "b2125085bf:139",
+   "b679fcad67:2108",
+   "bda6554eef:299",
+   "bdceb6c2ca:2001",
+   "c3b742d8a1:2212",
+   "d1448e372e:5048",
+   "d32061731d:7071",
+   "f2858a6138:120",
+   "fed977ac7e:86"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_calls.rs": [
+   "5faeef1be2:86",
+   "97424b2391:74",
+   "d32061731d:7071"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_compaction.rs": [
+   "1d3e948662:4563",
+   "54ce74ffec:10916",
+   "69455104a3:265",
+   "88113a2f8b:4910",
+   "d32061731d:7071",
+   "e634041ebf:148",
+   "e634041ebf:148"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_descendant_questions.rs": [
+   "02e9720dd0:823",
+   "0b15f8de6b:110",
+   "0e7dcae7b7:362",
+   "4c04d0ff6a:1124",
+   "715a57b8fa:103",
+   "f02104553b:230",
+   "f1309fe797:276"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_finish.rs": [
+   "0458a92a69:3208",
+   "15719ee66b:511",
+   "212b547f83:239",
+   "7fdf5aec16:450",
+   "802e2737f9:657",
+   "86800f99c4:100",
+   "86800f99c4:100",
+   "afa155531d:508",
+   "d1448e372e:5048",
+   "f7456fd555:510",
+   "ff0b2ce2c0:451"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_follower.rs": [
+   "03f50a60b0:877",
+   "1a4593b639:130",
+   "1d3e948662:4563",
+   "257964d86f:212",
+   "3026ef875a:305",
+   "346d250c62:509",
+   "5dc437224d:363",
+   "76d855226c:3267",
+   "88113a2f8b:4910",
+   "b6bf2f4dd1:184",
+   "d1448e372e:5048",
+   "d23fba1e45:468",
+   "d32061731d:7071",
+   "d43b88cd7c:215",
+   "e3023d72fe:218",
+   "e79eb75f42:127"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_hydrate.rs": [
+   "8e66800222:760",
+   "a5bc2cf83f:483",
+   "a696af5276:1205",
+   "b409f07836:185",
+   "c229b10103:209",
+   "d6a4f506ef:373",
+   "da9a93d76d:236",
+   "e439a67f26:2792",
+   "ee61ce34b5:188"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_load.rs": [
+   "011a5eaddd:8220",
+   "02e9720dd0:823",
+   "1c8df397f1:131",
+   "24fe429c96:8310",
+   "3d5d8cd8bb:27",
+   "5c36aacf4e:125",
+   "5c36aacf4e:125",
+   "67b5f22887:2297",
+   "6b826e9711:8161",
+   "7877f9057f:72",
+   "7877f9057f:72",
+   "7b78dedfac:1522",
+   "8be226811a:230",
+   "99006e9636:671",
+   "a0e85214f8:78",
+   "aa9980baf1:139",
+   "b679fcad67:2108",
+   "bbed2baa51:118",
+   "bdceb6c2ca:2001",
+   "bdeea6124d:2293",
+   "c316f9c758:36",
+   "c3b742d8a1:2212",
+   "cf44040e03:5439",
+   "d4c13f32e7:5064",
+   "d756bf74b7:77",
+   "ec886413dc:2331"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_prefetch.rs": [
+   "011a5eaddd:8220",
+   "032cf22840:77",
+   "032cf22840:77",
+   "032cf22840:77",
+   "1c8df397f1:131",
+   "24fe429c96:8310",
+   "3331fddb15:251",
+   "33486f4b7c:589",
+   "5683ecc93b:320",
+   "5c36aacf4e:125",
+   "5c36aacf4e:125",
+   "64e30110bc:315",
+   "64e30110bc:315",
+   "69c6bd2ae1:519",
+   "6b826e9711:8161",
+   "71eea1d17d:92",
+   "71eea1d17d:92",
+   "71eea1d17d:92",
+   "809a40c886:97",
+   "809a40c886:97",
+   "809a40c886:97",
+   "839fcb9c8e:275",
+   "85d98ff9ef:2959",
+   "b679fcad67:2108",
+   "bdceb6c2ca:2001",
+   "c3b742d8a1:2212",
+   "ca825f2b11:1034",
+   "dd074402c4:488",
+   "dd074402c4:488",
+   "e1f4b1aa42:255"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_replay.rs": [
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "7a0be69a70:186",
+   "86e0453309:126",
+   "8d1448c26c:784",
+   "addaa31adb:188",
+   "d4c13f32e7:5064",
+   "dafa814a15:472",
+   "ea41a1242b:87",
+   "ea41a1242b:87",
+   "efdaba272a:444"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_shell_ends.rs": [
+   "178a41e75b:195",
+   "1d3e948662:4563",
+   "53e8105b74:808",
+   "658f8099c5:813",
+   "6c9ceb6900:561",
+   "760decce2e:234",
+   "88113a2f8b:4910",
+   "9b32fe51ff:265",
+   "9b32fe51ff:265",
+   "9c88e9081c:200",
+   "a6a430b95a:258",
+   "aba5d22324:745",
+   "bda6554eef:299",
+   "d1448e372e:5048",
+   "d32061731d:7071"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_task_turn.rs": [
+   "4ac1fce4b9:478",
+   "5dc437224d:363",
+   "67b5f22887:2297",
+   "76d855226c:3267",
+   "ab8a158fa8:527",
+   "b679fcad67:2108",
+   "bdceb6c2ca:2001",
+   "bdeea6124d:2293",
+   "c3b742d8a1:2212",
+   "eb3b357798:476",
+   "ec886413dc:2331"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_turns.rs": [
+   "03f50a60b0:877",
+   "061718d7eb:621",
+   "1d3e948662:4563",
+   "6c9ceb6900:561",
+   "88113a2f8b:4910",
+   "92e3e6a36a:248",
+   "9fb69600e6:103",
+   "9fb69600e6:103",
+   "d1448e372e:5048",
+   "d32061731d:7071",
+   "f14aba6707:247"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/child_workflow.rs": [
+   "1bca2b35b2:133",
+   "1d3e948662:4563",
+   "625b02e130:142",
+   "6feb308814:2330",
+   "88113a2f8b:4910",
+   "a4d9a2248b:186",
+   "a60745ede1:135",
+   "b60c4323ef:194",
+   "d1f55ed404:148",
+   "d32061731d:7071",
+   "d4c13f32e7:5064"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/compact_prompt_row.rs": [
+   "21170c6066:1811",
+   "5422370e1e:1776",
+   "7332360f31:4688",
+   "85e97e410a:1119",
+   "a3a128389f:884",
+   "f38ed3a4db:1800"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/execute_task.rs": [
+   "07958746f5:163",
+   "07958746f5:163",
+   "07958746f5:163",
+   "a17315ceab:178",
+   "e16d9d1f92:146",
+   "e16d9d1f92:146",
+   "e16d9d1f92:146"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/follow_registry.rs": [
+   "2a460fefad:120",
+   "da6ef827e6:3445"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/goal.rs": [
+   "19ec7b4223:50",
+   "19ec7b4223:50",
+   "19ec7b4223:50",
+   "3e8823cb7e:308",
+   "3e8823cb7e:308",
+   "401df4aa1a:7162",
+   "504500720b:815",
+   "504500720b:815",
+   "54e070c0c5:109",
+   "54e070c0c5:109",
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "935ea96e7d:69",
+   "935ea96e7d:69",
+   "935ea96e7d:69",
+   "9d53943c1a:861",
+   "ac1c23b501:230",
+   "ac1c23b501:230",
+   "c0ad744fdf:253",
+   "c54e981277:119",
+   "cf44040e03:5439",
+   "e6efe189c7:62",
+   "e6efe189c7:62",
+   "e6efe189c7:62",
+   "ecd7b1aca3:332"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/held_across_attach.rs": [
+   "00274475ce:223",
+   "2d20ac013f:226",
+   "38fcbc9ee9:875",
+   "52b08bd353:179",
+   "cf44040e03:5439",
+   "d64134e287:108"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/hunk_feed.rs": [
+   "02c6dd085e:95",
+   "21cd9ff2d1:475",
+   "7a201628d9:1952",
+   "8c086b0bfb:59",
+   "95e20ca309:492",
+   "a8306e3c81:1804",
+   "cecf169988:466",
+   "d32061731d:7071",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/hunk_feed/edit_preview.rs": [
+   "1415c59c63:167",
+   "6e8ed14e5d:243",
+   "7a201628d9:1952",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229",
+   "f98d1102c6:160"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/journal_source.rs": [
+   "84f1e2604c:66",
+   "bfbc05e680:240",
+   "bfbc05e680:240",
+   "bfbc05e680:240"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/lifecycle_watch.rs": [
+   "688c8bffa9:32",
+   "f5a05ad8ae:1278"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/mcp_auth_titles.rs": [
+   "1d3e948662:4563",
+   "7a201628d9:1952",
+   "83c068c094:297",
+   "88113a2f8b:4910",
+   "bf343a599d:267",
+   "d32061731d:7071",
+   "e7ec306788:218",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/mod.rs": [
+   "011a5eaddd:8220",
+   "017ff32924:468",
+   "14ae171806:353",
+   "1f62dafc55:219",
+   "24fe429c96:8310",
+   "25a7457e60:118",
+   "2e6a42f112:121",
+   "37155f745c:347",
+   "433f27ec1a:122",
+   "5dc437224d:363",
+   "6b826e9711:8161",
+   "6c673c5b01:102",
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "85d98ff9ef:2959",
+   "8d1973fcf7:122",
+   "8d1973fcf7:122",
+   "9a8719e5fc:349",
+   "9aca0ec897:65",
+   "a4bb02b731:212",
+   "a7c809b6a4:340",
+   "b71ffffec2:120",
+   "b7a69982b2:406",
+   "b7a69982b2:406",
+   "b88e711281:231",
+   "be57389674:111",
+   "bfe95807d7:127",
+   "c2aa2c3574:542",
+   "c47e01239b:124",
+   "c7f16b82a8:444",
+   "c99e77ae68:127",
+   "cf44040e03:5439",
+   "d332a5b4bc:114",
+   "d9782827f6:514",
+   "dcbd115954:800",
+   "e2fc197e81:126",
+   "eae6e625d7:75",
+   "eae6e625d7:75",
+   "f0a418f213:297",
+   "f3888ad15f:490",
+   "f9261858d5:131"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/overdue_reattach.rs": [
+   "b1631fc3da:1160",
+   "ce880cbdc5:211"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/page_checkpoint.rs": [
+   "e66635dced:3853"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/prompt_numbers.rs": [
+   "21170c6066:1811",
+   "41be81afab:302",
+   "5422370e1e:1776",
+   "85d98ff9ef:2959",
+   "b0cb84c7d2:962",
+   "c3a273ba17:131",
+   "ca825f2b11:1034",
+   "cfafc8c5ad:713",
+   "d3591f73ad:924",
+   "f38ed3a4db:1800"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/prompt_step.rs": [
+   "256c6c8a77:169",
+   "d79af4cd08:170",
+   "f9914e07e4:159"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reader.rs": [
+   "032ff31a08:218",
+   "051318e67a:110",
+   "1491b0590f:158",
+   "1f62dafc55:219",
+   "41b7a60f67:806",
+   "4c04d0ff6a:1124",
+   "52b08bd353:179",
+   "71c65fc75e:850",
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "7c5164ed53:70",
+   "7c5164ed53:70",
+   "7e2452c9b7:144",
+   "86bd5bc8e9:195",
+   "9a1591d310:812",
+   "9a1591d310:812",
+   "9b86e95087:123",
+   "9d3f246845:75",
+   "b93262ef02:1215",
+   "cf44040e03:5439"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reattach.rs": [
+   "0ead36e07c:788",
+   "aaa6da23f9:2208",
+   "b328f46fbb:1336",
+   "c4399f3107:121",
+   "c98cc3cf86:275",
+   "cf44040e03:5439",
+   "d04ac69d19:1368",
+   "dcbd115954:800",
+   "e44fa0f164:663"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/reattach_restored_log.rs": [
+   "6b482c3148:229",
+   "cf44040e03:5439"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/recorded_time.rs": [
+   "16d356d186:61",
+   "19ebdebfa4:71",
+   "19ebdebfa4:71"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/replayed_calls.rs": [
+   "011a5eaddd:8220",
+   "10fbb71f20:143",
+   "10fbb71f20:143",
+   "1d2e83110c:570",
+   "1f71ac1129:163",
+   "24fe429c96:8310",
+   "36151ca5d6:558",
+   "36151ca5d6:558",
+   "6b826e9711:8161",
+   "76d855226c:3267",
+   "799c756f0d:1898",
+   "7a201628d9:1952",
+   "8064297591:94",
+   "8064297591:94",
+   "9c1209301a:91",
+   "b5bbde30b7:190",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/replayed_runs.rs": [
+   "05652435af:72",
+   "4732e2bf0f:107",
+   "4732e2bf0f:107",
+   "76d855226c:3267",
+   "799c756f0d:1898"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/resumed_child.rs": [
+   "011a5eaddd:8220",
+   "0b3b08b5c4:429",
+   "24fe429c96:8310",
+   "578ebcbbe1:411",
+   "578ebcbbe1:411",
+   "6b826e9711:8161",
+   "b679fcad67:2108",
+   "bdceb6c2ca:2001",
+   "c3b742d8a1:2212"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/rows.rs": [
+   "514ba2b7c6:137",
+   "514ba2b7c6:137",
+   "86e0453309:126",
+   "a2ab54d164:152"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/saved_state.rs": [
+   "2378b82a5f:154",
+   "2e3224d6a4:853",
+   "33486f4b7c:589",
+   "41be81afab:302",
+   "5004c4ca3e:294",
+   "76d855226c:3267",
+   "7d5dfa1ee3:2117",
+   "cf44040e03:5439",
+   "f98889bdd7:1111"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/saved_task_ends.rs": [
+   "011a5eaddd:8220",
+   "18be891264:118",
+   "1d2e83110c:570",
+   "24fe429c96:8310",
+   "36151ca5d6:558",
+   "36151ca5d6:558",
+   "41d4c9c406:399",
+   "69c6bd2ae1:519",
+   "6b826e9711:8161",
+   "7ad63be883:436",
+   "a750781e52:215",
+   "a750781e52:215",
+   "bfa60cad87:410",
+   "d9c42dd6c0:212",
+   "dd074402c4:488",
+   "dd074402c4:488",
+   "e64c200b63:115",
+   "e64c200b63:115",
+   "ed1e97898a:254",
+   "f1137adec1:241",
+   "f1137adec1:241"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/send_update.rs": [
+   "008e6a19b7:173",
+   "017ff32924:468",
+   "0c5a4b16aa:167",
+   "0c5a4b16aa:167",
+   "0ef2305f1a:101",
+   "0ef2305f1a:101",
+   "0ef2305f1a:101",
+   "119ea5fc16:175",
+   "1831295d73:84",
+   "228e74ff8d:150",
+   "400c464d19:244",
+   "4df565de81:138",
+   "4df565de81:138",
+   "4df565de81:138",
+   "504500720b:815",
+   "504500720b:815",
+   "56035b68cb:98",
+   "58233af8a1:103",
+   "66d730b4c5:140",
+   "66d730b4c5:140",
+   "69455104a3:265",
+   "6bfbd89447:95",
+   "6bfbd89447:95",
+   "83b5e1b2dc:148",
+   "8fc73b4763:104",
+   "9d53943c1a:861",
+   "a33b066042:145",
+   "a38e755bee:182",
+   "ac907a8bc0:85",
+   "ac907a8bc0:85",
+   "ac907a8bc0:85",
+   "ac907a8bc0:85",
+   "bfc8c19d3b:118",
+   "bfc8c19d3b:118",
+   "ca12515a57:87",
+   "ca12515a57:87",
+   "ca12515a57:87",
+   "ca12515a57:87",
+   "d2951b3eed:101",
+   "d32061731d:7071",
+   "e70b0411f0:107",
+   "edf6aac9bf:96",
+   "f0fc5d8e84:105"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/session_source.rs": [
+   "0f409aa74e:964",
+   "11336b0bb6:348",
+   "11f012cab1:902",
+   "59aa21ee10:211",
+   "6a80ce06dc:586",
+   "735650a9ac:81",
+   "735650a9ac:81",
+   "8e66800222:760",
+   "92191632f2:635",
+   "a188dad29e:85",
+   "aa59c65cf8:209",
+   "aa59c65cf8:209",
+   "bae91887bb:184",
+   "bc1d5d87a2:83",
+   "bc1d5d87a2:83",
+   "bc1d5d87a2:83",
+   "bfbc05e680:240",
+   "bfbc05e680:240",
+   "bfbc05e680:240",
+   "c1c7f6bc43:183",
+   "c902fcc1b6:168",
+   "cf44040e03:5439",
+   "de585f6996:147",
+   "e7283c8b6d:69",
+   "ee1246cd83:335",
+   "ee1246cd83:335",
+   "fa874e7e52:62"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/shell_watch.rs": [
+   "6f20d5cdba:470",
+   "a20b7906e5:13"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/subagent.rs": [
+   "48e023f188:87"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/task_child_ledger.rs": [
+   "1073b2c1de:172",
+   "6926bee2d9:42",
+   "d5cb727bee:249",
+   "dc9f4e4f27:68"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/turn_activity.rs": [
+   "e7f12538a4:181"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/turn_text.rs": [
+   "49e4ef80db:101",
+   "b93262ef02:1215",
+   "bc798156a5:151"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/types_echoes.rs": [
+   "3d8ff2d56d:58",
+   "8198463fc9:125",
+   "9db084ddc5:73"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/journal/wake.rs": [
+   "1c64c6c1d8:60",
+   "36bdeac3a5:68",
+   "36bdeac3a5:68"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/subagent_bundle.rs": [
+   "2806e1b263:61",
+   "36f860baed:1150",
+   "40773c2d3e:4079",
+   "6c9aa36796:476"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker.rs": [
+   "0e5f4624e5:117",
+   "1013462ca4:121",
+   "12a0fd571a:59",
+   "13122d4ead:368",
+   "1a86468be2:464",
+   "24639322d9:649",
+   "2a4ee73354:9518",
+   "3012fcbea1:99",
+   "34d2df2e9b:1198",
+   "36e4a47a9b:149",
+   "3b156f8466:80",
+   "409770a39e:475",
+   "432c002702:9637",
+   "4a5ebd5efb:2571",
+   "4a7a454e74:566",
+   "4f0c9915aa:491",
+   "53ae82ac7e:10505",
+   "5581b26558:263",
+   "63d571c367:3604",
+   "694ebba259:916",
+   "75e21169be:83",
+   "7bdd8067a6:985",
+   "7f961a753b:702",
+   "82d2fb3ca1:4150",
+   "83f609d406:2063",
+   "8837f8108a:2382",
+   "90588d0180:470",
+   "9149ce2958:10362",
+   "961e968cf6:761",
+   "971bf32aff:301",
+   "a3dfc2c491:216",
+   "a882de7412:224",
+   "a8a0679647:1217",
+   "b933d3acb0:76",
+   "b933d3acb0:76",
+   "cbdfa2cae1:116",
+   "d813349c2b:122",
+   "d8bba1a80f:256",
+   "efea71228d:283",
+   "f2317141b5:85",
+   "fe81b9d5a3:255"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account.rs": [
+   "0079479484:72",
+   "157fc1a621:188",
+   "21a909d1cc:373",
+   "24639322d9:649",
+   "2e4deb25be:98",
+   "432c002702:9637",
+   "456ee9c380:46",
+   "477af8e1e3:297",
+   "4d0d1320e4:13508",
+   "4fcb78fbba:351",
+   "59114244b3:284",
+   "5d8ef23456:116",
+   "654bdeca75:110",
+   "694ebba259:916",
+   "6f1ee8f3de:88",
+   "6fe5e6ed3a:1347",
+   "71effff85b:1265",
+   "769aff3d66:192",
+   "8d07a3b03c:205",
+   "a5fba540b7:517",
+   "a81d991402:258",
+   "aade10d879:2834",
+   "aaf5e5c41d:2601",
+   "ae86ed2a5e:76",
+   "b3741116dd:161",
+   "bba0057e1d:185",
+   "bba0057e1d:185",
+   "e154b48a98:214",
+   "f8fe3a0333:1559",
+   "fed50ccea3:55",
+   "ff376b9647:1720"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account_restart.rs": [
+   "31f20cccee:1775",
+   "8f804eb646:78",
+   "aaf5e5c41d:2601",
+   "e439a67f26:2792",
+   "f202bab8b9:1064"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/account_usage.rs": [
+   "d214be3cd6:218",
+   "d52bfc1dce:465"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/acp_resume.rs": [
+   "53ae82ac7e:10505",
+   "b34399f351:563"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/announcements.rs": [
+   "53ae82ac7e:10505",
+   "85f6dd8def:676"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/answer_delivery.rs": [
+   "08ed71d4c6:78",
+   "0ab88400ad:49",
+   "101f127ebe:1039",
+   "16c19596f9:95",
+   "2186c11598:1618",
+   "29e40f5b05:700",
+   "3195a97370:90",
+   "325af42dc6:51",
+   "3c1ad64442:91",
+   "43bfaae468:956",
+   "4bf3c89f91:69",
+   "566964b682:44",
+   "5a84ec90c0:300",
+   "62bee5c00e:43",
+   "6474ceab5d:323",
+   "663e0b75bf:53",
+   "819baf2b99:1110",
+   "9263684f38:37",
+   "970be04ff0:94",
+   "9cccb7963a:184",
+   "b03435cff2:435",
+   "b6ee822f21:280",
+   "cd2587ebd2:959",
+   "d05c8d5ab7:116",
+   "d9559dd156:1446",
+   "db241dc557:49",
+   "e6c24dbbde:42",
+   "eb2f6ef4be:283",
+   "edf1b4188c:197",
+   "f05385f86a:51",
+   "f4aae9391a:26",
+   "fef39b6999:1556"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/answer_delivery/answer_sender.rs": [
+   "2186c11598:1618",
+   "b3840c96c9:161",
+   "bb65c87ccb:226",
+   "cb08d9f0c3:200",
+   "d9559dd156:1446",
+   "fef39b6999:1556"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/api_key.rs": [
+   "5325f8f289:598"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/approvals.rs": [
+   "04b13e3b2b:1493",
+   "08ed71d4c6:78",
+   "15f53ec709:1181",
+   "18bae10ed1:91",
+   "1e7913e08f:1562",
+   "2201f137eb:1535",
+   "325af42dc6:51",
+   "3837f78d23:1462",
+   "4ccc81c54f:129",
+   "5674dc9f1e:96",
+   "5e95fbecab:1452",
+   "646cafe2db:1467",
+   "7a201628d9:1952",
+   "c085a0d2e9:1414",
+   "df047fa92c:269",
+   "ee93a9514d:1752",
+   "f0f5ad4996:2229",
+   "f4b3196662:284"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/approvals/copies.rs": [
+   "7c58b9a676:479",
+   "83a33a7a6e:777",
+   "cdec8f19da:84",
+   "e9e469426a:2534"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/at_start.rs": [
+   "c3e73deb35:368"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/at_start/team_network_lists.rs": [
+   "54ce74ffec:10916",
+   "6943ba4928:2264",
+   "7ca6735e4c:1333",
+   "c3e73deb35:368"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/auto_mode_gate.rs": [
+   "7a78bdea1f:448",
+   "db193686c1:367"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/background_terminal.rs": [
+   "9225462a6f:426"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/background_work.rs": [
+   "108708931b:281",
+   "111bbae637:104",
+   "23940b9824:1075",
+   "4bad75ad18:150",
+   "699e5e7e2f:99",
+   "6acb0d441d:94",
+   "adaba08ed8:65",
+   "b93e836573:78",
+   "cd3899e514:1341",
+   "dab0d9a7b2:98",
+   "e0d3fa48a2:2027",
+   "eb679c085f:99",
+   "f3dd6a9f67:269"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/btw.rs": [
+   "02e57bd028:100",
+   "0e976385f2:882",
+   "22783dc75b:328",
+   "3c237a1ecd:278",
+   "66c0cfd29e:164",
+   "6e169de446:368",
+   "743fceeafb:362",
+   "88e16d1bc6:209",
+   "8b199d7839:218",
+   "9498b5652e:1386",
+   "b9e355370f:5981",
+   "bd4f14db5d:156",
+   "c5adad3bfe:1195",
+   "df68d37628:1946",
+   "efc3e1d2c7:124",
+   "f4618c7180:1301",
+   "feb8128f23:326"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/builtin_wait.rs": [
+   "01c37947b9:1266",
+   "01e22ac94f:1221",
+   "2a4ee73354:9518",
+   "3c9fa44fa3:221",
+   "5c12ca39d5:256",
+   "7c07b65d76:306",
+   "8837f8108a:2382",
+   "9cdd64a5ed:254",
+   "b0732cf133:243",
+   "bbfea94b33:6863",
+   "e8e11adba8:173",
+   "f02586983c:235",
+   "f1e3f10c21:579",
+   "faa883f381:330"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/bundle_sync.rs": [
+   "3acb25a7c1:839",
+   "3be38cbcc2:379",
+   "4df048cb61:1474",
+   "6383d49acd:34",
+   "7734145704:63",
+   "93bad599e0:846",
+   "c94e0a54c1:129",
+   "e7d405d574:114",
+   "f55e1a70ab:118"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_rewind.rs": [
+   "354c781e08:190",
+   "5d4db91b75:226",
+   "615c500ebb:366",
+   "88c81000bc:569",
+   "9bd9804961:44",
+   "c08a53d216:687",
+   "c8a65b6a73:333",
+   "ddb56a6a38:1273"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_rewind/release.rs": [
+   "39f5a937be:175",
+   "c08a53d216:687",
+   "faa883f381:330"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancel_subagent.rs": [
+   "96fbc9620c:793"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cancelling_turns.rs": [
+   "8d9a6e73f5:172"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog.rs": [
+   "041ab9171d:181",
+   "0b712903c7:240",
+   "0b712903c7:240",
+   "1a6adc3178:511",
+   "2a2329fe7e:418",
+   "42ed81f763:1227",
+   "432c002702:9637",
+   "45e17d8cd0:1845",
+   "4d0d1320e4:13508",
+   "53ae82ac7e:10505",
+   "63bfeca3cc:107",
+   "650e30c7f2:1184",
+   "675e45c621:177",
+   "69549c0031:149",
+   "81410f7c3b:173",
+   "977a043de9:25",
+   "977a043de9:25",
+   "9f50f21b9c:96",
+   "9f50f21b9c:96",
+   "a22e6a71e5:480",
+   "a35c34b7f6:214",
+   "a3b23d0032:2846",
+   "aaf5e5c41d:2601",
+   "ae7e8a9e0a:1013",
+   "b5ddfe5e6b:98",
+   "c170c75e55:145",
+   "ced8db7e97:162",
+   "cff799a268:97",
+   "dbf16634e9:51",
+   "dfbec11b5d:409"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog/daemon_list.rs": [
+   "44e08fac85:477",
+   "86e7cf532d:879"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/catalog_cache.rs": [
+   "432c002702:9637",
+   "d4ce556e56:76"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/checkpoint_read.rs": [
+   "062177404f:169",
+   "0831c94de1:716",
+   "0c1a140067:1708",
+   "11cc702f5c:777",
+   "1c50d732bf:2193",
+   "1f0e8b4cfe:1642",
+   "21cf1bbbb9:91",
+   "21ed64e6e5:1636",
+   "263dc872ec:1176",
+   "391a4a1bdb:129",
+   "42ed81f763:1227",
+   "89b46c041f:143",
+   "940b723992:671",
+   "95338d51f1:184",
+   "95a1028ac4:217",
+   "97eb1f8929:1359",
+   "9e178e7f5f:858",
+   "a43771c297:1989",
+   "b47e1bbbad:182",
+   "b680b39904:1674",
+   "bc9258880b:1592",
+   "c15e8345af:2716",
+   "df68d37628:1946",
+   "e20d611e6e:179",
+   "ef93ec3aba:217",
+   "f181558286:3960",
+   "fb76934ebc:292"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_message.rs": [
+   "2eb492914d:401",
+   "5ef927778e:158"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_questions.rs": [
+   "0af3862a97:206",
+   "29489da114:159",
+   "2a4ee73354:9518",
+   "4877b94954:332",
+   "98d4fc6919:57",
+   "cd2587ebd2:959"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_queue_actions.rs": [
+   "61ab822872:96",
+   "6fdc2ccbfb:495",
+   "761fcd5921:609",
+   "9a62651331:5076",
+   "d42eb82e89:103"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/child_queues.rs": [
+   "95b6a6ddc5:140",
+   "d82ffdd63e:1360"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/client_hooks.rs": [
+   "036813334f:79",
+   "4264d36cda:604",
+   "5ec3969212:219",
+   "a823247bd3:153",
+   "dc41f57f0a:140"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/client_mcp_servers.rs": [
+   "10f0feaf35:307",
+   "2540b5d54b:729",
+   "53ae82ac7e:10505",
+   "5a4485499a:2772",
+   "6d80f08064:464",
+   "8c85d960a6:707",
+   "c4ad3fdc13:8746",
+   "cd755f190b:432",
+   "e2e31e0220:4"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud.rs": [
+   "775cc55aed:902",
+   "85cf1218a9:4655"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/projects.rs": [
+   "2ec94a554c:765",
+   "85cf1218a9:4655"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/repositories.rs": [
+   "0798ac0909:411",
+   "585370cab2:633",
+   "85cf1218a9:4655"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud/session_actions.rs": [
+   "5b96422182:492",
+   "5dfada7c91:585",
+   "85cf1218a9:4655",
+   "b67415dc0a:218"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_catalog.rs": [
+   "775cc55aed:902"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_gate.rs": [
+   "0e7d89d1e4:74",
+   "0e7d89d1e4:74",
+   "0e7d89d1e4:74",
+   "0f22738946:68",
+   "44549fc4c5:3005",
+   "54ce74ffec:10916",
+   "5dfada7c91:585",
+   "6048a75fc9:3440",
+   "6c72dfe64d:93",
+   "85cf1218a9:4655",
+   "9a62651331:5076",
+   "9e7b5e90f9:241",
+   "a2e061645a:88",
+   "abd8a74e68:118",
+   "baedd99e85:494",
+   "bb75c9f034:235",
+   "c34e2fa416:91",
+   "d4b07ad0ec:1316",
+   "fe26151e82:2644",
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_launch.rs": [
+   "1c1432ceaf:2458",
+   "3ac9932e51:1506",
+   "4338433257:76",
+   "6ca9afe481:37",
+   "6ca9afe481:37",
+   "841f9fce98:84",
+   "85cf1218a9:4655",
+   "efe3d788bc:432"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open.rs": [
+   "03c59f3a2d:164",
+   "54ce74ffec:10916",
+   "9b1d7f1428:2072",
+   "baedd99e85:494",
+   "bb75c9f034:235",
+   "d8bba1a80f:256"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open/questions.rs": [
+   "411797dc49:650",
+   "82dc1b539e:240",
+   "c4ad3fdc13:8746",
+   "ca18ea8ad7:534"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_open/side_chat.rs": [
+   "30158a0632:264",
+   "8f6fd74245:1474",
+   "df68d37628:1946"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cloud_sessions.rs": [
+   "03539681ef:358",
+   "441072de25:1043",
+   "b9f7bacf88:120"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/command_sign_in.rs": [
+   "20fe50dd17:2859",
+   "4647d9ebaf:171",
+   "5a8b7e030e:47",
+   "78d081fab0:49",
+   "a097bc47df:461",
+   "c1c92a82f9:209",
+   "cf222474f7:264",
+   "e97768a4a2:81",
+   "ff376b9647:1720"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/commands.rs": [
+   "0904604e5b:695",
+   "106c5394a1:113",
+   "1a07a9bcb0:81",
+   "308c8cc637:165",
+   "44c0e482ae:61",
+   "6a3f7b15cc:1361",
+   "6e66a6cfa4:630",
+   "a327e3c7a0:3162",
+   "a3dfc2c491:216",
+   "b9e1ffa9bd:191",
+   "e26756b756:784",
+   "ef35e92ff5:258",
+   "f53483b8df:832"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/compact.rs": [
+   "7008f4f765:655",
+   "e3548a8420:676",
+   "f41f465605:1137",
+   "fe26151e82:2644"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/compact_prompt.rs": [
+   "2a4ee73354:9518",
+   "bbfea94b33:6863"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/config_reload.rs": [
+   "1e2e43a4af:233",
+   "28c6ae1689:567",
+   "4d0d1320e4:13508",
+   "54ce74ffec:10916",
+   "5ed93b69b6:1128",
+   "676b5044a0:405",
+   "7a78bdea1f:448",
+   "88d78a41c2:682",
+   "9839467674:82",
+   "baedd99e85:494",
+   "bbfea94b33:6863",
+   "bfd6135596:68",
+   "cd6afd8a99:2155",
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/configured_mode.rs": [
+   "70522d766c:144",
+   "81fe6cb39b:108",
+   "8fd90622b8:338",
+   "932b7a1b66:505",
+   "db28866d66:413",
+   "dbf93634d9:170",
+   "de239cfc57:176",
+   "f5a65c016e:416"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/consent.rs": [
+   "266568083f:238",
+   "373bf663cd:364",
+   "539db84072:69",
+   "53ae82ac7e:10505",
+   "57b8b973cb:546",
+   "5b073564a2:99",
+   "660790de37:457",
+   "81a5c189c7:307",
+   "82d2fb3ca1:4150",
+   "ae5e25d4d9:68",
+   "af396b607c:877",
+   "afa6e42d6c:459",
+   "b04db534ed:704",
+   "bd630463e0:231",
+   "c0e8b48f01:510",
+   "c11b49cb4a:43",
+   "efa46a0196:233",
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/consent/permit.rs": [
+   "41c1dc77cc:340",
+   "57b8b973cb:546",
+   "82d2fb3ca1:4150",
+   "8fed90b06a:295",
+   "b04db534ed:704",
+   "ccd437487a:340",
+   "e1547e33c1:315"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cursor_cli.rs": [
+   "2fcc7b95ad:2517",
+   "51ea24cece:4737",
+   "942df5e2c3:381",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "e22d382d74:866",
+   "ec0eae96fc:367"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/cursor_marketplace.rs": [
+   "1748cd4539:697",
+   "1e460737b4:92",
+   "2375d15b86:731",
+   "3657a6a239:954",
+   "4e1c5fd33c:2470",
+   "cb15732ca9:3080",
+   "d93cdc0797:329"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon.rs": [
+   "06c6500172:134",
+   "0b504c54e2:527",
+   "0d5ed54b21:1190",
+   "10d0cd6863:640",
+   "189774328a:235",
+   "1a4a6a3c84:1064",
+   "24227eb9ec:130",
+   "2471670c3f:1597",
+   "2789230954:222",
+   "2961d47b12:417",
+   "2eae797ee6:701",
+   "31f20cccee:1775",
+   "36f860baed:1150",
+   "37c74b64f4:318",
+   "3cb7e63bb6:186",
+   "3ed2247e11:493",
+   "477af8e1e3:297",
+   "47e56f69f2:311",
+   "4b56085d80:358",
+   "50e6b8d942:812",
+   "529e31b259:1241",
+   "5702f2bcf2:106",
+   "5702f2bcf2:106",
+   "58dc7f07ab:150",
+   "5ccba76f4b:2833",
+   "5dfada7c91:585",
+   "6048a75fc9:3440",
+   "60b326baef:739",
+   "6468d09da9:406",
+   "65c43b4485:235",
+   "68023ccf97:337",
+   "6c70ae77fd:1620",
+   "75e21169be:83",
+   "76801b6506:217",
+   "769aff3d66:192",
+   "8269861acc:470",
+   "85cf1218a9:4655",
+   "86307d86c8:702",
+   "89e3879aa3:369",
+   "8d88e22d07:1387",
+   "9b1d7f1428:2072",
+   "a69e7beafb:2768",
+   "acef1d0bf5:748",
+   "c19071dd0b:152",
+   "d214be3cd6:218",
+   "d221115658:3193",
+   "dd1e7da40f:364",
+   "dd1e7da40f:364",
+   "e27c10c9d6:3161",
+   "e439a67f26:2792",
+   "e5dfa7d934:610",
+   "ec9480ea27:3051",
+   "ee0fc73dce:62",
+   "f4809335fb:417",
+   "f87d62a44d:266",
+   "fe26151e82:2644",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_agent.rs": [
+   "31ac56786b:31",
+   "a94f14f698:296",
+   "f2dca68053:77",
+   "f41f465605:1137",
+   "f9bfa9ca37:145",
+   "fa1840cd8d:48"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_crash.rs": [
+   "6048a75fc9:3440",
+   "76801b6506:217",
+   "982c0bc701:689",
+   "dd1e7da40f:364",
+   "dd1e7da40f:364"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_flags.rs": [
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_log_cleanup.rs": [
+   "d315e02aef:81"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_rows.rs": [
+   "aa01eff96d:575",
+   "ba00ec0f9a:413",
+   "f84d641d1a:419"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start.rs": [
+   "03c06fd3a2:868",
+   "0904604e5b:695",
+   "18f6ae8bc9:125",
+   "1b303e3976:205",
+   "1e212e5910:974",
+   "31a9c74faa:216",
+   "31f20cccee:1775",
+   "37c74b64f4:318",
+   "3b978e2c1e:65",
+   "3cb7e63bb6:186",
+   "40773c2d3e:4079",
+   "477af8e1e3:297",
+   "4eef25bf60:351",
+   "4f0c9915aa:491",
+   "52cd4ba828:289",
+   "6048a75fc9:3440",
+   "63750ca8b5:253",
+   "89e3879aa3:369",
+   "8d1694615f:114",
+   "a043d3087b:186",
+   "a69e7beafb:2768",
+   "bb4b32579b:10177",
+   "d4b07ad0ec:1316",
+   "dbb44cf142:865",
+   "df2ad134c5:133",
+   "e027cfe6e1:172",
+   "e027cfe6e1:172",
+   "e27c10c9d6:3161",
+   "e2d64bef02:7478",
+   "e439a67f26:2792",
+   "f202bab8b9:1064",
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/failure_note.rs": [
+   "89e3879aa3:369",
+   "aababc286f:49",
+   "b5897ae2d3:433",
+   "bfa7c04f01:151",
+   "dbb44cf142:865",
+   "eca2f6b1b7:30"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/leader_join.rs": [
+   "40773c2d3e:4079",
+   "6b7e47b839:238",
+   "c9068c6e63:587",
+   "d4c13f32e7:5064",
+   "e9408bfbe9:1903"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_asks.rs": [
+   "03b2071abb:172",
+   "4919b7df2d:89",
+   "5258b7512d:135",
+   "c96e49cb2a:405",
+   "ec529f5d59:1064",
+   "fbf0f9f424:2772"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_profile.rs": [
+   "40773c2d3e:4079"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/sandbox_said.rs": [
+   "e2fe481314:1311"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/daemon_start/start_failure.rs": [
+   "40773c2d3e:4079",
+   "6468d09da9:406"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/delivery_tools.rs": [
+   "06ba72baf0:563"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ended_session.rs": [
+   "506aa2d996:512",
+   "895addc907:806",
+   "e3758eb117:333",
+   "f0a9340011:73"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ext_handlers.rs": [
+   "929dcc1c3b:70"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/ext_notification.rs": [
+   "529e31b259:1241"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/extensions.rs": [
+   "79330bb2b5:579",
+   "cc041d4b54:539",
+   "d93cdc0797:329"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback.rs": [
+   "09431599fc:87",
+   "0f251d6cd2:109",
+   "3657a6a239:954",
+   "432c002702:9637",
+   "4e1c5fd33c:2470",
+   "54ce74ffec:10916",
+   "5d307e1f6e:290",
+   "5d307e1f6e:290",
+   "5d307e1f6e:290",
+   "6461994866:121",
+   "6e783ed5ff:167",
+   "82d2fb3ca1:4150",
+   "84e6ddefe9:1612",
+   "94ebad54b6:184",
+   "a306321992:206",
+   "a69e7beafb:2768",
+   "ce26967a8d:3173",
+   "e2d466c0c6:360",
+   "e92dd48ba5:3676",
+   "efec784452:1775",
+   "f0ef9c7fb3:215",
+   "fcba2f3b22:245"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/draft_send.rs": [
+   "84e6ddefe9:1612"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/drafts.rs": [
+   "186bbdf9f2:2239",
+   "6502928301:476",
+   "69cfb6a7dd:3255",
+   "9035a418e6:1599"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/enabled_push.rs": [
+   "82d2fb3ca1:4150",
+   "a157c9cb0a:428"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/feedback/native_send.rs": [
+   "69cfb6a7dd:3255",
+   "b011f0da78:433",
+   "ec886413dc:2331",
+   "fde034fd21:3377"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions.rs": [
+   "0240f83ab8:373",
+   "036584aa77:63",
+   "05796ff492:425",
+   "075cb95951:977",
+   "0c02eaac64:3118",
+   "2043b021ce:545",
+   "2a62fbb922:63",
+   "2cc2872228:75",
+   "2cc2872228:75",
+   "2cc2872228:75",
+   "32ba567d0b:93",
+   "366e170e85:223",
+   "373a0453da:2300",
+   "446fbe6213:574",
+   "6426c372c9:5930",
+   "668ae41ab1:1044",
+   "68e5208b79:441",
+   "69f7211502:113",
+   "6ef1253fbb:541",
+   "89e9dc748d:1062",
+   "91e6488d24:1360",
+   "9640e693dd:979",
+   "a93dcfdb32:3233",
+   "af83509c61:3157",
+   "b90a5601bd:1085",
+   "b960ad95df:784",
+   "c46961f549:68",
+   "c91a62ce6c:533",
+   "ce75142968:458",
+   "df7957dc18:94",
+   "e15af0debf:1609",
+   "e259c045cf:108",
+   "f15c824bca:10691",
+   "f2274b4754:448",
+   "f9296279b5:99",
+   "fc738ae792:95"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/bounded_read.rs": [
+   "05796ff492:425",
+   "075cb95951:977",
+   "0c02eaac64:3118",
+   "0e0bca7d5f:3838",
+   "2043b021ce:545",
+   "373a0453da:2300",
+   "48fcbb12ae:2747",
+   "6426c372c9:5930",
+   "6ef1253fbb:541",
+   "98ef0e030f:421",
+   "9b1d7f1428:2072",
+   "a93dcfdb32:3233",
+   "af83509c61:3157",
+   "c91a62ce6c:533",
+   "ce75142968:458",
+   "dea04ad9a3:439",
+   "ec9480ea27:3051",
+   "f15c824bca:10691",
+   "f2274b4754:448",
+   "fe044ec964:870"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/pages.rs": [
+   "373a0453da:2300",
+   "4823de6284:787",
+   "af83509c61:3157",
+   "e15af0debf:1609"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/resolve.rs": [
+   "0c02eaac64:3118",
+   "21cb467c3d:580",
+   "573d435fb5:382"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_sessions/wait.rs": [
+   "60a0fdd077:46",
+   "d59862d9be:17"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/folder_trust.rs": [
+   "44c3db9f50:267",
+   "be374389a5:1382"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/fork_turn.rs": [
+   "201172c4fe:684",
+   "49b50f8a82:198",
+   "49b50f8a82:198",
+   "7332360f31:4688",
+   "8e2af0d1c9:653",
+   "9498b5652e:1386",
+   "ef45abe606:376",
+   "ef45abe606:376",
+   "f15c824bca:10691",
+   "feb8128f23:326"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/fs_watch.rs": [
+   "113c4dc69b:640",
+   "627530f3f2:160"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git.rs": [
+   "143418f12f:702",
+   "242b05acb1:308",
+   "2aa3b9047f:407",
+   "5a2047b8ed:1467",
+   "e3d857733d:1208",
+   "ecc16dc8da:2222",
+   "f1199e8e64:222"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git_head.rs": [
+   "04b0289dbf:80",
+   "09c69f9c15:80",
+   "16db84add4:363",
+   "1afddbb8a0:66",
+   "3843573141:260",
+   "43069d0f21:622",
+   "5da51b0793:139",
+   "62052e1281:73",
+   "7111316552:1242",
+   "95165e60b7:97",
+   "b152ef971c:127",
+   "cc62c1c7d9:68",
+   "cc62c1c7d9:68",
+   "f69a10f22b:712"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/git_head/ticker.rs": [
+   "e956a81daf:271"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/goal.rs": [
+   "0c5dc4aee0:1263",
+   "0dcff617ea:312",
+   "6816aff698:220",
+   "82036643f3:874",
+   "bb429948a9:902"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/grok_build_terms.rs": [
+   "3a144bdabb:783",
+   "43c40613c5:159",
+   "a81eb2a020:798"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/halted_run.rs": [
+   "1af87c79c3:133",
+   "dd6f1cc46b:2208"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/headless_team.rs": [
+   "9204c0d7ef:415",
+   "aaf5e5c41d:2601",
+   "e439a67f26:2792",
+   "f202bab8b9:1064"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_behind.rs": [
+   "15e20cae70:123",
+   "cb7739f4e0:1878",
+   "faa883f381:330"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_env_asks.rs": [
+   "8d2554882a:354"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/held_prompts.rs": [
+   "faa883f381:330"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hidden_count.rs": [
+   "6d024b2fee:927",
+   "91f979e3e2:1087"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/history_send.rs": [
+   "d859d41690:689"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/history_tree.rs": [
+   "2375bfcc14:451",
+   "81945f062c:495",
+   "d542af745e:893"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hooks_builtin.rs": [
+   "01c37947b9:1266",
+   "01e22ac94f:1221",
+   "20c0efbd47:121",
+   "291235561f:3424",
+   "2c12f280c4:1547",
+   "536642bc06:717",
+   "5814f28beb:122",
+   "5814f28beb:122",
+   "5814f28beb:122",
+   "80b7538829:2620",
+   "83f609d406:2063",
+   "8837f8108a:2382",
+   "8a46b2b1bb:373",
+   "8b6605ea9e:159",
+   "a06cf38b62:808"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hooks_plugins.rs": [
+   "03fe9d031a:269",
+   "03fe9d031a:269",
+   "0c45199cd2:457",
+   "0f15911ea6:886",
+   "1748cd4539:697",
+   "1d86fc5019:255",
+   "241ed7db20:194",
+   "291235561f:3424",
+   "2a8c9a4f8f:535",
+   "399e1c98d0:68",
+   "402bbb2eee:407",
+   "4fecefd3ad:512",
+   "6115c2c0f2:997",
+   "7270f0b688:400",
+   "78355d4021:4175",
+   "7c8b287bd3:217",
+   "80b7538829:2620",
+   "92a6ceac3e:446",
+   "97a4df9b07:630",
+   "9cde65ca47:526",
+   "9fc41fa1bc:160",
+   "a327e3c7a0:3162",
+   "be6dea49d9:375",
+   "c0f5896d77:882",
+   "c136005d64:513",
+   "c2b32e9302:878",
+   "c95fca4ec6:150",
+   "c9b22e341b:236",
+   "ebc98ccde7:201",
+   "fce318a754:488",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/hunk_tracker.rs": [
+   "10eecbfa54:196",
+   "a8306e3c81:1804",
+   "e33b3fcb8b:248"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/imported_pick.rs": [
+   "0f03d75a85:2986"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/imported_tally.rs": [
+   "6be9f1b674:3891",
+   "9265bcfce9:1761",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "fcc15c6022:3940"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/info.rs": [
+   "55ba110158:239",
+   "ecbe6a2783:249"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interactions.rs": [
+   "02e3c1ba57:88",
+   "12d3e08db0:89",
+   "15006b7fd6:71",
+   "1bc215ba6e:167",
+   "31a9a2fff1:196",
+   "386a0b9452:206",
+   "72cfa6969e:3138",
+   "82dc1b539e:240",
+   "92af308cde:3362",
+   "a56fe3ac0d:197",
+   "e9e469426a:2534",
+   "eb9ebbb6d7:530"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interactions/cursor_ask_question.rs": [
+   "5a54413bb4:339",
+   "72cfa6969e:3138",
+   "92af308cde:3362",
+   "a92f010ffe:1087"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject.rs": [
+   "07aece510d:66",
+   "10fb173b1c:141",
+   "1659a6ef98:220",
+   "2a4ee73354:9518",
+   "35a917c44a:173",
+   "4a90ee4eed:661",
+   "6030910599:97",
+   "78355d4021:4175",
+   "9078848acd:99",
+   "c8ab03f7af:431",
+   "ddb56a6a38:1273",
+   "fd1274ecf9:1998"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject/dropped.rs": [
+   "fc3d3054b3:140"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interject/withdraw.rs": [
+   "8ce989f660:99",
+   "b62e928908:148",
+   "bdff57751e:158"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interrupt.rs": [
+   "01c37947b9:1266",
+   "01e22ac94f:1221",
+   "0e20cce34f:986",
+   "0f05f6c644:211",
+   "183c1e60ef:337",
+   "21eb98cab2:78",
+   "21eb98cab2:78",
+   "21eb98cab2:78",
+   "2a4ee73354:9518",
+   "354c781e08:190",
+   "4a5e3ebbc3:1365",
+   "4a90ee4eed:661",
+   "6252567dfa:222",
+   "773d2e08dd:252",
+   "77fa4e61d2:105",
+   "78355d4021:4175",
+   "8837f8108a:2382",
+   "ac3195c9b2:999",
+   "b56df44245:209",
+   "b8c6177113:431",
+   "b93098df2f:775",
+   "baf79d4ece:188",
+   "ddb56a6a38:1273",
+   "df2e44a1b8:842",
+   "f35902ad8b:59"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/interrupted_turn.rs": [
+   "401df4aa1a:7162",
+   "4359910b80:85",
+   "46de357e0a:106",
+   "54ce74ffec:10916",
+   "7bdadc5310:96",
+   "9149ce2958:10362"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/key_switch.rs": [
+   "2bc78c7cb5:3245",
+   "a5fba540b7:517",
+   "ae20cad966:154",
+   "c9417eb913:337",
+   "e6c5000ca4:187",
+   "f6635cc999:137"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/kill_task.rs": [
+   "0e1e614b67:563"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head.rs": [
+   "00f6119574:3005",
+   "052199c547:175",
+   "052199c547:175",
+   "052199c547:175",
+   "052199c547:175",
+   "1061b9a287:4255",
+   "1149066aef:742",
+   "20de64de81:91",
+   "20eab7554c:86",
+   "2cd7c2237f:499",
+   "2cd7c2237f:499",
+   "2e2d7b9809:158",
+   "2e2f505bd3:7524",
+   "30d8d3b075:381",
+   "322cd0ce14:1544",
+   "40df9da4ff:1025",
+   "445afc392f:331",
+   "466e28f250:145",
+   "53194720e2:78",
+   "5d0a9ceab2:126",
+   "5d6366c9bd:102",
+   "5d6366c9bd:102",
+   "5d696d9b23:1285",
+   "60b483a78e:802",
+   "6f8bf01af9:145",
+   "73e700d0f5:259",
+   "73e700d0f5:259",
+   "7472c1b603:156",
+   "78fe5c7452:380",
+   "7b477fc39b:125",
+   "7cb80b93b5:402",
+   "84e08319b5:4153",
+   "881ebe3661:19",
+   "9e7c684e81:283",
+   "a38475e046:123",
+   "a61fe10ffb:830",
+   "b1a44514dc:100",
+   "b680b39904:1674",
+   "bb4b32579b:10177",
+   "be80330b4c:1024",
+   "bf31f31def:475",
+   "c58d6ef4ba:86",
+   "cb5cd17cf3:89",
+   "cfc1b97adf:93",
+   "d102e5ca7f:1931",
+   "d4ce969909:159",
+   "d64c30f1da:407",
+   "dbe1bb9d20:172",
+   "e3b2cac30c:139",
+   "e3d857733d:1208",
+   "e3db8371df:90",
+   "e4eb718a00:216",
+   "e5b6a0c599:108",
+   "ebed8e0d4f:846",
+   "ed337f359d:370",
+   "ef8140ae59:379",
+   "ef8140ae59:379",
+   "eff22f009d:69",
+   "f181558286:3960",
+   "f277043ab8:1261",
+   "f7697c004d:926",
+   "fc87576617:296",
+   "fed7cf30bd:717",
+   "ffd26a0468:396",
+   "ffd26a0468:396"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/creation.rs": [
+   "695196694d:113",
+   "727786a111:116",
+   "d102e5ca7f:1931",
+   "e5b6a0c599:108"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/fork_copy.rs": [
+   "2e2f505bd3:7524",
+   "40df9da4ff:1025",
+   "4d12c1c3c3:571",
+   "5d696d9b23:1285",
+   "84e08319b5:4153",
+   "be80330b4c:1024",
+   "f181558286:3960",
+   "f277043ab8:1261"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/idle_asks.rs": [
+   "120ba9de71:263",
+   "53c99074b9:181",
+   "b77e9ff60c:204",
+   "d102e5ca7f:1931"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/open_read.rs": [
+   "ba3a7ec3c6:41",
+   "d102e5ca7f:1931"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/last_head/repo_git.rs": [
+   "2617163190:70",
+   "2e2f505bd3:7524",
+   "39a22dda51:93",
+   "39a22dda51:93",
+   "466e28f250:145",
+   "4c13895515:84",
+   "4c13895515:84",
+   "60b483a78e:802",
+   "84e08319b5:4153",
+   "8a2a7793a2:271",
+   "98db9cf809:93",
+   "98db9cf809:93",
+   "a61fe10ffb:830",
+   "c64b07771a:86",
+   "c64b07771a:86",
+   "cd3674ce1e:102",
+   "dbcec4118b:240",
+   "e68b06b5b2:151",
+   "ebed8e0d4f:846",
+   "f56846eec9:1851",
+   "f56846eec9:1851"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/leader_link.rs": [
+   "0b09f73050:181",
+   "12107e16f1:1137",
+   "12f0cf6264:1227",
+   "459860ef0e:1111",
+   "45ded5a142:581",
+   "63ddb77dab:134",
+   "6889e29e5a:123",
+   "79f73f8371:1218",
+   "7ddd46d272:129",
+   "85e7166cd9:365",
+   "a428796a3d:562",
+   "a6f603b09b:180",
+   "abeea75b65:1029",
+   "c2deceb6cb:159",
+   "c64f62c376:169",
+   "d25d7b010d:167",
+   "e590d4e579:69",
+   "e590d4e579:69",
+   "e590d4e579:69",
+   "e9408bfbe9:1903",
+   "fda9f43db1:1184"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease.rs": [
+   "0461557de2:343",
+   "09efc1dc60:212",
+   "12e975682d:1602",
+   "1bf90708d9:128",
+   "22783dc75b:328",
+   "4428b19ab5:452",
+   "469afba972:596",
+   "4d0d1320e4:13508",
+   "4d36f647a5:1074",
+   "53b28c365f:85",
+   "54ce74ffec:10916",
+   "63d78440c2:166",
+   "6b77718ce5:249",
+   "75666da39f:91",
+   "7af61b61d6:229",
+   "84b0a7072a:562",
+   "89e7423bad:112",
+   "951353588d:84",
+   "9d526b69ca:240",
+   "ae3d162b65:136",
+   "c37bd1e7ee:222",
+   "c578c33c6a:164",
+   "cb7739f4e0:1878",
+   "e8bab216be:1998"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/hold.rs": [
+   "e8bab216be:1998"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/idle.rs": [
+   "06140f8aad:117",
+   "0f94292159:76",
+   "12e975682d:1602",
+   "2789cc6a36:147",
+   "469afba972:596",
+   "4d36f647a5:1074",
+   "508dc17c74:3383",
+   "5a9bce5e92:329",
+   "6d024b2fee:927",
+   "7387c34f24:1552",
+   "84b0a7072a:562",
+   "9d0cfa2fb4:375",
+   "b680b39904:1674",
+   "db6ed655dc:537",
+   "ddc44e748f:90",
+   "e3d4872f55:84",
+   "ef816b6225:238",
+   "f88ade3fc5:236",
+   "fe3da90553:248"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/prior.rs": [
+   "036cb9f6e3:472",
+   "06749df4c7:341",
+   "1bf90708d9:128",
+   "29892539c6:359",
+   "4454f7e564:89",
+   "455f01940a:1393",
+   "4d76ac57b3:442",
+   "56d67d3bb6:57",
+   "5e28cc7054:56",
+   "5f542a7154:81",
+   "8aeee400f2:79",
+   "8bb8baeee0:426",
+   "a05a637e73:80",
+   "bac3b5d3c4:201",
+   "bac3b5d3c4:201",
+   "bd2be3175e:231",
+   "cb7739f4e0:1878",
+   "cc8fec3c54:255",
+   "ccbf7ebaad:329",
+   "cf4f4cedd2:1005",
+   "e8bab216be:1998",
+   "ec9505c752:60",
+   "ee7a1e5b2b:797",
+   "f97743ff6f:74",
+   "fab5cb79c7:173",
+   "fffa8f2ec4:60"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/retry.rs": [
+   "b13330becb:895",
+   "e4e2b92e78:75"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/take_back.rs": [
+   "d221115658:3193"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease/unrestored.rs": [
+   "3a627f5e86:2370",
+   "509f3eb415:1948",
+   "75666da39f:91",
+   "b9e355370f:5981",
+   "bd7d933970:9787"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/lease_sweep.rs": [
+   "76eb065dba:27"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_grok.rs": [
+   "08e60ca434:113",
+   "2b629d005a:117",
+   "2fcc7b95ad:2517",
+   "33e7185429:119",
+   "3589c131be:363",
+   "46cfb36721:442",
+   "5ccba76f4b:2833",
+   "668aaa283c:107",
+   "6d0c75f288:3107",
+   "81f2634689:2497",
+   "858abac1f3:473",
+   "b5fa0a9ded:105",
+   "b9e355370f:5981",
+   "bb0525be62:365",
+   "bd7d933970:9787",
+   "c38f1fb223:104",
+   "cc6e8e26c4:3157",
+   "e22d382d74:866",
+   "e3d857733d:1208",
+   "ecd144bdf4:112"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_import.rs": [
+   "3a627f5e86:2370",
+   "509f3eb415:1948",
+   "6be9f1b674:3891",
+   "81f2634689:2497",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "bfe33183e8:270",
+   "edd16a89d3:343",
+   "f603ece3ea:229",
+   "fcc15c6022:3940"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/legacy_tool_calls.rs": [
+   "df0a785fba:390"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/limit_hit.rs": [
+   "0a36f55914:432",
+   "0bdba4d3bd:60",
+   "0ecf778c1f:85",
+   "1fef767306:164",
+   "53ae82ac7e:10505",
+   "dd66964e69:703"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/link_reads.rs": [
+   "3eca59890e:386",
+   "818ed1ddf2:837",
+   "aee6b74792:871",
+   "cb7739f4e0:1878",
+   "eab2502dfb:524"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/link_reads/guest.rs": [
+   "64a7e2cd38:112",
+   "94c03fb7a3:112",
+   "9d8665ef68:4458",
+   "beada91fff:2446"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/list_retry.rs": [
+   "0cfb233f6b:520",
+   "0cfb233f6b:520",
+   "4b1d7ccdbb:108",
+   "53ae82ac7e:10505",
+   "8ec27a4923:97",
+   "9861e19f88:173",
+   "a403b8266e:202",
+   "a92f010ffe:1087",
+   "caebab2720:57",
+   "dda99ed8c1:356"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/list_timer.rs": [
+   "44e08fac85:477",
+   "53ae82ac7e:10505",
+   "6d1e657a3a:79",
+   "bd308c26e2:226",
+   "c530d13fcc:2192"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/listing_tasks.rs": [
+   "06633f5bab:83",
+   "2dd1811dd4:504",
+   "3d8a4887e2:75",
+   "4664636e0a:75",
+   "47fe903060:130",
+   "4a796bac71:79",
+   "5b96422182:492",
+   "6d7b6a1008:109",
+   "7a4f7647e4:104",
+   "8e4f036fe2:79",
+   "92c9105c64:109",
+   "a37727cc70:108",
+   "b3324d613b:87",
+   "b63e6ffa9c:75",
+   "b67415dc0a:218",
+   "cd9643fb33:75",
+   "d41230f4eb:81",
+   "d42e770797:78",
+   "d840725154:108",
+   "e61ca53bef:1195",
+   "ea25e5bf17:66",
+   "ea25e5bf17:66",
+   "efec784452:1775",
+   "fc0ab4a968:109",
+   "fc14d7fec8:109",
+   "fc855cdde9:37"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/live_mark.rs": [
+   "23df4c7bc3:128",
+   "2f15a8b030:2048",
+   "87e10ee0c8:608"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/load_replay.rs": [
+   "6d2ec937c1:2097",
+   "8f512f3516:184",
+   "919764ae1e:138",
+   "b3ef7efb61:638",
+   "cd2846159f:150"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/load_steps.rs": [
+   "54ce74ffec:10916",
+   "8bf78f52c8:3170"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_sources.rs": [
+   "07692f8a47:221",
+   "0885bf5495:31",
+   "0885bf5495:31",
+   "1a4a6a3c84:1064",
+   "202b87b8c8:650",
+   "2413581081:786",
+   "2b2d7d48fe:280",
+   "4a50f8b9cc:1741",
+   "51ea24cece:4737",
+   "5901b0b745:92",
+   "5901b0b745:92",
+   "6c70ae77fd:1620",
+   "6deb301aa5:88",
+   "6deb301aa5:88",
+   "749d265a6d:595",
+   "97bd72acc0:876",
+   "9b1d7f1428:2072",
+   "af6c47544b:869",
+   "bba9c95178:559",
+   "c49de377f3:437",
+   "cf933ab990:112",
+   "d9306f352d:576",
+   "e36dbd9e02:97",
+   "ec9480ea27:3051",
+   "f15c824bca:10691",
+   "f581382bc0:72",
+   "f72611aa08:2494",
+   "fe044ec964:870"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_sources/worktrees_made.rs": [
+   "6ddc3e9f79:781",
+   "8b9cffa0ef:230",
+   "f181558286:3960"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/local_workspace.rs": [
+   "1050394f2d:306",
+   "1050394f2d:306",
+   "d33af064c9:278",
+   "e2078be730:1226"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_catalog.rs": [
+   "53ae82ac7e:10505",
+   "aaf5e5c41d:2601",
+   "e20f1974d8:71"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_recovery.rs": [
+   "2c1d9a841b:254",
+   "2f98a6ed03:411",
+   "32a7b122c2:382",
+   "436b2c8853:614",
+   "78355d4021:4175"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/login_telemetry.rs": [
+   "28c6ae1689:567"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/logout.rs": [
+   "6b858ce2c1:91",
+   "8e31485a73:115",
+   "93153b3fe8:198",
+   "aade10d879:2834"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/main_agent.rs": [
+   "4d0d1320e4:13508"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_elicitation.rs": [
+   "a079c7d9b7:303"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers.rs": [
+   "5a4485499a:2772",
+   "8cf7033233:178",
+   "93f169aaf9:828",
+   "a8b22595b2:1589",
+   "ceecb18748:395",
+   "e92dd48ba5:3676"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/cloud_listing.rs": [
+   "a8b22595b2:1589"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/edits.rs": [
+   "0eb6731828:288",
+   "142c0916d7:30",
+   "5a4485499a:2772",
+   "7ed6472f2c:31",
+   "82d2fb3ca1:4150",
+   "9819c34039:30",
+   "b5d60b265a:488",
+   "c46f99a912:827",
+   "cce98d0de1:2360"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/read_resource.rs": [
+   "05d67756fa:568"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/setup.rs": [
+   "16f381253e:526",
+   "c46f99a912:827",
+   "dfb30becde:191",
+   "e92dd48ba5:3676"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_servers/sign_in_again.rs": [
+   "e92dd48ba5:3676"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mcp_sign_in.rs": [
+   "71e4856581:94",
+   "7f5eea8a8b:76",
+   "83a33a7a6e:777",
+   "e92dd48ba5:3676",
+   "e9e469426a:2534"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory.rs": [
+   "048d30715a:1263",
+   "13030af2bf:429",
+   "21c07d7497:395",
+   "45d86e0c8f:897",
+   "7568f52e9f:357",
+   "801d77bc6a:509",
+   "953d9271aa:141",
+   "a9b7cfc449:718",
+   "df91d8c66d:980",
+   "ed2c720242:751"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory/setting.rs": [
+   "015c70a3f7:216",
+   "048d30715a:1263",
+   "21019ab92b:118",
+   "26719decef:211",
+   "469d02de1e:449",
+   "88d78a41c2:682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/memory_dreams.rs": [
+   "9af087fd65:848",
+   "b6fa1881fc:139"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/miss_answer.rs": [
+   "19acccee79:127",
+   "54ce74ffec:10916",
+   "95d1748717:884"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/missing_checkout.rs": [
+   "28c1bd892b:99",
+   "354599c6c4:459"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mode.rs": [
+   "030bcdc4f8:265",
+   "29d5d6d708:881",
+   "29ee698efd:320",
+   "3ecdef712f:270",
+   "5a236dd61b:310",
+   "74282d02a6:1496",
+   "c2f52b3c86:400",
+   "d23031119a:539",
+   "d4d32df079:693",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/mode/start.rs": [
+   "27b760ac27:566",
+   "3d35afcb6f:382",
+   "b617ea0814:665",
+   "bb3ce8c331:309"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/model_rows.rs": [
+   "0ae599d816:511",
+   "3eb85def1c:1359"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/model_switch.rs": [
+   "0f03d75a85:2986",
+   "108fb86cd6:531",
+   "191a8fee71:189",
+   "4d0d1320e4:13508",
+   "5b74602ce2:117",
+   "6eca57ec67:267",
+   "753f41866b:349",
+   "7c6ce899c0:58",
+   "8002b9963d:603",
+   "818e8a88ce:516",
+   "8651598e76:1264",
+   "c10a1ab9d6:618",
+   "c18e6d70bb:517"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/models_refresh.rs": [
+   "cc1530ab03:467"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/native_summaries.rs": [
+   "0c02eaac64:3118",
+   "4eb35ad7d1:1454",
+   "69c9b2fb1a:154",
+   "fe49dc79ad:62"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/opening_load.rs": [
+   "17fc202024:803",
+   "34d2df2e9b:1198",
+   "a8a0679647:1217",
+   "abd5395c0d:284"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/opening_model.rs": [
+   "0f03d75a85:2986",
+   "1a6adc3178:511",
+   "2a4ee73354:9518",
+   "432c002702:9637",
+   "4a5ebd5efb:2571",
+   "6fe528478d:398",
+   "7644ce26cf:59",
+   "e74586b0d9:373"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/outgoing.rs": [
+   "bf731cee7b:15",
+   "c17043dcb6:261"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/paged_history.rs": [
+   "0e7aac2502:6260",
+   "b7cf9e9897:374",
+   "f41163972a:832"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pager_notify.rs": [
+   "6f2d2fef8e:3719",
+   "7bdd8067a6:985",
+   "9f2534fc31:406",
+   "9f2534fc31:406",
+   "9f2534fc31:406",
+   "b45cec2ec3:78",
+   "b45cec2ec3:78"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pairings.rs": [
+   "0ff15dd7d6:508",
+   "1c1432ceaf:2458",
+   "415d35d778:565",
+   "53ae82ac7e:10505",
+   "6444d981e8:124",
+   "73e3857038:148",
+   "b43dad7e81:123",
+   "c926e5645e:271",
+   "e9f5f90ada:63",
+   "eef37894ad:1264",
+   "f8b06f022c:497"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pasted_xai_key.rs": [
+   "1bff745700:102",
+   "da27f9910f:289",
+   "ff376b9647:1720"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/pending_open.rs": [
+   "5e703abf6b:82",
+   "71ad8a5928:205",
+   "9912e77ebe:161",
+   "c4ad3fdc13:8746",
+   "ec29d35f35:146",
+   "f87b2e7052:275"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions.rs": [
+   "3d30ed18ba:351",
+   "42e7eb13a4:97",
+   "52c9f4628e:303",
+   "93af78bd7e:534",
+   "bc4753be70:104",
+   "cd6afd8a99:2155",
+   "cdb4973b52:584",
+   "cf11dd9db7:569",
+   "d4c13f32e7:5064",
+   "e604cbc43e:598",
+   "ed389f5c2e:168"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions/by_name.rs": [
+   "1d14e25e22:248",
+   "3aa1bad076:195",
+   "48adb45502:184",
+   "4a5ebd5efb:2571",
+   "4ccaafd0ba:248",
+   "6010d3eb13:211",
+   "676526147e:145",
+   "6b3e1622ec:171",
+   "6b3e1622ec:171",
+   "6b5cd9ce78:250",
+   "76e1c21343:196",
+   "799c756f0d:1898",
+   "8c41842233:175",
+   "b1e8b542b0:589",
+   "c1bf69d7f0:343",
+   "d4c13f32e7:5064",
+   "e2a8add804:173",
+   "fe044ec964:870"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions/legacy_cursor_policy.rs": [
+   "ecd3e57a48:266"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/permissions_push.rs": [
+   "29d5d6d708:881",
+   "3ecdef712f:270",
+   "4060b13bab:97",
+   "4d0d1320e4:13508",
+   "529e31b259:1241",
+   "5ed93b69b6:1128",
+   "665fda0cea:1279",
+   "c69b836890:391",
+   "db193686c1:367",
+   "dc0afddfb8:389",
+   "eca722a334:311",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/picked_mode.rs": [
+   "29d5d6d708:881",
+   "2a4ee73354:9518",
+   "48680b7b97:214",
+   "c4ad3fdc13:8746",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/piped_terminal.rs": [
+   "0098eb6603:203",
+   "00fc17d096:811",
+   "09538adc20:535",
+   "1208ec1c19:121",
+   "4e06bf5802:73",
+   "53ae82ac7e:10505",
+   "750ae44c87:294",
+   "7a3bc6da6a:648",
+   "949fe72f0d:102",
+   "a0fdf1c879:346",
+   "a11bbb2e25:415",
+   "b7ae282628:99",
+   "ce8dbf0153:390",
+   "fc93ddcd46:1044"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plain_send.rs": [
+   "6acfd20860:3648",
+   "88430ac491:1017",
+   "cb7739f4e0:1878",
+   "d125954e6a:335"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plain_send/taken_look.rs": [
+   "7e4bb06220:370",
+   "b627eaaace:597"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan.rs": [
+   "030bcdc4f8:265",
+   "4a5e3ebbc3:1365",
+   "74282d02a6:1496",
+   "7fddc07f21:175",
+   "99434c1959:524",
+   "aa91399388:1297",
+   "b6de4ea8c5:329",
+   "bbfea94b33:6863",
+   "d4d32df079:693",
+   "d6c8937083:309",
+   "e9d5637336:474",
+   "f41f465605:1137",
+   "fbcdc0d061:82"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan/cursor_create_plan.rs": [
+   "1ea2a09a2b:517",
+   "74282d02a6:1496",
+   "99434c1959:524"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plan_switch.rs": [
+   "5a236dd61b:310",
+   "f406a79a35:306"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugin_dirs.rs": [
+   "4d0d1320e4:13508"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugin_refresh.rs": [
+   "441d95c30c:281",
+   "4d0d1320e4:13508",
+   "54ce74ffec:10916",
+   "701d77ea1d:267",
+   "701d77ea1d:267",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "d5c7dde528:2968"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/plugins_builtin.rs": [
+   "0145068ca6:432",
+   "0cc15f07fe:253",
+   "291235561f:3424",
+   "2c12f280c4:1547",
+   "6115c2c0f2:997",
+   "80b7538829:2620",
+   "a327e3c7a0:3162",
+   "ea10aecebf:438"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/portable_decision.rs": [
+   "2e2f505bd3:7524",
+   "322cd0ce14:1544",
+   "7cb80b93b5:402",
+   "84e08319b5:4153",
+   "e78c41002d:329",
+   "f7697c004d:926",
+   "fed7cf30bd:717"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/portable_restore.rs": [
+   "2e2f505bd3:7524"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/projection.rs": [
+   "401df4aa1a:7162",
+   "610a0d9d52:220",
+   "85d98ff9ef:2959",
+   "8bf78f52c8:3170",
+   "91f979e3e2:1087",
+   "bc6ec0a905:170"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt.rs": [
+   "1fef767306:164",
+   "2a4ee73354:9518",
+   "6048a75fc9:3440",
+   "9d8665ef68:4458",
+   "bbfea94b33:6863",
+   "beada91fff:2446",
+   "cb7739f4e0:1878",
+   "e3aa724d7c:570"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_attachments.rs": [
+   "2e332c6ead:595",
+   "4ca9213764:422",
+   "5965eefca1:357",
+   "7332360f31:4688",
+   "806f233f45:388",
+   "d3356ff3a7:599",
+   "f8b6e9c354:572"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_history.rs": [
+   "07ec973322:179",
+   "8285826c77:1888",
+   "ee67bcf2b2:449"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/prompt_suggestion.rs": [
+   "02240712bf:1061",
+   "c23de292a3:300",
+   "fa0a71c569:862"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue.rs": [
+   "0bf61cedee:100",
+   "2a4ee73354:9518",
+   "3841f46914:86",
+   "3c9fa44fa3:221",
+   "432c499e33:405",
+   "4a7a454e74:566",
+   "528dba60ac:72",
+   "7bdd8067a6:985",
+   "7c07b65d76:306",
+   "864fad21f7:179",
+   "e7e105e498:647"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_actions.rs": [
+   "03c06fd3a2:868",
+   "1b303e3976:205",
+   "99b050d735:445",
+   "9a62651331:5076",
+   "9d8665ef68:4458",
+   "bec20cb6ea:147",
+   "e8e11adba8:173"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_actions/cloud.rs": [
+   "9a62651331:5076"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/queue_drop.rs": [
+   "06b465c4c9:252",
+   "10f503181b:125",
+   "3e2ff767e0:111",
+   "5581b26558:263",
+   "83f609d406:2063",
+   "961e968cf6:761",
+   "a8ec07cb26:225",
+   "ddb56a6a38:1273"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reader_exit.rs": [
+   "2a4ee73354:9518",
+   "65c43b4485:235"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/recap.rs": [
+   "03fc546c08:693",
+   "b8a25ef62d:151"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reconnect.rs": [
+   "8bf78f52c8:3170"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/recorded_folder.rs": [
+   "074736c1db:323",
+   "2fcc7b95ad:2517",
+   "51ea24cece:4737",
+   "89fba10377:3440",
+   "95d1748717:884",
+   "9707132a93:826",
+   "b12058d061:686",
+   "d20784a5c6:529",
+   "e22d382d74:866",
+   "e8ab7ea455:178"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_copy_lookup.rs": [
+   "98bf5fa924:1270",
+   "cc6e8e26c4:3157"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_into_worktree.rs": [
+   "040427fb1b:2153",
+   "6ddc3e9f79:781",
+   "8d88e22d07:1387",
+   "98bf5fa924:1270",
+   "e9d772de06:2489"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_native.rs": [
+   "00a9c8c42a:283",
+   "040427fb1b:2153",
+   "0e68b0768e:435",
+   "10d0cd6863:640",
+   "3395e49f94:1256",
+   "61c3773e8d:525",
+   "6a0b709699:111",
+   "6d0c75f288:3107",
+   "7f2c55fa21:378",
+   "95d1748717:884",
+   "cc6e8e26c4:3157",
+   "d1adf9830d:360",
+   "dfd317b69f:164",
+   "e9d772de06:2489",
+   "f6ccf88158:1259"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/registry_saved_elsewhere.rs": [
+   "040427fb1b:2153",
+   "6d0c75f288:3107",
+   "e9d772de06:2489"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rehydrate.rs": [
+   "1061b9a287:4255",
+   "1659d0f886:461",
+   "2e2f505bd3:7524",
+   "8269861acc:470",
+   "e41411b2c6:124",
+   "e857d44605:568"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/relay_idle_detach.rs": [
+   "432c002702:9637",
+   "4af3b850a0:239",
+   "53ae82ac7e:10505"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote.rs": [
+   "15b09c94ab:3863",
+   "17baf52511:67",
+   "1c1432ceaf:2458",
+   "31fba118b2:72",
+   "364e8642a4:136",
+   "3c5840340f:468",
+   "415d35d778:565",
+   "449a887c3c:146",
+   "51dbcae578:158",
+   "53ae82ac7e:10505",
+   "54fa3796aa:65",
+   "603324db4f:491",
+   "658531617c:115",
+   "6c5f207c0a:408",
+   "70e24482e0:1393",
+   "715c41dd3b:83",
+   "715c41dd3b:83",
+   "761483351e:253",
+   "7db953f62f:236",
+   "800c87c910:212",
+   "86acd94335:3836",
+   "89fba10377:3440",
+   "925c952a5c:1700",
+   "9875ecdfdf:2295",
+   "bed0c9b909:472",
+   "c926e5645e:271",
+   "d221115658:3193",
+   "de3a546712:1617",
+   "f03c5c2f29:290",
+   "f326a0a040:212",
+   "f6583729ff:272",
+   "f780b191b6:359",
+   "f85f8eba34:473",
+   "f8b06f022c:497"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/claim.rs": [
+   "001c79f375:314",
+   "43f2f6aae9:680",
+   "5d2752b3ab:304",
+   "66471f58d8:87",
+   "d8260b7f60:498",
+   "dadd15556c:123",
+   "e8efe27dc2:75"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/controller_permissions.rs": [
+   "665fda0cea:1279",
+   "70f5bf44a8:528",
+   "79dd245b81:468",
+   "8e0f4e80a0:1291",
+   "9121d8dfab:563",
+   "cd6afd8a99:2155"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote/serving.rs": [
+   "1c1432ceaf:2458",
+   "aaf5e5c41d:2601",
+   "d221115658:3193",
+   "efe3d788bc:432"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote_history.rs": [
+   "19d807d8da:2932",
+   "21ed64e6e5:1636",
+   "6d024b2fee:927",
+   "9f2dcfaa5d:173"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/remote_title.rs": [
+   "3172885f09:149",
+   "4f28b86b06:455",
+   "8b0921b03c:1462",
+   "dc7afb3759:198"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reopen.rs": [
+   "12c776943e:322",
+   "2375bfcc14:451",
+   "3f27a55958:3169",
+   "432c002702:9637",
+   "5bdd602cb2:210",
+   "63d571c367:3604",
+   "6cbda54c91:1024",
+   "6eca57ec67:267",
+   "7008f4f765:655",
+   "8651598e76:1264",
+   "d23031119a:539",
+   "df68d37628:1946",
+   "e5dfa7d934:610"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/reopen/shown_reopen.rs": [
+   "6cbda54c91:1024"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/repair.rs": [
+   "2dd1811dd4:504",
+   "68023ccf97:337"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/restored_worktree.rs": [
+   "2e2f505bd3:7524",
+   "cba5379ca6:71",
+   "e379d5b16e:189",
+   "f7697c004d:926"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/resume_status.rs": [
+   "6d2ec937c1:2097"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/retry_status.rs": [
+   "a6589178bc:386",
+   "e682b7df6b:47"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/review.rs": [
+   "1af44e7651:55",
+   "f811cfc43f:837"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind.rs": [
+   "2dc18d4926:1771",
+   "4f371f62e1:373",
+   "5c7474fd73:4562",
+   "97eb1f8929:1359",
+   "a43771c297:1989",
+   "a830e2afbb:291",
+   "a97bafeaa2:2230",
+   "bc9258880b:1592",
+   "e52bf9a2b0:346"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/cancel.rs": [
+   "a43771c297:1989"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/cloud.rs": [
+   "6acfd20860:3648",
+   "97eb1f8929:1359",
+   "bc9258880b:1592"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/prompt_history.rs": [
+   "038dcecf67:1246",
+   "bc9258880b:1592",
+   "d5642169e1:187"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/saved.rs": [
+   "35ab14eb05:1102",
+   "401df4aa1a:7162",
+   "782cb3623c:814",
+   "96385e062b:3571",
+   "b515854c89:507",
+   "c15e8345af:2716",
+   "e66635dced:3853"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/rewind/types.rs": [
+   "2a4ee73354:9518"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roots.rs": [
+   "01f595f651:442",
+   "33e7185429:119",
+   "3721c4a343:109",
+   "43e4621108:139",
+   "44549fc4c5:3005",
+   "514343eb0a:148",
+   "514343eb0a:148",
+   "54ce74ffec:10916",
+   "6426c372c9:5930",
+   "660f9b5e6d:148",
+   "707fed0dbb:85",
+   "8131f1faa5:726",
+   "81f2634689:2497",
+   "846c750c6e:787",
+   "89fba10377:3440",
+   "a3b23d0032:2846",
+   "b436ba2ab0:210",
+   "b4b4a729e1:404",
+   "b81619ab40:148",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "c55bb25c42:110",
+   "ceaa61e732:549",
+   "ceaa61e732:549",
+   "ceaa61e732:549",
+   "d1b8e96f4b:528",
+   "d809ed0a67:403",
+   "da420b81f9:705",
+   "e04104fade:635",
+   "e2d64bef02:7478",
+   "e4a75a9c17:610",
+   "f11f78b630:232",
+   "f575c0a04a:1207",
+   "f72611aa08:2494",
+   "f93bb79c1f:148",
+   "fd140e8924:1405"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roots/agent_folders.rs": [
+   "01f595f651:442",
+   "0774a83986:60",
+   "a94f14f698:296",
+   "d1b8e96f4b:528",
+   "f41f465605:1137"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/roster.rs": [
+   "0c43c20e3b:447",
+   "0cf643d55e:281",
+   "0d0f432d1c:213",
+   "1a1b01d43a:112",
+   "2a2fc96409:79",
+   "345371e89b:783",
+   "417380245d:2535",
+   "53ae82ac7e:10505",
+   "646ed99df2:4",
+   "79cd95f817:120",
+   "91e6488d24:1360",
+   "a93dcfdb32:3233",
+   "a96fe7150b:423",
+   "ad8863792f:101",
+   "b5897ae2d3:433",
+   "b90a5601bd:1085",
+   "c53526c5ad:96",
+   "cd124c5c60:39",
+   "ee00e2f6e0:100",
+   "f6c172d8d0:193",
+   "fe8c9e047f:418"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/route.rs": [
+   "0c5dc4aee0:1263",
+   "202f6094e4:253",
+   "54ce74ffec:10916",
+   "7e4bb06220:370",
+   "89fba10377:3440",
+   "a8306e3c81:1804",
+   "d4c13f32e7:5064",
+   "dd6f1cc46b:2208"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/route_rebuild.rs": [
+   "062e8e0cd4:125",
+   "20a0ad6b5b:48",
+   "2148e48b11:125",
+   "2bc78c7cb5:3245",
+   "3eb475d875:119",
+   "53ae82ac7e:10505",
+   "6bada0adf1:349",
+   "725655668a:140",
+   "9ad0a0b11f:407",
+   "9f6f4cd0db:279",
+   "aade10d879:2834",
+   "adae729d42:117",
+   "d81db5e0f3:516",
+   "d8dba8b12b:128",
+   "f3fbaaf916:75",
+   "f8fe3a0333:1559"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/run_question.rs": [
+   "018efcfc9c:201",
+   "245a3f8109:311",
+   "47eb4753d0:821",
+   "860bf6d51d:607",
+   "b7c84d4b10:333",
+   "c4ad3fdc13:8746"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/saved_parameters.rs": [
+   "10e316d331:730"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/saved_turn_lines.rs": [
+   "79ed5f21f9:142",
+   "bcabc63e6f:306"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/search.rs": [
+   "183e45376c:312",
+   "6d823299eb:328",
+   "f678e03065:209"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/send_lane.rs": [
+   "03c59f3a2d:164",
+   "24639322d9:649",
+   "291235561f:3424",
+   "2c12f280c4:1547",
+   "4502480abe:170",
+   "4776a28ce7:133",
+   "4a5ebd5efb:2571",
+   "4f039353ba:385",
+   "536642bc06:717",
+   "5581b26558:263",
+   "694ebba259:916",
+   "69916f1491:248",
+   "6c249e8632:94",
+   "80b7538829:2620",
+   "83f609d406:2063",
+   "86307d86c8:702",
+   "961e968cf6:761",
+   "9ed638ab59:135",
+   "9ed638ab59:135",
+   "a32f11404b:220",
+   "a81b390f49:128",
+   "baedd99e85:494",
+   "c08a53d216:687",
+   "d8bba1a80f:256",
+   "ddb56a6a38:1273"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/send_now.rs": [
+   "823d3c87f0:307",
+   "9d10072210:95",
+   "bbfea94b33:6863",
+   "c93fd1b33a:694",
+   "df08a214bb:182"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session.rs": [
+   "0f03d75a85:2986",
+   "202f6094e4:253",
+   "24a421b264:3227",
+   "27b760ac27:566",
+   "2f15a8b030:2048",
+   "2fcc7b95ad:2517",
+   "31a9c74faa:216",
+   "3d35afcb6f:382",
+   "4d0d1320e4:13508",
+   "54ce74ffec:10916",
+   "5afe16eb01:1223",
+   "63d571c367:3604",
+   "7113830abc:149",
+   "7343ce1875:475",
+   "791ac611b7:403",
+   "81f2634689:2497",
+   "84e08319b5:4153",
+   "85d98ff9ef:2959",
+   "89fba10377:3440",
+   "8a1f989557:103",
+   "8f07330db6:190",
+   "94a733204a:135",
+   "9707132a93:826",
+   "a043d3087b:186",
+   "a8306e3c81:1804",
+   "b56932a989:1699",
+   "b617ea0814:665",
+   "b9e355370f:5981",
+   "bd7d933970:9787",
+   "c15e8345af:2716",
+   "d4c13f32e7:5064",
+   "e22d382d74:866",
+   "e3db200c04:215",
+   "e5d9429e97:161",
+   "f780b191b6:359",
+   "ffd421a4a6:84"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/cut_create.rs": [
+   "3d7272fb78:690",
+   "4d0d1320e4:13508"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/local_create.rs": [
+   "4d0d1320e4:13508"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/open_reader.rs": [
+   "0f409aa74e:964",
+   "92191632f2:635"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/open_records.rs": [
+   "03f55d81e2:88",
+   "0de06bdd1c:244",
+   "15e0c9a220:41",
+   "17a9fe51c9:672",
+   "2297bc176b:572",
+   "291235561f:3424",
+   "36268fc976:89",
+   "6029cba6db:526",
+   "731de03c6c:510",
+   "78355d4021:4175",
+   "80b7538829:2620",
+   "8777145330:394",
+   "9e2168a7e0:94",
+   "a327e3c7a0:3162",
+   "a894891616:62",
+   "ae10fc3553:1126",
+   "cb035964f7:471",
+   "d23062ce6a:156",
+   "d62a9cf00c:447",
+   "e0c029bf63:173",
+   "eff16b6b2f:672",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/opened_grants.rs": [
+   "d4c13f32e7:5064"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/required_plugins.rs": [
+   "133cb8826c:1861",
+   "260f909f71:321",
+   "260f909f71:321",
+   "2e1df1ec4a:369",
+   "47b27f9852:629",
+   "62941a54c1:3039",
+   "aaec51540f:268",
+   "ae10fc3553:1126",
+   "af28ee1d99:87",
+   "b8b90b382b:262",
+   "b8b90b382b:262",
+   "df8696cdfb:478",
+   "fd6c3397a7:92"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/resumed_records.rs": [
+   "54ce74ffec:10916"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session/user_local_switch.rs": [
+   "17a9fe51c9:672",
+   "291235561f:3424",
+   "2e2f505bd3:7524",
+   "6029cba6db:526",
+   "7376d6941b:229",
+   "8d879f4bb5:190",
+   "94070e548e:191",
+   "94070e548e:191",
+   "94070e548e:191",
+   "a327e3c7a0:3162",
+   "eff16b6b2f:672"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_access.rs": [
+   "4383963076:160"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_calls.rs": [
+   "0319239953:240",
+   "0abe8d7488:164",
+   "0e81298a41:158",
+   "0f7d95ef27:164",
+   "1c5f19d19e:190",
+   "1cf85b4d66:167",
+   "1e5837babb:185",
+   "2cd7768c54:181",
+   "346d9108b2:159",
+   "3742e453ad:168",
+   "37642cedf8:212",
+   "4201c378f3:193",
+   "4983bc34e2:7475",
+   "4a5ebd5efb:2571",
+   "4e9fc56278:267",
+   "4f039353ba:385",
+   "53ae82ac7e:10505",
+   "5640562156:206",
+   "56a6085a15:212",
+   "5d9ae8a651:199",
+   "5e00511458:165",
+   "5e9c160047:128",
+   "62c28159b7:161",
+   "6b809ec413:120",
+   "6f79995ff1:161",
+   "7475b78c5a:138",
+   "7594835760:158",
+   "7851b872f3:145",
+   "9abfb3b9e2:108",
+   "9b8422cdf3:240",
+   "a594491929:139",
+   "aa8f2e8df0:147",
+   "bd2be3175e:231",
+   "c20cbf33e0:167",
+   "c250c1b275:137",
+   "c5db28b1b1:218",
+   "cc735a2f22:149",
+   "d5dae63bf1:164",
+   "e384b083c5:89",
+   "e4b2a67462:137",
+   "eb57957227:169",
+   "ed546965aa:147",
+   "ef3b468030:141"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_close.rs": [
+   "1786bb8b0f:137",
+   "1a86468be2:464",
+   "1c1432ceaf:2458",
+   "53ae82ac7e:10505",
+   "5eb26f1ddb:198",
+   "68de261b4b:790",
+   "69916f1491:248",
+   "7f961a753b:702",
+   "8966c10eee:97",
+   "ab22a38fbb:454",
+   "b4a2c71c4f:112",
+   "b4a2c71c4f:112",
+   "babbafbe6b:138",
+   "c43a2d059a:141",
+   "f0cc8890a6:250",
+   "f798a3e5f1:597"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_delete.rs": [
+   "0f67a0c9a7:216",
+   "1c1432ceaf:2458",
+   "30c6965372:64",
+   "3533cba00a:496",
+   "3988bb099b:197",
+   "53ae82ac7e:10505",
+   "86307d86c8:702",
+   "92af308cde:3362",
+   "ab5e83499e:99",
+   "af18edc9dd:230",
+   "b0ebab6d98:57",
+   "b89e71c6ef:222",
+   "c512bce60a:1536",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_delete/lease.rs": [
+   "6fde4ef2f1:80",
+   "86307d86c8:702",
+   "c49e82da69:125"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_end_wait.rs": [
+   "405837731c:624",
+   "8ccc33a38f:319",
+   "b92d677556:100",
+   "f87d62a44d:266"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_environment.rs": [
+   "4313bd60b2:752",
+   "744e4a02ad:89",
+   "d862226f32:108",
+   "e61be10060:140"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_folder.rs": [
+   "234a1a6d02:253",
+   "4d0d1320e4:13508",
+   "e92b2842f5:336"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork.rs": [
+   "44549fc4c5:3005",
+   "5bdd602cb2:210",
+   "c15e8345af:2716",
+   "cc3b4b0fd6:113",
+   "efcde3e914:87",
+   "f8266da844:225"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/cloud_fork.rs": [
+   "44549fc4c5:3005",
+   "fe1bfec4a5:520"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/fork_title.rs": [
+   "54ce74ffec:10916",
+   "67f5a62852:147",
+   "93cb6d96bf:4297",
+   "c3305956f9:3271",
+   "cf67c6a416:342",
+   "d5c7dde528:2968",
+   "dfb973f9bd:578",
+   "e488f3479e:3142",
+   "f181558286:3960"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_fork/plain_fork.rs": [
+   "263dc872ec:1176",
+   "4a54d5e40e:68",
+   "53ae82ac7e:10505",
+   "579f03b337:258",
+   "59b1a0d75d:295",
+   "62c7397055:70",
+   "85e97e410a:1119",
+   "d5c7dde528:2968",
+   "e488f3479e:3142"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list.rs": [
+   "29fb65ee34:139",
+   "4a50f8b9cc:1741",
+   "5ccba76f4b:2833",
+   "96a8a78de3:918",
+   "97bd72acc0:876",
+   "9b1d7f1428:2072",
+   "c49de377f3:437",
+   "ec9480ea27:3051",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_describe.rs": [
+   "5ccba76f4b:2833"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_find.rs": [
+   "0a4e909dcd:94",
+   "9b1d7f1428:2072"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_marks.rs": [
+   "0e0bca7d5f:3838",
+   "41bc096635:209",
+   "48fcbb12ae:2747",
+   "6955f77411:180",
+   "98ef0e030f:421",
+   "9b1d7f1428:2072",
+   "d4c13f32e7:5064",
+   "d5540e2934:155",
+   "dea04ad9a3:439",
+   "e7a6dbef73:133",
+   "ec9480ea27:3051",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_query.rs": [
+   "0b504c54e2:527",
+   "13e3117fa5:63",
+   "2289cd67e9:232",
+   "48fcbb12ae:2747",
+   "5afa988678:81",
+   "8a446038cc:208",
+   "8a446038cc:208",
+   "8a446038cc:208",
+   "92191632f2:635",
+   "c5a4717344:103",
+   "c642fded5c:117",
+   "cf3eab03a1:62",
+   "e259c045cf:108",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_roots.rs": [
+   "411797dc49:650",
+   "89fba10377:3440",
+   "9af087fd65:848",
+   "9f97875953:151",
+   "d82ffdd63e:1360",
+   "da420b81f9:705",
+   "f72611aa08:2494"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_list_row.rs": [
+   "6426c372c9:5930",
+   "96a8a78de3:918",
+   "9b1d7f1428:2072",
+   "9e7c684e81:283",
+   "af6c47544b:869",
+   "c49de377f3:437",
+   "d64c30f1da:407",
+   "f15c824bca:10691",
+   "fe044ec964:870"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_load.rs": [
+   "5afe16eb01:1223"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_miss.rs": [
+   "54ce74ffec:10916",
+   "d7aa5a61c2:775"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_open.rs": [
+   "bba0057e1d:185",
+   "bba0057e1d:185"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page.rs": [
+   "1a774cde7a:876",
+   "50e6b8d942:812",
+   "6426c372c9:5930",
+   "7e98ef195c:246",
+   "a0a186242f:355"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page_meta.rs": [
+   "6426c372c9:5930",
+   "a35c19eee6:305",
+   "e8aeb6ebdb:214"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_page_unrun_imports.rs": [
+   "308c91a637:669",
+   "5cdf9a9fc7:138",
+   "668ae41ab1:1044",
+   "7fdabbc419:1344",
+   "a93dcfdb32:3233",
+   "bd2d76d6b5:147",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_prompt.rs": [
+   "c4ad3fdc13:8746"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_reads.rs": [
+   "2dd1811dd4:504",
+   "508dc17c74:3383",
+   "53ae82ac7e:10505",
+   "84893fbcf8:644",
+   "da6ef827e6:3445",
+   "e66067f5e0:97"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_record.rs": [
+   "0aebf006e5:42",
+   "1251c273c6:101",
+   "2061dd36fa:100",
+   "2061dd36fa:100",
+   "2061dd36fa:100",
+   "24a421b264:3227",
+   "3923a81d88:532",
+   "3a627f5e86:2370",
+   "3ad98504f5:66",
+   "46cfb36721:442",
+   "509f3eb415:1948",
+   "5daf95ae71:276",
+   "6be9f1b674:3891",
+   "73a689cd39:59",
+   "87f7bc3f9e:72",
+   "9265bcfce9:1761",
+   "a42a369da2:1031",
+   "a69e7beafb:2768",
+   "acef1d0bf5:748",
+   "dcc9707ddb:1336",
+   "e27c10c9d6:3161",
+   "e6b7307520:75",
+   "edd16a89d3:343",
+   "fcc15c6022:3940"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields.rs": [
+   "0430834925:110",
+   "308c91a637:669",
+   "3923a81d88:532",
+   "7332360f31:4688",
+   "8778b9e895:116",
+   "a93dcfdb32:3233",
+   "b3effe5864:376",
+   "b516e899d3:341",
+   "be73252edc:370",
+   "c4ad3fdc13:8746",
+   "e488f3479e:3142",
+   "f15c824bca:10691",
+   "f181558286:3960"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/abort_safe.rs": [
+   "0115e3f22e:655",
+   "62226aa8b5:254",
+   "94101a7b24:181",
+   "b3effe5864:376",
+   "b516e899d3:341",
+   "be73252edc:370",
+   "c64a3c0f3c:80",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/active_at.rs": [
+   "9f47099211:128"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_effort.rs": [
+   "22a3f5e5a5:81",
+   "348569e8e7:222"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_model.rs": [
+   "0f03d75a85:2986"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_row_fields/saved_turns.rs": [
+   "c4ad3fdc13:8746"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_search.rs": [
+   "0c1a140067:1708",
+   "0e0bca7d5f:3838",
+   "27759a3586:626",
+   "41bc096635:209",
+   "6c70ae77fd:1620",
+   "c707900507:670"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_skills.rs": [
+   "0145068ca6:432",
+   "10310d0d65:537",
+   "2f749c4450:566",
+   "6e66a6cfa4:630",
+   "ea10aecebf:438"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_stop.rs": [
+   "1b631c0857:306",
+   "32ea7afc1f:395",
+   "fd9d85fe04:516"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_summaries.rs": [
+   "00f6119574:3005",
+   "0115e3f22e:655",
+   "0c02eaac64:3118",
+   "0d5ed54b21:1190",
+   "4eb35ad7d1:1454",
+   "5e476bc56c:614",
+   "dac1af15e4:223",
+   "e6b7307520:75",
+   "ee17e3f79b:160"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_title_lookup.rs": [
+   "0b504c54e2:527",
+   "499f58b461:159",
+   "ec9480ea27:3051"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_updates.rs": [
+   "04d258f5cb:424",
+   "1d575317e6:110",
+   "2eae797ee6:701",
+   "3bb1e00bd6:389",
+   "53ae82ac7e:10505",
+   "80a93be424:316",
+   "84893fbcf8:644",
+   "a8edd16767:522",
+   "a9ab632772:1168",
+   "b7cf9e9897:374",
+   "ca6925e90c:90",
+   "d45300630c:106",
+   "da6ef827e6:3445",
+   "df68d37628:1946",
+   "e66635dced:3853",
+   "f41163972a:832"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/session_updates_kept_rows.rs": [
+   "adb2022426:480"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/sessions.rs": [
+   "3d19d8a54f:223"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/settings_answer.rs": [
+   "c0e8b48f01:510"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shortcut_counts.rs": [
+   "a69e7beafb:2768",
+   "a9eced4a14:212"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shown_report.rs": [
+   "82fca8c926:119",
+   "d1ec97f451:83",
+   "f4efc09fc4:526"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shutdown.rs": [
+   "0dcff617ea:312",
+   "1c1432ceaf:2458",
+   "21a7a7df57:75",
+   "2bc78c7cb5:3245",
+   "31f49869e4:67",
+   "4a5ebd5efb:2571",
+   "4b5832abcc:252",
+   "4d609637d5:1174",
+   "520b03770a:951",
+   "521f6ae1c5:309",
+   "56b5d057b7:189",
+   "5d8ef23456:116",
+   "65c43b4485:235",
+   "7dd5cf49ec:119",
+   "82ca2efb50:75",
+   "83f609d406:2063",
+   "8468ec524f:162",
+   "8d07a3b03c:205",
+   "90536ad6a4:522",
+   "961e968cf6:761",
+   "aade10d879:2834",
+   "aaf5e5c41d:2601",
+   "d8dba8b12b:128",
+   "e0d3fa48a2:2027",
+   "e1effdb6cc:495",
+   "ed9a493776:756",
+   "efe3d788bc:432",
+   "fe45fcc891:3682"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/shutdown/leader_unload.rs": [
+   "1a71a23fa9:500",
+   "42488f0556:323",
+   "4af2343e9e:375",
+   "4d609637d5:1174",
+   "5428fba32e:92",
+   "80c136e343:214",
+   "89840f5fa0:389",
+   "99661bef79:959",
+   "9c1eb17246:767",
+   "a40787b9f1:1292",
+   "e16d2a34ed:292",
+   "ed5fb01335:52"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/sign_in_chooser.rs": [
+   "1f90175104:162",
+   "41a787bd6f:232",
+   "432c002702:9637",
+   "aade10d879:2834"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skill_stand_in.rs": [
+   "039dbef96c:1782",
+   "860d963e78:277",
+   "b27b5c8c57:261",
+   "b4f800a794:381"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills.rs": [
+   "024becf21d:326",
+   "03ca756e97:138",
+   "0caed196e8:96",
+   "10310d0d65:537",
+   "1f9e5b409b:1383",
+   "2f749c4450:566",
+   "3396ffa8e5:100",
+   "3484f480ab:336",
+   "3516ac8809:60",
+   "3acb25a7c1:839",
+   "4218c89432:479",
+   "554ee1d3f9:205",
+   "6a074544bb:112",
+   "6e66a6cfa4:630",
+   "72114fcf31:694",
+   "76026f9279:1680",
+   "93bad599e0:846",
+   "b25f9083a1:325",
+   "d4c13f32e7:5064",
+   "d7914cf0da:542",
+   "e54ee54403:162"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills_folder.rs": [
+   "04668b2ae2:95",
+   "10e2ce8e1b:123",
+   "1177287275:72",
+   "179523ff15:176",
+   "19c3a00601:128",
+   "19d62a045f:48",
+   "1a8a29b738:123",
+   "1f9e5b409b:1383",
+   "38fb4134ff:45",
+   "4218c89432:479",
+   "4232ac3515:67",
+   "52cd4ba828:289",
+   "65dd632deb:429",
+   "6a3f7b15cc:1361",
+   "6b62ce9549:2105",
+   "6badd1ddc4:194",
+   "6ce5b657fd:544",
+   "72cfa6969e:3138",
+   "76026f9279:1680",
+   "9149ce2958:10362",
+   "a71ed24670:850",
+   "a9e3117efe:176",
+   "b25f9083a1:325",
+   "ba24ffb94e:220",
+   "d7328c5639:133",
+   "d7914cf0da:542",
+   "f11f78b630:232",
+   "f15c824bca:10691"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/skills_watch.rs": [
+   "1c465b42c5:309",
+   "2fec40f13d:307",
+   "a0205ad1f8:1952",
+   "b114b43a53:114"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/slash_builtin.rs": [
+   "0367eee169:481",
+   "2a4ee73354:9518",
+   "5b0368372b:207",
+   "6ae1542777:130",
+   "7332360f31:4688",
+   "85d98ff9ef:2959",
+   "85e97e410a:1119",
+   "96fbc9620c:793",
+   "a306321992:206",
+   "bbfea94b33:6863",
+   "cc6f0eb5b1:955",
+   "fd866a2af2:35"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state.rs": [
+   "0cfb37f8d0:317",
+   "41502314c2:104",
+   "506aa2d996:512",
+   "5b5db1715c:103",
+   "895addc907:806",
+   "c8a65b6a73:333",
+   "f4bc37467c:1947"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state/pending_ask.rs": [
+   "fa5aa9ba42:49",
+   "fa5aa9ba42:49",
+   "fa5aa9ba42:49",
+   "fa5aa9ba42:49",
+   "fa5aa9ba42:49",
+   "fa5aa9ba42:49"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/state_replies.rs": [
+   "0501f019ec:22",
+   "1f90175104:162",
+   "2041ca73c9:1382",
+   "21019ab92b:118",
+   "2fa1b607dd:29",
+   "35fb67971b:30",
+   "37a160705c:167",
+   "3be38cbcc2:379",
+   "48c2200e75:80",
+   "4b9bce0185:22",
+   "4e39d83563:134",
+   "4fcb78fbba:351",
+   "50b3c1775f:38",
+   "5494a75c79:45",
+   "55ba110158:239",
+   "59114244b3:284",
+   "5a49718258:38",
+   "6f185a8f8c:40",
+   "71effff85b:1265",
+   "771e1c9fb7:28",
+   "79330bb2b5:579",
+   "7faa4cd0e3:28",
+   "80289462c4:118",
+   "84e6ddefe9:1612",
+   "8bc4fe3f2f:21",
+   "9035a418e6:1599",
+   "9ad0a0b11f:407",
+   "a6b3ebc944:25",
+   "a81eb2a020:798",
+   "a8b22595b2:1589",
+   "aa1443a3b2:175",
+   "aa1443a3b2:175",
+   "b3741116dd:161",
+   "c306801372:917",
+   "c7a67fe274:25",
+   "c8a65b6a73:333",
+   "ceecb18748:395",
+   "d4e7afa6a5:21",
+   "d52bfc1dce:465",
+   "d93cdc0797:329",
+   "efec784452:1775",
+   "feb26d8732:2512"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/status_line.rs": [
+   "bb654979be:383",
+   "efd1c30976:369"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subagent_lookup.rs": [
+   "7343ce1875:475",
+   "7937345837:668",
+   "c143bf3858:438"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subagent_snapshots.rs": [
+   "d5cb727bee:249"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subscription_re_sign_in.rs": [
+   "59ccdf779a:284"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/subscription_sign_in.rs": [
+   "2bc78c7cb5:3245",
+   "647dc5aa27:1533",
+   "801f0195af:198",
+   "81d8d9c050:65",
+   "aaf5e5c41d:2601",
+   "abd4b43b08:73",
+   "bd1997b953:110",
+   "d479ab38a0:612",
+   "ed8e208c03:88",
+   "f2d03b9ff5:148"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/suggest.rs": [
+   "15b6eec991:146"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/surface.rs": [
+   "02935aae50:2254",
+   "0ee18d768a:76",
+   "15f53ec709:1181",
+   "2a4ee73354:9518",
+   "4dd5b124e4:26",
+   "5dca1fd330:207",
+   "78355d4021:4175",
+   "9e65526801:332",
+   "b1e8b542b0:589",
+   "f645478814:115",
+   "f7775e297c:87"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tab_close.rs": [
+   "a45db020a8:90"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/task_join.rs": [
+   "1c1432ceaf:2458",
+   "e4dc77a6a0:174",
+   "e4dc77a6a0:174",
+   "f5d5729274:81"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/task_list.rs": [
+   "4e81852429:549"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks.rs": [
+   "01ce071be1:56",
+   "0234942ac1:53",
+   "039d18672e:55",
+   "0a15658cc6:194",
+   "0a19bcc89a:44",
+   "0a7025f6ae:91",
+   "0ba42ebfb6:52",
+   "0dddeaade9:46",
+   "0e4f5c86b2:336",
+   "0f2c24fe6b:53",
+   "13f1e34fa2:42",
+   "15e37975f8:42",
+   "18ce46e3e7:182",
+   "1e714ba6fe:42",
+   "1f23d5d57f:50",
+   "2188219ec8:53",
+   "2bef7f3007:42",
+   "2d5159705a:53",
+   "309af3e8a0:42",
+   "334cabd15e:96",
+   "34a9887dc3:59",
+   "355abd0ed5:180",
+   "362a0afd2c:53",
+   "366f2344e9:178",
+   "378366c1b4:89",
+   "468dae3d0c:39",
+   "47713fb94b:93",
+   "4a5ebd5efb:2571",
+   "4c505e3251:181",
+   "4c68646455:191",
+   "4cef6b4771:198",
+   "4ed8634855:197",
+   "4f2079947a:52",
+   "5039b33615:52",
+   "51d9bd7f85:185",
+   "5301b89caa:42",
+   "54edf85c44:67",
+   "54f555580d:69",
+   "55ce3524b1:42",
+   "5d287482c9:53",
+   "614aa5299d:341",
+   "69ddefdce9:50",
+   "69df019e04:185",
+   "6c41b98816:42",
+   "6ed6bb291b:55",
+   "6f01b401d8:76",
+   "7233b7e3ac:52",
+   "76c871602d:93",
+   "7702a34026:52",
+   "7ea6faef3d:191",
+   "7f0f1d03b3:52",
+   "84a27fe0b2:55",
+   "86f8d08f7e:192",
+   "889c5337dc:191",
+   "8e0e402150:29",
+   "90f38180b4:89",
+   "91b60d9285:53",
+   "92c8b178bd:60",
+   "93873c14be:70",
+   "93873c14be:70",
+   "9517f38df3:52",
+   "96766f0242:53",
+   "972676c7e2:52",
+   "9e4c545e45:190",
+   "9e4c545e45:190",
+   "a19e643910:63",
+   "a1c0d2134d:32",
+   "a60bca92f4:178",
+   "aa37e62f8a:52",
+   "ac5036c6ca:49",
+   "b1af3ee21f:121",
+   "b6c82b9d59:81",
+   "b94018a045:85",
+   "baebf616a1:48",
+   "bf59fec358:70",
+   "bf59fec358:70",
+   "bfdb7ef89a:177",
+   "c46640b663:54",
+   "c6d434cf62:70",
+   "c82d47403a:89",
+   "cb7d9bb481:69",
+   "cbfcaefb09:53",
+   "cc811e6d6f:38",
+   "ccb37f2d72:53",
+   "cd2b26dc0c:52",
+   "cdab0514bd:194",
+   "cfbdefa7e3:176",
+   "d005d8fb88:187",
+   "d5642169e1:187",
+   "dabea4416c:216",
+   "dbbdf355de:52",
+   "ddc538be9c:52",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e0ac4bbcdb:73",
+   "e715209382:190",
+   "e7ae502c65:185",
+   "e9914bf340:189",
+   "e9dfeed35e:229",
+   "eacd2b53b3:77",
+   "eaed8c4ad0:84",
+   "eceb813109:53",
+   "eceb813109:53",
+   "ef8dfba401:185",
+   "f537a7f59d:85",
+   "f6ca81e62a:83",
+   "f74a292205:52",
+   "fab9c72cb6:53",
+   "ff74876f12:53",
+   "ff810ec80c:82"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/held_requests.rs": [
+   "0a4e909dcd:94",
+   "0a4e909dcd:94",
+   "200b39d761:56",
+   "22b57bf3dd:84",
+   "53ae82ac7e:10505",
+   "619653185f:249",
+   "6c3450025f:26",
+   "9574ba783f:36",
+   "a93dcfdb32:3233",
+   "bc81c7c448:32",
+   "dee2a3225b:189",
+   "f25d06243f:134",
+   "f4bc37467c:1947"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/worktree_creates.rs": [
+   "02d1658d63:65",
+   "53ae82ac7e:10505",
+   "82ca2efb50:75"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/tasks/worktree_forks.rs": [
+   "21a7a7df57:75",
+   "50ea2ed1a0:58",
+   "53ae82ac7e:10505",
+   "7c7d7b1382:56",
+   "8d80126df9:67",
+   "90536ad6a4:522",
+   "c747b3c889:94"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_auto_run.rs": [
+   "09bc33719e:183",
+   "0b05f8ac9d:799",
+   "40773c2d3e:4079",
+   "4a008cac32:482",
+   "665fda0cea:1279",
+   "ced855cdcc:875",
+   "d4b07ad0ec:1316"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_sandbox.rs": [
+   "5be8414a27:221",
+   "7fd9dd9338:275",
+   "aaf5e5c41d:2601",
+   "e439a67f26:2792",
+   "f202bab8b9:1064"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/team_switch.rs": [
+   "2f65e60867:2381",
+   "81029d7a5a:96",
+   "aade10d879:2834",
+   "c306801372:917"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry.rs": [
+   "65b8aba190:89",
+   "82d2fb3ca1:4150"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/conversation.rs": [
+   "1ee922afca:322",
+   "549da6cd82:1567",
+   "5baffb01f6:510",
+   "7333cf72fd:124",
+   "9149ce2958:10362",
+   "ddf6b20bfb:253"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/queue_edit.rs": [
+   "9d8665ef68:4458"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/session_starts.rs": [
+   "47fb35eee9:80",
+   "9149ce2958:10362"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/telemetry/skill_block.rs": [
+   "be67f1b710:1378"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title.rs": [
+   "0a6abf0259:182",
+   "11dca4cab1:34",
+   "16cd4055ee:213",
+   "34e1bb4b0f:655",
+   "4d0d1320e4:13508",
+   "814142400e:866",
+   "8b0921b03c:1462",
+   "90d5260604:118",
+   "98fdc80333:919",
+   "b24cbbc186:158",
+   "ceebf1b41f:400",
+   "d0c69b923c:427",
+   "d7c1c3b9b7:483"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_catalog_watch.rs": [
+   "12e39c4525:40",
+   "141d273dbd:338",
+   "28d85c7774:101",
+   "e2dcf8e682:1252",
+   "e8c6e372e9:267"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_legacy_read.rs": [
+   "1ce93c700f:621",
+   "c38f1fb223:104",
+   "d31269b07c:108"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_refresh.rs": [
+   "7e8eea9190:76",
+   "98fdc80333:919",
+   "d0c69b923c:427"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_rename.rs": [
+   "3f27a55958:3169",
+   "47e56f69f2:311"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/title_rename_wait.rs": [
+   "200b39d761:56",
+   "3f27a55958:3169",
+   "6c88a22680:210",
+   "c9a3c8de7e:100"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_end.rs": [
+   "f440d1b9df:113",
+   "fe866c565b:119"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_lines.rs": [
+   "da6ef827e6:3445"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/turn_summary.rs": [
+   "622dc37d1a:940",
+   "87c0f17b1d:280"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unconfirmed_delete.rs": [
+   "eac4983e52:2537"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_check.rs": [
+   "06c63a143f:224",
+   "d670f0c69b:89"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_notice.rs": [
+   "1433d5c4c2:422",
+   "48f5f814f6:242",
+   "66e9deb603:1095",
+   "eb5010917a:53",
+   "f4ba023ee8:343"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/unify_standing.rs": [
+   "0edadc033c:56",
+   "0edadc033c:56",
+   "f1b453f573:2583"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/usage.rs": [
+   "053ad46279:383",
+   "54cf42e4a9:76",
+   "94914c13fd:60",
+   "c4ad3fdc13:8746",
+   "cda43bde47:4660",
+   "ea9ce4ed4e:226"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/usage_file_writes.rs": [
+   "10dfca4bd5:396",
+   "c4ad3fdc13:8746"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/waiting_load.rs": [
+   "17ead98faa:314",
+   "22225fc063:479",
+   "3006b92f4f:274",
+   "520b03770a:951",
+   "53ae82ac7e:10505",
+   "54ce74ffec:10916",
+   "5afe16eb01:1223",
+   "63d571c367:3604",
+   "6a5ca12315:273",
+   "7ba152ddd4:587",
+   "7c2b35cf9d:241",
+   "7fa2bf03e4:559",
+   "89fba10377:3440",
+   "90588d0180:470",
+   "952865cecd:242",
+   "9627e992d2:621",
+   "9af45c371d:606",
+   "a82e9311d2:267",
+   "b56932a989:1699",
+   "bac3b5d3c4:201",
+   "bac3b5d3c4:201",
+   "bbd5569853:479",
+   "fba694ceff:112"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow.rs": [
+   "1a07a9bcb0:81",
+   "2ccd4dc299:326",
+   "2d6eb1a266:66",
+   "2e79278f8e:273",
+   "466c80286b:236",
+   "9c4c02138f:52",
+   "a327e3c7a0:3162",
+   "ae0614ea96:2535",
+   "b94e1c6b03:192",
+   "e26756b756:784",
+   "f53483b8df:832"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/convert.rs": [
+   "69cfb6a7dd:3255",
+   "a327e3c7a0:3162",
+   "a4c961aef6:425",
+   "ae0614ea96:2535",
+   "e26756b756:784",
+   "f53483b8df:832",
+   "ff793f3b41:414"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/launch.rs": [
+   "15c08bcf44:253",
+   "1a76221971:51",
+   "1a76221971:51",
+   "201b38fb1b:656",
+   "4de07d26aa:1415",
+   "a3b23d0032:2846",
+   "ae0614ea96:2535",
+   "bbfea94b33:6863",
+   "d2b22c1c28:413"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/manage.rs": [
+   "a3b23d0032:2846",
+   "ae0614ea96:2535",
+   "e0300ea526:253"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/run_rows.rs": [
+   "01a5f50033:1088",
+   "1f0e8b4cfe:1642",
+   "27ac2c7a46:951",
+   "47877af7c4:190",
+   "8be0514fd7:1851",
+   "bc6ec0a905:170",
+   "c3794f5831:680"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workflow/stop.rs": [
+   "e5d620eb86:547"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspace_reads.rs": [
+   "53ae82ac7e:10505",
+   "6605a8327d:711",
+   "7d0660aa9a:65",
+   "a340c45a20:244",
+   "dba3c18281:144"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspaces.rs": [
+   "412b2c97b6:934"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/workspaces_file.rs": [
+   "0b8f10186f:357",
+   "1664de16b2:145",
+   "456ac563cd:284",
+   "50e6b8d942:812",
+   "6be9f1b674:3891",
+   "722aa050c6:422",
+   "7d006f508e:282",
+   "a93dcfdb32:3233",
+   "aac50aee3b:1424",
+   "b37ff956c5:1176",
+   "b90a5601bd:1085",
+   "c8890abc83:175",
+   "cd7ba42844:279",
+   "cd7ba42844:279",
+   "cd7ba42844:279",
+   "d073087ce5:30",
+   "f07eab35ef:297",
+   "f15c824bca:10691",
+   "f603e6bcd4:66",
+   "f72611aa08:2494",
+   "fcc15c6022:3940"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree.rs": [
+   "098674a27d:247",
+   "2471670c3f:1597",
+   "4b56085d80:358",
+   "4d181ddbf0:216",
+   "53c3bd2a61:260",
+   "55c44d38dd:945",
+   "8b342c5e8a:148",
+   "8d88e22d07:1387",
+   "93cb6d96bf:4297",
+   "c3305956f9:3271",
+   "d0002b89b2:1467",
+   "e2078be730:1226",
+   "ec8d07f02b:365",
+   "f25d06243f:134",
+   "fd140e8924:1405"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_auto_gc.rs": [
+   "6993d986d7:185"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_forks.rs": [
+   "0460a0a56b:867",
+   "34c5e246ad:287",
+   "6ae1542777:130",
+   "8562c225e2:201",
+   "8562c225e2:201",
+   "91f9cc17b3:61",
+   "f181558286:3960"
+  ],
+  "crates/codegen/xai-grok-pager-agent-host/src/acp/agent_host/worker/worktree_walks.rs": [
+   "af83509c61:3157"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/cursor_worker_cmd.rs": [
+   "2d064169d8:30205",
+   "507da2809f:215",
+   "5714652909:2664",
+   "9a5030cc70:510",
+   "b0bad347c6:962",
+   "bfdeac9b6c:758",
+   "cf1533473b:1188",
+   "d79cc65aed:2698"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/ts_worker_cmd.rs": [
+   "027a0dbdfc:300",
+   "1e80ba2349:143",
+   "3b4c84e180:1079",
+   "4121eb9808:275",
+   "6a6b4fb66f:257",
+   "6d139ab3b8:298",
+   "76fd3aba87:127",
+   "a7645de052:2269",
+   "cbd016a1b4:2496",
+   "f1524c975c:276"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/ts_worker_logout.rs": [
+   "11209c77a7:819",
+   "89c847e5d8:304",
+   "e88053a504:217"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/ts_worker_mcp.rs": [
+   "77d409082a:282"
+  ],
+  "crates/codegen/xai-grok-pager-bin/src/worker_debug_cmd.rs": [
+   "2d064169d8:30205",
+   "f8c3c5ca56:527"
+  ],
+  "crates/codegen/xai-grok-pager-state/src/journal.rs": [
+   "a6d7d5d9c1:55"
+  ],
+  "crates/codegen/xai-grok-pager/src/acp/agent_host/worker_calls.rs": [
+   "5b074966b3:9680",
+   "697f8a4f06:75",
+   "7e66554226:6343",
+   "a773a59ba1:12"
+  ],
+  "crates/codegen/xai-grok-pager/src/acp/spawn.rs": [
+   "29c80d8b3c:858",
+   "2d064169d8:30205",
+   "3b43062a50:155",
+   "6ee6591723:155",
+   "82d2fb3ca1:4150",
+   "905f3ce695:828",
+   "c29ac8201f:132",
+   "ed56626396:157"
+  ],
+  "crates/codegen/xai-grok-pager/src/acp/subagent_label_registry.rs": [
+   "0b0749a510:13",
+   "0cac9076a5:4724",
+   "24d6efd9e2:161",
+   "83ba2d7001:21",
+   "9e66149961:95"
+  ],
+  "crates/codegen/xai-grok-pager/src/agent_host/workflow_runtime.rs": [
+   "284252d034:428",
+   "edad6b586e:8525"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/agent_view/subagent_composer.rs": [
+   "f9e2e4b9a0:128"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/dispatch/task_result.rs": [
+   "7de0c9c2a5:99",
+   "8995f7b3df:10716",
+   "b76b6cc9c2:398",
+   "cbdcc49b1f:41"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/edit_highlight_worker.rs": [
+   "34414fa8dd:646"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/effects/subagent_user_message.rs": [
+   "0aaddbb4cb:749"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/effects/workflow_stop.rs": [
+   "9ffd9465c6:281"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/math_worker/cache.rs": [
+   "1be830e8b5:149",
+   "25b4988917:74",
+   "6180ee34ba:105",
+   "9c22544c4f:158",
+   "fe70c2aca0:37"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/math_worker/child.rs": [
+   "a3d635e8bb:328"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/math_worker/runner.rs": [
+   "38f5d9ece7:531"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/mermaid_worker.rs": [
+   "85f98feb8b:267",
+   "fe7438154e:767"
+  ],
+  "crates/codegen/xai-grok-pager/src/app/resume_telemetry.rs": [
+   "ea431820da:1098",
+   "eebf5b02c7:283"
+  ],
+  "crates/codegen/xai-grok-pager/src/cloud_cmd/projects/teammates.rs": [
+   "4c616a2b7a:15034",
+   "976bd58fc2:460"
+  ],
+  "crates/codegen/xai-grok-pager/src/headless/agent_host_goal.rs": [
+   "cd664fcca3:8303"
+  ],
+  "crates/codegen/xai-grok-pager/src/headless/resume.rs": [
+   "5b074966b3:9680",
+   "5caa809974:665",
+   "a8c791f38e:232",
+   "de1d02f42b:188"
+  ],
+  "crates/codegen/xai-grok-pager/src/worker_controller_cmd.rs": [
+   "2d064169d8:30205",
+   "3408dff986:47",
+   "424e287f2a:186"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/debug.rs": [
+   "a2772322da:118",
+   "ada6a24f10:4482",
+   "b81ce2d51b:4402"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door.rs": [
+   "10be09f67d:909",
+   "212d738b17:114",
+   "5bf7dca957:789",
+   "6db280c638:1527",
+   "83b29d9c62:131",
+   "9ec597784d:291",
+   "ab5f538804:3460",
+   "ada6a24f10:4482",
+   "af768f0c4f:187",
+   "b81ce2d51b:4402"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/door_connection.rs": [
+   "82601a4ea1:161",
+   "bebd9644f6:96"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/login_mirror.rs": [
+   "3b4c84e180:1079",
+   "86da9aceb9:554",
+   "87f8f59806:895",
+   "a5b8e84e2d:150",
+   "a62c148554:440",
+   "a62c148554:440",
+   "a696af5276:1205",
+   "e34bebec9f:746",
+   "edd19c96f6:431"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/management.rs": [
+   "03483262c0:176",
+   "07b46ce2ab:458",
+   "42ed81f763:1227",
+   "52d18a1918:3420",
+   "7c8e9f4e45:438",
+   "90fe57a819:481",
+   "bc6d678d20:376",
+   "bfe32bae9a:2719",
+   "d13eda5542:362"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/mod.rs": [
+   "218d41f9b3:148",
+   "4b969bfff9:159",
+   "52d18a1918:3420",
+   "706b0b0504:881",
+   "7a0ca34ea8:724",
+   "7d398173d1:147",
+   "99da5e71ea:1323",
+   "ae7fc351c0:157",
+   "b3bbe889d2:735",
+   "bfe32bae9a:2719",
+   "d2e60953df:2192",
+   "f49303e9b2:258"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker/ts_worker.rs": [
+   "001f773654:98",
+   "03d1d6ab00:88",
+   "1581f59f26:203",
+   "3b4c84e180:1079",
+   "4a11edf4c9:102"
+  ],
+  "crates/codegen/xai-grok-shell/src/leader/cursor_worker_doors.rs": [
+   "d2e60953df:2192"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_stop_detector.rs": [
+   "1e6618e652:31",
+   "21343998f6:31",
+   "3b0a6c6b25:31",
+   "3dfa2494f4:31",
+   "abcebbfe4f:31",
+   "bc4d3081d1:31",
+   "de1d5fe4d8:31",
+   "f1d706fc36:31",
+   "f894841a28:31"
+  ],
+  "crates/codegen/xai-grok-shell/src/session/goal_tracker.rs": [
+   "dc8cf3998d:68"
+  ],
+  "crates/codegen/xai-grok-subagent-resolution/src/acp.rs": [
+   "13759d625c:86"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/send_subagent_message.rs": [
+   "052923ab57:1300",
+   "23edb555fe:215",
+   "80286ef1b9:38",
+   "a5fd17af62:804"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task/agent_message_sender.rs": [
+   "052923ab57:1300",
+   "a5fd17af62:804"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/mod.rs": [
+   "0072044836:149",
+   "00e4f2da74:879",
+   "00e4f2da74:879",
+   "07d5bb9cf3:1228",
+   "07d5bb9cf3:1228",
+   "22d272cd4a:1596",
+   "3c48f8cc57:4024",
+   "3d9be91223:96",
+   "5f7ec920ee:91",
+   "61bb0aa388:401",
+   "61bb0aa388:401",
+   "61bb0aa388:401",
+   "61bb0aa388:401",
+   "956715d301:85",
+   "9af71ddf91:1120",
+   "a0c24f7939:102",
+   "a93b8a7d08:133",
+   "badd47bbe7:2252",
+   "c907e566c9:6315",
+   "d7b64939b7:104",
+   "ed41477e4a:45",
+   "efd6ee1568:567"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/terminal_command.rs": [
+   "02d15206f7:90",
+   "100ced6768:651",
+   "9885f9bd91:237",
+   "e22cfc245c:41"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/task_output/wait_tasks.rs": [
+   "22d272cd4a:1596",
+   "9af71ddf91:1120",
+   "9f84272a55:32"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/update_goal/mod.rs": [
+   "04a88beacd:956",
+   "20082b7596:499",
+   "24cf9c6672:32",
+   "471413b31e:332"
+  ],
+  "crates/codegen/xai-grok-tools/src/implementations/grok_build/workflow/mod.rs": [
+   "05b37a9659:1168",
+   "1a9fb82736:663",
+   "1e06ee0e03:368",
+   "47983cba13:32",
+   "5670e04e22:1222"
+  ],
+  "crates/codegen/xai-grok-tools/src/util/spawn.rs": [
+   "4c3776db4c:229",
+   "64c592f45c:218",
+   "64c592f45c:218",
+   "a8fe8e5478:1924"
+  ],
+  "crates/codegen/xai-grok-workspace/src/worktree/resume.rs": [
+   "027a1d98b8:134",
+   "250cc2b825:223",
+   "4b354d62e4:2811",
+   "55c44d38dd:945",
+   "5eb90de8ca:207",
+   "892f98245d:2487",
+   "93e4400d57:1888",
+   "aac82151f8:1652",
+   "bb530a5916:1948",
+   "c046a016f4:191",
+   "c34e43649d:55",
+   "d2967ab89f:1635",
+   "e2078be730:1226",
+   "f08d0e274f:68",
+   "f08d0e274f:68"
+  ],
+  "crates/codegen/xai-sqlite-journal/src/lib.rs": [
+   "3a919f6ae1:200",
+   "43c07f8765:22",
+   "90ccf11a37:82",
+   "ab5246eb05:24",
+   "f2c42579c5:247"
+  ]
+ }
+}

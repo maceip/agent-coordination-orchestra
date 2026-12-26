@@ -1,0 +1,32 @@
+{
+  "areas": [
+    ["Ownership", "(?i)(?:^|[^e])lease|(?:^|[^a-z])claim|fencing|fence_?token|authority"],
+    ["Messages and boards", "(?i)mailbox|message.?board|native_swarm|swarm|inter_?agent|agent_communication|agent_message"],
+    ["Workflows and goals", "(?i)workflow|(?:^|[^a-z])goals?(?:[^a-z]|$)|orchestrat|coordinator|UltraPlan"],
+    ["Resuming and saved state", "(?i)checkpoint|resum|journal|ledger|compact"],
+    ["Starting and stopping agents", "(?i)sub_?agent|teammate|multi_?agents?|agent/control|agentmanager|spawn|agentloop|agentruntime|agent.graph|external_agent"],
+    ["Workers and background tasks", "(?i)background_?task|task_output|task_list|worker|task_result"]
+  ],
+  "targets": [
+    {"id": "grok-cli", "name": "Grok command line", "path": "~/.local/bin/grok", "version": "([0-9]+\\.[0-9]+\\.[0-9]+)",
+     "strings": "(?:crates|codegen)/[a-z0-9_/-]+\\.rs"},
+    {"id": "grok-bot", "name": "Grok Bot", "path": "/Applications/Grok Bot.app/Contents/Resources/app.asar", "plist": "/Applications/Grok Bot.app/Contents/Info.plist",
+     "script": ["dist/node-agent-coordinator/main.cjs", "dist/local-exec-daemon/main.cjs"]},
+    {"id": "codex", "name": "Codex", "path": "~/.nvm/versions/node/*/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex",
+     "package": "~/.nvm/versions/node/*/lib/node_modules/@openai/codex/package.json",
+     "strings": "(?:core|ext|state|app-server|agent-[a-z-]+|message-board|tui|otel|protocol)/[a-z0-9_/-]*src/[a-z0-9_/-]+\\.rs|(?:core|ext|state|app-server|agent-[a-z-]+|message-board)/src/[a-z0-9_/-]+\\.rs"},
+    {"id": "claude-code", "name": "Claude Code", "path": "~/.local/bin/claude", "version": "/bundles/([0-9.]+)@", "opaque": true},
+    {"id": "claude-duet", "name": "Claude Duet", "path": "/Applications/Claude Duet.app/Contents/MacOS/Aibo", "plist": "/Applications/Claude Duet.app/Contents/Info.plist",
+     "strings": "(?:Aibo|Claude)[A-Za-z]*/[A-Za-z0-9_+/]+\\.swift|aibo_[a-z_]+|code_projects_coordinator"},
+    {"id": "antigravity", "name": "Antigravity", "path": "/Applications/Antigravity.app/Contents/Resources/bin/language_server", "plist": "/Applications/Antigravity.app/Contents/Info.plist",
+     "names": "google3/third_party/(?:jetski|gemini_coder)/"},
+    {"id": "antigravity-cli", "name": "Antigravity command line", "path": "~/.local/bin/agy", "command": "--version",
+     "names": "google3/third_party/(?:jetski|gemini_coder)/"},
+    {"id": "gemini-app", "name": "Gemini", "path": "/Applications/Gemini.app/Contents/MacOS/Gemini", "plist": "/Applications/Gemini.app/Contents/Info.plist",
+     "strings": "googlemac/[A-Za-z0-9_+/]+\\.swift|assistant\\.[a-z.]*orchestration\\.[A-Za-z]+"},
+    {"id": "ai-edge-gallery", "name": "Google AI Edge Gallery", "path": "/Applications/GoogleAIEdgeGallery.app/Contents/MacOS/GoogleAIEdgeGallery", "plist": "/Applications/GoogleAIEdgeGallery.app/Contents/Info.plist",
+     "names": "(?i)agent.?loop|agent.?runtime|loadskill|agentchat"},
+    {"id": "perplexity", "name": "Perplexity", "path": "/Applications/Perplexity.app/Contents/Frameworks/ComputerRuntimeKitFFI.framework/ComputerRuntimeKitFFI", "plist": "/Applications/Perplexity.app/Contents/Info.plist",
+     "strings": "pplx/rust/libs/[a-z0-9_/-]+\\.rs"}
+  ]
+}
