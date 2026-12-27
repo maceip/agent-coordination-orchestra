@@ -4,8 +4,12 @@
 <body>
 <header>
   <h1>Family tree</h1>
-  <div id="find"><input id="search" type="search" placeholder="Search by name or topic" aria-label="Search by name or topic" autocomplete="off"><div id="results" hidden></div></div>
-  <nav><a href="{{orbit}}">Agent Orbit</a><button id="recent">Overview</button></nav>
+  <div id="find"><input id="search" type="search" placeholder="Search by name or topic (press /)" aria-label="Search by name or topic" autocomplete="off"><div id="results" hidden></div></div>
+  <nav>
+    <a href="{{orbit}}">Agent Orbit</a>
+    <button id="recent">Overview</button>
+    <button id="theme" title="Switch color scheme" aria-label="Switch color scheme"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 3v18a9 9 0 0 0 0-18Z"/></svg></button>
+  </nav>
 </header>
 <main>
   <section id="tree" aria-label="Family tree">
@@ -13,7 +17,7 @@
     <button id="whole" class="float" hidden>Back to all branches</button>
     <div id="tools" class="float">
       <button id="open">Expand all</button><button id="fold">Collapse all</button>
-      <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit to view</button>
+      <button id="out" aria-label="Zoom out">−</button><output id="zoomPct" aria-live="off">100%</output><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit to view</button>
     </div>
   </section>
   <aside id="panel" aria-live="polite"></aside>
