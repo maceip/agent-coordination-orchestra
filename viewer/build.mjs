@@ -23,14 +23,21 @@ const data = {name:'data',setup(b){
   b.onLoad({filter:/.*/,namespace:'data'},a=>({contents:JSON.stringify(virtual[a.path]()),loader:'json'}))
 }}
 const notices = names => names.map(p=>text('node_modules/'+p)).join('\n')
+const pages = process.argv[2] === 'pages'
+const output = pages ? 'dist/pages' : 'dist'
+const orbit = pages ? 'index.html' : 'Agent Orbit.html'
+const tree = pages ? 'family-tree.html' : 'Family Tree.html'
 async function page(html,script,css,name,licenses){
   const {outputFiles} = await build({absWorkingDir:process.cwd(),entryPoints:[script],bundle:true,format:'iife',
     target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline',plugins:[data]})
-  writeFileSync('dist/'+name,text(html).replace('/*STYLE*/',()=>styles(css))
+  writeFileSync(output+'/'+name,text(html)
+    .replace('{{tree}}',encodeURIComponent(tree))
+    .replace('{{orbit}}',encodeURIComponent(orbit))
+    .replace('/*STYLE*/',()=>styles(css))
     .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
     .replace('/*NOTICES*/',()=>notices(licenses)))
 }
-mkdirSync('dist',{recursive:true})
-if(process.argv[2]!=='tree')await page('index.html','app.js','style.css','Agent Orbit.html',
+mkdirSync(output,{recursive:true})
+if(process.argv[2]!=='tree')await page('index.html','app.js','style.css',orbit,
   ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE'])
-await page('tree.html','tree.js','tree.css','Family Tree.html',['@fontsource-variable/space-grotesk/LICENSE'])
+await page('tree.html','tree.js','tree.css',tree,['@fontsource-variable/space-grotesk/LICENSE'])

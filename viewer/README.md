@@ -1,8 +1,8 @@
 # Agent Orbit
 
-[Open the standalone viewer](dist/Agent%20Orbit.html) · [Desktop preview](preview.png)
+[Open Agent Orbit in 3D](https://maceip.github.io/agent-coordination-orchestra/) · [Open the family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html) · [Desktop preview](preview.png)
 
-Open the HTML directly in a WebGL 2 browser. The file embeds Three.js, scene geometry generation, fonts, licenses and research notes. No installation, local server or network connection is required to view it.
+For offline use, open the built `Agent Orbit.html` file in a WebGL 2 browser. The file embeds Three.js, scene geometry generation, fonts, licenses and research notes. No installation, local server or network connection is required to view it.
 
 ## Reading the scene
 
@@ -25,7 +25,9 @@ npm run build
 npm test
 ```
 
-The build imports the Markdown reports from the parent directory and bundles the page at dist/Agent Orbit.html. Save changes to the source files and rebuild before updating the tracked page. The preview is a browser screenshot.
+The build imports the Markdown reports and lineage data and writes `dist/Agent Orbit.html` and `dist/Family Tree.html`. Keep them together so you can switch between views offline. The preview is a browser screenshot.
+
+On pushes to `main`, [GitHub Actions](../.github/workflows/pages.yml) builds and publishes both viewers from source. Run `node build.mjs pages` here to reproduce the site in `dist/pages/`.
 
 The test uses the installed Google Chrome on macOS and ANGLE Metal. Set CHROME to override the executable path. It opens the exported file in an offline context, examines WebGL errors and animation frame intervals, exercises all five agents across five phases and checks label bounds at six screen sizes. The frame sample measures browser animation callbacks in the test session. Device performance and display refresh rates vary.
 

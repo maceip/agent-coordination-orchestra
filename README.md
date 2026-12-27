@@ -1,6 +1,6 @@
 # Agent orchestration on this Mac
 
-[Open Agent Orbit in 3D](viewer/dist/Agent%20Orbit.html) · [Open the family tree](viewer/dist/Family%20Tree.html) · [How the tree stays current](lineage/README.md) · [Viewer controls and build](viewer/README.md)
+[Open Agent Orbit in 3D](https://maceip.github.io/agent-coordination-orchestra/) · [Open the family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html) · [How the tree stays current](lineage/README.md) · [Viewer controls and build](viewer/README.md)
 
 [Research log](LOG.md) · [December 25 evidence](2026-12-25-bundles.json) · [Read-only inspector](inspect_bundles.py)
 
@@ -77,4 +77,4 @@ cd ~/agent-orchestration
 diff -u 2026-12-25-bundles.json <(python3 inspect_bundles.py)
 ```
 
-For a new review, preserve earlier evidence, inspect changed call sites, save a dated snapshot and append the findings to the log. This is a local research repository. A daily job on this Mac checks ten installed products for new builds, as described in [the family tree guide](lineage/README.md). No external publishing is configured.
+For a new review, preserve earlier evidence, inspect changed call sites, save a dated snapshot and append the findings to the log. A daily job on this Mac checks ten installed products for new builds, as described in [the family tree guide](lineage/README.md). Pushing to `main` rebuilds both viewers and publishes them to GitHub Pages.
