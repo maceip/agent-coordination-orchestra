@@ -1,12 +1,7 @@
 import {createOrbit} from './orbit.js'
 import {phases,agents} from './story.js'
-import original from '../jet-ski-original.md'
-import abb from '../jet-ski-abb.md'
-import grok from '../grok-bot.md'
-import duet from '../claude-duet.md'
-import pplx from '../perplexity.md'
-import edge from '../google-edge.md'
-const reports=[original,grok,duet,pplx,abb,edge]
+import {showNote} from './notes.js'
+import reports from 'virtual:reports'
 const $=id=>document.getElementById(id)
 const paths={
   book:'M12 6Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',compare:'M3 4h7v16H3z M14 4h7v16h-7z',
@@ -49,7 +44,7 @@ function focus(i){
   if(i<0)return
   const a=agents[i]
   $('focus').style.setProperty('--tint',a.color)
-  $('focus').innerHTML='<button class="eyebrow" id="back">'+icon('back')+'All agents</button><h1>'+a.name+'</h1><div class="kicker">'+a.variant+'</div><h2></h2><p></p><p class="limit">'+a.limit+'</p><button id="evidence">View evidence '+icon('up')+'</button>'
+  $('focus').innerHTML='<button class="eyebrow" id="back">'+icon('back')+'All teams</button><h1>'+a.name+'</h1><div class="kicker">'+a.variant+'</div><h2></h2><p></p><p class="limit">'+a.limit+'</p><button id="evidence">How we know '+icon('up')+'</button>'
   $('back').onclick=()=>focus(-1)
   $('evidence').onclick=()=>notes(i)
   const track=document.createElement('div')
@@ -103,7 +98,7 @@ $('reset').onclick=()=>{orbit?.reset();angle=0;dirty=true;focus(-1)}
 function expand(state){
   document.body.classList.toggle('expanded',state)
   $('full').setAttribute('aria-pressed',state)
-  $('full').title=state?'Restore panels':'Expand scene'
+  $('full').title=state?'Show the story':'Enlarge the diagram'
   $('full').setAttribute('aria-label',$('full').title)
 }
 $('full').onclick=()=>expand(!document.body.classList.contains('expanded'))
@@ -119,15 +114,25 @@ reader.onclick=e=>{
   const r=reader.getBoundingClientRect()
   if(e.target===reader&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))reader.close()
 }
-const context='These are alternative paths through five architectures for one real GG task. The animation illustrates documented mechanisms. No vendor runs or timings were recorded.'
-$('task').onclick=()=>modal('Reference task · GG b6077d5','<h3>Prevent false completion</h3><p>'+context+'</p><p>The earlier Go turn loop could return success when a model reached its step limit with no final answer. A member could then report unfinished work as done.</p><h3>What changed</h3><p>The patch requires a nonempty answer and returns ErrNoFinalAnswer on exhaustion. The member can retain a checkpoint and release the task.</p><h3>Regression tests</h3><p>TestTurnWithoutFinalAnswerFails checks empty output and repeated tool use. TestMemberRunnerRefusesUnfinishedTurn checks that the worker reports an error and leaves a checkpoint.</p><p>Source · jetski-priv, commit b6077d5. The original Google extraction is a separate baseline.</p>')
+const context='The bug came from a research version of Jet Ski. Imagine giving the same bug report to each team separately. These examples come from reading the code. The clock sets the pace of the story.'
+$('task').onclick=()=>modal('Why did the job close?',`
+  <h3>Two ways to end up with a blank reply</h3>
+  <p>In one case the model sent a blank reply. In the other it kept asking to use tools until it ran out of steps. The software treated both outcomes as success, so the helper could mark the job done without giving anyone an answer.</p>
+  <h3>What the fix checks</h3>
+  <p>The helper now needs a written answer to report success. If it runs out of steps, it reports an error and can leave a note about where it stopped.</p>
+  <h3>How to test it</h3>
+  <p>Try both failures again. In each case, check that the job stays open. Then have a second helper take over and check whether it can read the note. In a separate handoff test, the board saved the note but the new helper never saw it.</p>
+  <p>${context}</p>
+  <p><a href="https://github.com/maceip/agent-coordination-orchestra/blob/main/fault-tests.md" target="_blank" rel="noreferrer">Read the handoff test results</a></p>`)
 function compare(p){
-  modal('Compare agents','<p>'+context+'</p><div>'+phases.map(([title],i)=>'<button data-compare="'+i+'" class="'+(p===i?'active':'')+'">'+title+'</button>').join('')+'</div><p>'+phases[p][1]+'</p>'+agents.map(a=>'<div class="row"><b style="color:'+a.color+'">'+a.name+'</b><div><strong>'+a.phases[p][0]+'</strong>'+a.phases[p][1]+'</div></div>').join(''))
+  modal('Compare teams','<p>'+context+'</p><div>'+phases.map(([title],i)=>'<button data-compare="'+i+'" class="'+(p===i?'active':'')+'">'+title+'</button>').join('')+'</div><p>'+phases[p][1]+'</p>'+agents.map(a=>'<div class="row"><b style="color:'+a.color+'">'+a.name+'</b><div><strong>'+a.phases[p][0]+'</strong>'+a.phases[p][1]+'</div></div>').join(''))
   document.querySelectorAll('[data-compare]').forEach(el=>el.onclick=()=>{jump(+el.dataset.compare);compare(phase)})
 }
 function notes(i){
-  modal('Research notes','<p>'+context+'</p><p>Lines connect the same task to each architecture independently. The two Google Edge apps are included as references for local inference and skills.</p><div>'+[...agents.map(a=>a.name),'Google Edge'].map((name,j)=>'<button data-source="'+j+'" class="'+(i===j?'active':'')+'">'+name+'</button>').join('')+'</div><pre></pre>')
-  $('article').querySelector('pre').textContent=reports[i].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^#+ /gm,'').replaceAll('**','').replaceAll('`','')
+  const sources=[...agents,{name:'Google Edge',source:'google-edge'}]
+  const file=sources[i].source+'.md'
+  modal('Notes and sources','<p>Choose a team to see what we learned from its code. Google Edge shows what a single agent can do on its own.</p><div>'+sources.map(({name},j)=>'<button data-source="'+j+'" class="'+(i===j?'active':'')+'">'+name+'</button>').join('')+'</div><section class="note"></section>')
+  showNote($('article').querySelector('.note'),file,reports[file])
   document.querySelectorAll('[data-source]').forEach(el=>el.onclick=()=>notes(+el.dataset.source))
 }
 $('compare').onclick=()=>compare(phase)

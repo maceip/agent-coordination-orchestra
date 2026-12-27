@@ -1,3 +1,4 @@
+import {showNote} from './notes.js'
 import tree from '../lineage/tree.json'
 import changes from '../lineage/changes.json'
 import builds from 'virtual:builds'
@@ -113,7 +114,7 @@ function draw(){
     if(t.hidden)continue
     t.style.left=place[id][0]+W-12+'px';t.style.top=place[id][1]+H/2-12+'px'
     t.setAttribute('aria-expanded',!folded.has(id))
-    t.setAttribute('aria-label',(folded.has(id)?'Show':'Hide')+' what '+byId[id].name+' leads to')
+    t.setAttribute('aria-label',(folded.has(id)?'Show':'Hide')+' branches from '+byId[id].name)
   }
   paths=connect(v.links)
   canvas.firstElementChild.replaceChildren(...paths.map(p=>p[1]))
@@ -197,8 +198,8 @@ const go=id=>make('button',{textContent:byId[id].name,onclick:()=>pick(id,true)}
 function relations(title,links,end){
   if(!links.length)return
   panel.append(make('h3',{textContent:title}),make('ul',{},...links.map(l=>{
-    const li=make('li',{},go(l[end]),make('div',{textContent:tree.relations[l.kind]+'. '+l.why}))
-    if(l.url)li.append(make('a',{href:l.url,target:'_blank',rel:'noreferrer',textContent:'Open source'}))
+    const li=make('li',{},go(l[end]),make('div',{textContent:l.why}))
+    if(l.url)li.append(make('a',{href:l.url,target:'_blank',rel:'noreferrer',textContent:'View the source'}))
     return li
   })))
 }
@@ -211,49 +212,58 @@ function buildEntry(c,withName){
   const title=make('h4')
   if(withName)title.append(go(owner.id),' ')
   title.append(c.from+' to '+c.to)
-  box.append(title,make('p',{textContent:c.released?'Released '+day(c.released)+'.':'First seen here '+day(c.seen)+'.'}))
+  box.append(title,make('p',{textContent:c.released?'Released '+day(c.released)+'.':'First recorded on '+day(c.seen)+'.'}))
   const p=[]
-  if(c.same_functions_percent!=null)p.push(c.same_functions_percent+'% of its '+count(c.functions_after,'function')+' match the build before.')
+  if(c.same_functions_percent!=null)p.push(c.same_functions_percent+'% of the '+count(c.functions_after,'function')+' in this version match the previous version.')
   if(c.problem)p.push(c.problem)
-  else if(c.same_functions_percent!=null&&!c.areas.length)p.push('These changes cannot be tied to a feature.')
+  else if(c.same_functions_percent!=null&&!c.areas.length)p.push('The comparison can’t tell which features changed.')
   if(p.length)box.append(make('p',{textContent:p.join(' ')}))
   if(c.areas.length){
-    const t=make('table',{},make('tr',{},...['Source files or functions','New','Changed','Missing'].map(h=>make('th',{textContent:h}))))
+    const t=make('table',{},make('tr',{},...['Area of code','New','Changed','Missing'].map(h=>make('th',{textContent:h}))))
     for(const a of c.areas)t.append(make('tr',{},...[a.area,a.added.length,a.changed,a.removed.length].map(v=>make('td',{textContent:v}))))
     box.append(t)
     const added=c.areas.flatMap(a=>a.added),gone=c.areas.flatMap(a=>a.removed)
     if(added.length)box.append(list('Show '+count(added.length,'new name'),added))
-    if(gone.length)box.append(list('Show '+count(gone.length,'name')+' missing',gone))
+    if(gone.length)box.append(list('Show '+count(gone.length,'missing name'),gone))
   }
   return box
 }
 function describe(n){
   panel.replaceChildren(make('h2',{textContent:n.name}),make('p',{textContent:n.text}))
-  if(reports[n.study])panel.append(make('button',{className:'act',id:'study',textContent:'Read the study',onclick:()=>read(n.study)}))
+  if(n.study in reports)panel.append(make('button',{className:'act',id:'study',textContent:'How we know',onclick:()=>read(n)}))
   if(tree.links.some(l=>l.from===n.id||l.to===n.id)&&only!==n.id)
-    panel.append(make('button',{className:'act',id:'focus',textContent:'Show only its family',onclick:()=>show(n.id)}))
-  relations('Comes from',tree.links.filter(l=>l.to===n.id),'from')
-  relations('Leads to',tree.links.filter(l=>l.from===n.id),'to')
+    panel.append(make('button',{className:'act',id:'focus',textContent:'Show this branch',onclick:()=>show(n.id)}))
+  relations('What it draws on',tree.links.filter(l=>l.to===n.id),'from')
+  relations('Where it shows up',tree.links.filter(l=>l.from===n.id),'to')
   const h=historyOf(n)
   if(!h.length)return
-  panel.append(make('h3',{textContent:'Builds'}))
+  panel.append(make('h3',{textContent:'Version history'}))
   const own=changes.filter(c=>c.product===n.target).reverse()
   own.forEach(c=>panel.append(buildEntry(c)))
   const first=h[0]
-  const how=first.method==='script'?'It ships as readable JavaScript, so its script was compared and there was no machine code to disassemble.':count(first.functions,'function')+' disassembled.'
-  panel.append(make('div',{className:'build'},make('h4',{textContent:first.version}),make('p',{textContent:'First build on record. '+how+(own.length?'':' A comparison will appear here after the next update.')})))
+  const how=first.method==='script'?'We can compare the app’s JavaScript directly.':'We counted '+count(first.functions,'function')+' in this version.'
+  panel.append(make('div',{className:'build'},make('h4',{textContent:first.version}),make('p',{textContent:'First version on record. '+how+(own.length?'':' We need a second version to see what changed.')})))
 }
 function recent(){
-  panel.replaceChildren(make('h2',{textContent:'Recent changes'}),make('p',{textContent:'The latest change in each product, found by disassembling its newest build and comparing it with the one before. Choose a system in the tree to see its ancestors and full history.'}))
+  panel.replaceChildren(
+    make('h2',{textContent:'What do these agents share?'}),
+    make('p',{textContent:'Read from left to right. Select a card to see what connects it to its neighbors.'}),
+    make('ul',{},...[
+      ['cursor',' and Windsurf share the same starting point, the Visual Studio Code editor.'],
+      ['chatgpt',' includes its own copy of Codex.'],
+      ['agentboard',' borrows an idea from a 1980 speech recognition system.']
+    ].map(([id,text])=>make('li',{},go(id),text))),
+    make('h3',{textContent:'What changed between versions?'}),
+    make('p',{textContent:'These counts track files and functions in the code. A missing name might mean someone renamed a file. Select a product for its full history.'})
+  )
   const when=c=>c.released??c.seen
   const latest=[...new Map(changes.map(c=>[c.product,c])).values()].sort((a,b)=>when(b).localeCompare(when(a)))
   latest.forEach(c=>panel.append(buildEntry(c,true)))
 }
 const reader=$('#reader')
-function read(file){
-  const text=reports[file]
-  reader.querySelector('h2').textContent=text.match(/^# (.+)/m)[1]
-  reader.querySelector('pre').textContent=text.replace(/^# .+\n+/,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^#+ /gm,'').replaceAll('**','').replaceAll('`','')
+function read(n){
+  reader.querySelector('h2').textContent=n.name
+  showNote(reader.querySelector('.note'),n.study,reports[n.study])
   reader.showModal();reader.scrollTop=0
 }
 $('#close').onclick=()=>reader.close()
@@ -266,10 +276,10 @@ function look(){
   const q=search.value.trim().toLowerCase()
   results.hidden=!q;at=0
   if(!q)return
-  const named=tree.nodes.filter(n=>n.name.toLowerCase().includes(q))
+  const named=tree.nodes.filter(n=>(n.name+' '+(n.alias??'')).toLowerCase().includes(q))
   const found=[...named,...tree.nodes.filter(n=>!named.includes(n)&&n.text.toLowerCase().includes(q))]
   results.replaceChildren(...found.map(n=>make('button',{textContent:n.name,onclick:()=>{search.value='';look();pick(n.id,true)}})))
-  if(!found.length)results.append(make('p',{textContent:'No system found.'}))
+  if(!found.length)results.append(make('p',{textContent:'No matches. Try a name like Codex.'}))
   results.firstElementChild.classList.add('at')
 }
 search.oninput=look

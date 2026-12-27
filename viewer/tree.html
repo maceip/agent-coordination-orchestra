@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Family tree of agent orchestration</title><style>/*STYLE*/</style></head>
+<title>Family tree of AI agents</title><style>/*STYLE*/</style></head>
 <body>
 <header>
   <h1>Family tree</h1>
-  <div id="find"><input id="search" type="search" placeholder="Find a system" aria-label="Find a system" autocomplete="off"><div id="results" hidden></div></div>
-  <nav><a href="{{orbit}}">Agent Orbit</a><button id="recent">Recent changes</button></nav>
+  <div id="find"><input id="search" type="search" placeholder="Search by name or topic" aria-label="Search by name or topic" autocomplete="off"><div id="results" hidden></div></div>
+  <nav><a href="{{orbit}}">Agent Orbit</a><button id="recent">Overview</button></nav>
 </header>
 <main>
   <section id="tree" aria-label="Family tree">
     <div id="canvas"><svg aria-hidden="true"></svg></div>
-    <button id="whole" class="float" hidden>Show the whole tree</button>
+    <button id="whole" class="float" hidden>Back to all branches</button>
     <div id="tools" class="float">
       <button id="open">Expand all</button><button id="fold">Collapse all</button>
-      <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+      <button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit to view</button>
     </div>
   </section>
   <aside id="panel" aria-live="polite"></aside>
 </main>
 <footer id="legend"></footer>
-<dialog id="reader"><div class="bar"><h2></h2><button id="close">Close</button></div><pre></pre></dialog>
+<dialog id="reader"><div class="bar"><h2></h2><button id="close">Close</button></div><section class="note"></section></dialog>
 <script>/*APP*/</script>
 <script type="text/plain" id="licenses">/*NOTICES*/</script>
 </body></html>

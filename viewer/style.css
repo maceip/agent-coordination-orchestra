@@ -144,3 +144,6 @@ body.expanded{grid-template-rows:minmax(0,1fr) 88px}
 .expanded header,.expanded aside{display:none}
 .expanded main{display:grid;grid-template-columns:1fr;padding:0}
 .expanded #full{color:var(--a)}
+#article a{color:var(--a);text-underline-offset:3px}
+#article .note{max-width:66ch}
+#article summary{cursor:pointer;margin-bottom:12px}

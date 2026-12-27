@@ -74,3 +74,9 @@ dialog pre{font:14px/1.6 Space,sans-serif;white-space:pre-wrap;overflow-wrap:any
 @media(max-width:1000px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#panel{border-left:0;border-top:1px solid var(--line);padding:18px 20px 30px}header{padding:12px 20px}footer{padding:10px 20px;font-size:13px}}
 @media(max-width:640px){header{grid-template-columns:auto 1fr;gap:10px 16px}h1{font-size:20px}nav{gap:16px;font-size:14px}#find{grid-column:1/-1;grid-row:2}#tools{bottom:10px;font-size:14px}#tools button{padding:6px 9px}}
 @media(max-width:380px){nav{gap:12px;font-size:13px}}
+.note{padding:20px 24px 28px;color:var(--body);font-size:16px;line-height:1.6;max-width:68ch}
+.note h3{margin:0;color:var(--ink)}
+.note pre{padding:0}
+.note a,#panel li a{text-decoration:underline;text-underline-offset:3px}
+#panel li>button,.build h4 button{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:380px){#tools button{padding-inline:6px}}
