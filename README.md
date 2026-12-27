@@ -59,6 +59,7 @@ Only Grok Bot among the five requested apps embeds Electron. The additional Anti
 | [Protocols](protocols.md) | A2A and MCP Tasks track accepted work. Neither decides which worker owns it |
 | [Six more desktop agents](desktop-coding-agents.md) | Three contain leases, protecting an event, a queued prompt and a folder |
 | [Five readable runtimes](open-runtimes.md) | None has a lease that expires when a worker disappears |
+| [Step Code and DeepSeek Harness](step-code-deepseek-harness.md) | Step Code scripts up to 1,000 workers that cannot talk. DeepSeek shares a task board with real claims that never expire |
 | [Leaderless swarms](leaderless-swarms.md) | Agensh works without a coordinator, but its claims are announcements, not locks |
 | [Self-improving agents](self-improving-agents.md) | Gains depend on a score the agent cannot fake |
 | [Fault tests](fault-tests.md) | GG and ABB never accepted a late result in 27 runs. Work was often repeated and checkpoints did not reach the successor |

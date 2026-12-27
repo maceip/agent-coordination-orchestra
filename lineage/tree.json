@@ -5,15 +5,15 @@
     "idea": "Follows its ideas"
   },
   "nodes": [
-    {"id": "godel", "name": "Gödel machine", "col": 0, "row": 11, "when": "2007", "text": "A program that may rewrite any part of itself once it can prove that the change helps.", "study": "self-improving-agents.md"},
-    {"id": "adas", "name": "ADAS", "col": 0, "row": 12, "when": "2024", "text": "A fixed meta agent writes new agents in code and keeps an archive of them.", "study": "self-improving-agents.md"},
-    {"id": "dgm", "name": "Darwin Gödel Machine", "col": 1, "row": 11.5, "when": "2025", "text": "A coding agent edits its own code. Benchmarks replace proof, and an archive keeps earlier versions.", "study": "self-improving-agents.md"},
-    {"id": "hyper", "name": "Hyperagents", "col": 2, "row": 11.5, "when": "2026", "text": "The procedure that proposes changes can be edited too.", "study": "self-improving-agents.md"},
+    {"id": "godel", "name": "Gödel machine", "col": 0, "row": 13, "when": "2007", "text": "A program that may rewrite any part of itself once it can prove that the change helps.", "study": "self-improving-agents.md"},
+    {"id": "adas", "name": "ADAS", "col": 0, "row": 14, "when": "2024", "text": "A fixed meta agent writes new agents in code and keeps an archive of them.", "study": "self-improving-agents.md"},
+    {"id": "dgm", "name": "Darwin Gödel Machine", "col": 1, "row": 13.5, "when": "2025", "text": "A coding agent edits its own code. Benchmarks replace proof, and an archive keeps earlier versions.", "study": "self-improving-agents.md"},
+    {"id": "hyper", "name": "Hyperagents", "col": 2, "row": 13.5, "when": "2026", "text": "The procedure that proposes changes can be edited too.", "study": "self-improving-agents.md"},
 
-    {"id": "hearsay", "name": "Hearsay-II", "col": 0, "row": 13.5, "when": "1980", "text": "Independent experts share a blackboard. A scheduler picks what runs next, and a separate rule decides when to stop.", "study": "history.md"},
-    {"id": "linda", "name": "Linda", "col": 0, "row": 14.5, "when": "", "text": "Processes coordinate by posting and taking records in a shared store. Known here through the Agent Board paper.", "study": "history.md"},
-    {"id": "contract", "name": "Contract Net", "col": 0, "row": 15.5, "when": "1980", "text": "A manager announces work, idle nodes bid, and the winner reports back. No later system in this tree was found to credit it.", "study": "history.md"},
-    {"id": "agentboard", "name": "Agent Board", "col": 1, "row": 14, "when": "2026", "text": "Agents share a durable table of tasks and can wait without holding a process open. Exclusive ownership is left to the workflow.", "study": "history.md"},
+    {"id": "hearsay", "name": "Hearsay-II", "col": 0, "row": 15.5, "when": "1980", "text": "Independent experts share a blackboard. A scheduler picks what runs next, and a separate rule decides when to stop.", "study": "history.md"},
+    {"id": "linda", "name": "Linda", "col": 0, "row": 16.5, "when": "", "text": "Processes coordinate by posting and taking records in a shared store. Known here through the Agent Board paper.", "study": "history.md"},
+    {"id": "contract", "name": "Contract Net", "col": 0, "row": 17.5, "when": "1980", "text": "A manager announces work, idle nodes bid, and the winner reports back. No later system in this tree was found to credit it.", "study": "history.md"},
+    {"id": "agentboard", "name": "Agent Board", "col": 1, "row": 16, "when": "2026", "text": "Agents share a durable table of tasks and can wait without holding a process open. Exclusive ownership is left to the workflow.", "study": "history.md"},
 
     {"id": "vscode", "name": "VS Code", "col": 0, "row": 1.5, "when": "", "text": "The editor that several agent applications are built on.", "study": "desktop-coding-agents.md"},
     {"id": "cursor", "name": "Cursor", "col": 1, "row": 0.5, "when": "", "text": "Has a project coordinator prompt, queued subagent completions and leases on events.", "study": "desktop-coding-agents.md"},
@@ -27,16 +27,18 @@
     {"id": "abb", "name": "ABB", "col": 2, "row": 4, "when": "2026", "text": "A bulletin board server. A task has one holder at a time, and a holder that stops renewing loses it.", "study": "fault-tests.md"},
 
     {"id": "opencode", "name": "OpenCode", "col": 1, "row": 5, "when": "", "text": "Child sessions with a process-local job registry.", "study": "open-runtimes.md"},
-    {"id": "codex", "name": "Codex", "col": 1, "row": 6, "when": "", "target": "codex", "text": "Began with one controller for child agents, then added a second set of agent tools, a saved agent graph, goals and a message board.", "study": "open-runtimes.md"},
+    {"id": "codex", "name": "Codex", "col": 1, "row": 6.5, "when": "", "target": "codex", "text": "Began with one controller for child agents, then added a second set of agent tools, a saved agent graph, goals and a message board.", "study": "open-runtimes.md"},
     {"id": "chatgpt", "name": "ChatGPT desktop", "col": 2, "row": 5.5, "when": "", "text": "Ships its own copy of the Codex command line.", "study": "desktop-coding-agents.md"},
-    {"id": "claude-code", "name": "Claude Code", "col": 1, "row": 8, "when": "", "target": "claude-code", "text": "Subagents and experimental agent teams with a shared task list. Its compiled code can be compared between builds, but changes cannot be tied to a feature.", "study": "open-runtimes.md"},
-    {"id": "claude-app", "name": "Claude desktop", "col": 2, "row": 8.5, "when": "", "text": "Runs Claude Code sessions and leases a git worktree to each one.", "study": "desktop-coding-agents.md"},
-    {"id": "pi", "name": "Pi", "col": 1, "row": 7, "when": "", "text": "An open agent core that other products build on. Its source was not studied here.", "study": "desktop-coding-agents.md"},
+    {"id": "claude-code", "name": "Claude Code", "col": 1, "row": 9, "when": "", "target": "claude-code", "text": "Subagents and experimental agent teams with a shared task list. Its compiled code can be compared between builds, but changes cannot be tied to a feature.", "study": "open-runtimes.md"},
+    {"id": "claude-app", "name": "Claude desktop", "col": 2, "row": 10.5, "when": "", "text": "Runs Claude Code sessions and leases a git worktree to each one.", "study": "desktop-coding-agents.md"},
+    {"id": "pi", "name": "Pi", "col": 1, "row": 8, "when": "", "text": "An open agent core that other products build on. Its source was not studied here.", "study": "desktop-coding-agents.md"},
     {"id": "agensh", "name": "Agensh", "col": 2, "row": 6.5, "when": "2026", "text": "Up to 1,024 workers with no coordinator. A claim is an announcement that expires, not a lock.", "study": "leaderless-swarms.md"},
     {"id": "minimax", "name": "MiniMax Code", "col": 2, "row": 7.5, "when": "", "text": "A coordinator with a restricted tool list, and 30-second leases on queued prompts.", "study": "desktop-coding-agents.md"},
+    {"id": "step-code", "name": "Step Code", "col": 2, "row": 8.5, "when": "2026", "text": "StepFun's terminal agent. A script can run up to 1,000 workers, but they cannot talk to each other or start workers of their own.", "study": "step-code-deepseek-harness.md"},
+    {"id": "deepseek", "name": "DeepSeek Harness", "col": 2, "row": 9.5, "when": "2026", "text": "A lead and its subagents message each other by name and can share a saved task board. One worker holds a task at a time, and a silent worker keeps it until the lead steps in.", "study": "step-code-deepseek-harness.md"},
 
-    {"id": "geminicli", "name": "Gemini CLI", "col": 1, "row": 9.5, "when": "", "text": "Google's open command line agent. Its source was not studied here.", "study": "open-runtimes.md"},
-    {"id": "qwen", "name": "Qwen Code", "col": 2, "row": 9.5, "when": "", "text": "Agent teams with file locks, plus a separate board with no expiry.", "study": "open-runtimes.md"},
+    {"id": "geminicli", "name": "Gemini CLI", "col": 1, "row": 11.5, "when": "", "text": "Google's open command line agent. Its source was not studied here.", "study": "open-runtimes.md"},
+    {"id": "qwen", "name": "Qwen Code", "col": 2, "row": 11.5, "when": "", "text": "Agent teams with file locks, plus a separate board with no expiry.", "study": "open-runtimes.md"},
 
     {"id": "perplexity", "name": "Perplexity", "col": 0, "row": 5.5, "when": "", "target": "perplexity", "text": "Local subagents in Rust and Swift, with a local harness and a run coordinator. No ancestor was found.", "study": "perplexity.md"},
     {"id": "gemini-app", "name": "Gemini", "col": 0, "row": 6.5, "when": "", "target": "gemini-app", "text": "Shows subagent updates sent by a server. No ancestor was found.", "study": "desktop-coding-agents.md"},
@@ -66,6 +68,12 @@
     {"from": "codex", "to": "agensh", "kind": "runs", "why": "Agensh can use Codex as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
     {"from": "claude-code", "to": "agensh", "kind": "runs", "why": "Agensh can use Claude Code as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
     {"from": "pi", "to": "agensh", "kind": "runs", "why": "Agensh can use Pi as the agent inside each worker.", "url": "https://github.com/microsoft/Agensh"},
-    {"from": "geminicli", "to": "qwen", "kind": "code", "why": "The project says it was originally based on Gemini CLI 0.8.2 and later stopped following it.", "url": "https://github.com/QwenLM/qwen-code"}
+    {"from": "geminicli", "to": "qwen", "kind": "code", "why": "The project says it was originally based on Gemini CLI 0.8.2 and later stopped following it.", "url": "https://github.com/QwenLM/qwen-code"},
+    {"from": "pi", "to": "step-code", "kind": "code", "why": "The project's notices say Step Code is derived from Pi.", "url": "https://github.com/stepfun-ai/Step-Code/blob/ed1d6c0a/THIRD_PARTY_NOTICES.md"},
+    {"from": "claude-code", "to": "step-code", "kind": "idea", "why": "The source describes its workflow switch as mirroring Claude Code's opt-in surface.", "url": "https://github.com/stepfun-ai/Step-Code/blob/ed1d6c0a/packages/coding-agent/src/features/workflow/ultraloop-opt-in.ts"},
+    {"from": "codex", "to": "step-code", "kind": "idea", "why": "The source says its delegation method is adapted from Codex's spawn_agent guidance.", "url": "https://github.com/stepfun-ai/Step-Code/blob/ed1d6c0a/packages/coding-agent/src/features/subagent/tool-description.ts"},
+    {"from": "pi", "to": "deepseek", "kind": "runs", "why": "The base installation includes an adapter that depends on the package @earendil-works/pi-ai.", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2/packages/llm/llm-pi-ai/package.json"},
+    {"from": "codex", "to": "deepseek", "kind": "runs", "why": "An optional package pins @openai/codex 0.153.4 and runs it as a subagent.", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2/packages/subagent/subagent-codex/package.json"},
+    {"from": "claude-code", "to": "deepseek", "kind": "runs", "why": "An optional package runs Claude Code as a subagent through the Claude Agent SDK.", "url": "https://github.com/deepseek-ai/deepseek-harness/blob/a27af8b2/packages/subagent/subagent-claude-code/package.json"}
   ]
 }

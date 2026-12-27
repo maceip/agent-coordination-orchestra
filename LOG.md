@@ -66,3 +66,11 @@ Eight studies were added. Earlier reports and the December 25 snapshot are uncha
 ## 2026-12-26 · 09 · Family tree layout
 
 The tree page was reworked after looking at the tree view in [TreeMonk](https://treemonk.eu/de/), a genealogy program. It now has a light and a dark scheme that follow the system, stepped connectors, search, pan and zoom, branches that fold, and a view of one family alone. The design was rebuilt here; no TreeMonk code or images were used. The systems, links and evidence are unchanged.
+
+## 2026-12-26 · 10 · Step Code and DeepSeek Harness
+
+- [The study](step-code-deepseek-harness.md) maps the swarm design of Step Code at `ed1d6c0a` and DeepSeek Harness 0.4.0-rc.1 at `a27af8b2`, from source and project documents. Neither was installed or run with a model.
+- DeepSeek's task board was run from its own source with a stand-in session store. One of two simultaneous claims won, and late results were refused after the lead moved the task. There is no expiry, so a silent worker keeps its task.
+- Step Code's read-only guard for reviewers was run alone. It blocked file tools and plain redirects but allowed `sed -i`, `rm`, `git checkout` and a Python one-liner that writes.
+- The family tree gained both systems and six links, for 34 systems and 29 links. Some cards moved down to make room. No earlier link or text changed.
+- Neither product is on this Mac, so the daily build check does not cover them. Earlier reports were not edited.
