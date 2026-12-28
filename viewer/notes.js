@@ -2,10 +2,10 @@
 // available on GitHub and travel with the standalone files for offline reading.
 export const notes = {
   'jet-ski-original.md': [
-    'Who answers when several agents help?',
-    'In one mode of Google’s Antigravity, a lead agent divides the work and writes the reply you see. Each helper has a name, a conversation and a place on a shared message board.',
-    'Suppose a reviewer is waiting while another helper edits a file. The editor can mention the reviewer on the board. The system tracks what the reviewer has read, so it can wake the reviewer when there’s news.',
-    'The lead reviews the helpers’ work and decides what goes in the final answer. The board keeps track of conversations, while the lead stays responsible for the shared goal.'
+    'Who writes the reply when several agents help?',
+    'In one mode of Google’s Antigravity, a lead agent splits up the work and writes the reply you see. Each helper gets a name, a conversation, and a spot on a shared message board.',
+    'Imagine a reviewer is sitting there waiting while a different helper is editing a file. The editor can mention the reviewer on the board. The system tracks what the reviewer has read, so it can wake the reviewer when there’s news.',
+    'The lead goes through the helpers’ work and picks what ends up in the final answer. The board tracks the conversations, but the lead is still on the hook for the shared goal.'
   ],
   'jet-ski-abb.md': [
     'How a blank reply counted as success',
@@ -14,22 +14,22 @@ export const notes = {
     'The fix requires an answer before the helper can report success. After an error the helper can record where it stopped and give up the job. A separate set of tests found a gap in that handoff. The next helper got the job but missed the note.'
   ],
   'grok-bot.md': [
-    'What happens when the chat goes quiet?',
-    'Grok Bot keeps a local copy of the conversation on your computer. When updates stop, the desktop app can check the connection, reconnect and fill in missing messages.',
-    'Imagine you sent a request just before the connection dropped. The app can check whether your request arrived. You still need the reply to find out what the agent did with it.',
+    'What happens if the chat goes quiet?',
+    'Grok Bot stores a local copy of the conversation on your computer. If updates stop, the desktop app can check the connection, reconnect and fill in missing messages.',
+    'Say you fired off a request right as the connection dropped. The app can check if that request actually landed, but you still need the reply to know what the agent did with it.',
     'The desktop files also show how the app handles requests to use tools on your machine. They leave open how the remote service divides work among helpers.'
   ],
   'claude-duet.md': [
     'What does a linked Mac do?',
-    'Claude can show a lead agent’s reply, messages from helpers and signs that code is running. It also has controls for pairing a Mac and asking permission to use it.',
-    'A helper might need a file on that Mac. The Mac gives it a place to work. Seeing a second device in the conversation tells you little about how many helpers are involved.',
-    'The study covered the Duet app on a Mac. It could identify the controls for using tools, but couldn’t tell which computer chooses the helpers or decides when they’ve finished.'
+    'Claude shows the lead agent’s reply, the messages coming back from helpers and signs that code is running. It also has controls for pairing a Mac and asking permission to use it.',
+    'A helper might need a file on that Mac, which gives it a place to work. Seeing a second device in the conversation doesn’t tell you much about how many helpers are involved.',
+    'The study looked at the Duet app on a Mac. It could spot the controls for using tools, but it couldn’t tell which computer picks the helpers or decides when they’re done.'
   ],
   'perplexity.md': [
     'Where did the answer go?',
-    'Perplexity can start a helper on a Mac, let it ask permission to use tools and keep track of its progress. The helper can also shorten a long conversation while keeping the original goal.',
-    'Perplexity keeps one record of the work the helper finished and another of the answers it delivered to the agent that asked for help.',
-    'If a result goes missing, those records give you two places to look. Did the helper finish? Did the answer arrive? The study didn’t test whether restarting the app delivers an answer that got stuck.'
+    'Perplexity can kick off a helper on a Mac, have it ask for permission to use tools, and track where things stand. The helper can also compress a long conversation while holding onto the original goal.',
+    'Perplexity records what the helper finished separately from what it sent back.',
+    'If something goes missing, you’ve got two places to look. Did the helper finish the job? Did the answer get through? The study didn’t test whether restarting the app delivers an answer that got stuck.'
   ],
   'google-edge.md': [
     'Does every tool need its own agent?',
@@ -62,10 +62,10 @@ export const notes = {
     'The comparison covers four codebases and the public instructions for Claude Code teams. None of the five showed a timer that automatically frees a job when its helper goes silent.'
   ],
   'step-code-deepseek-harness.md': [
-    'Who gets to pick the next job?',
-    'In Step Code, a script can start up to 1,000 helpers over the course of a run. Each sends its answer back to the script. Helpers can’t message one another or start their own helpers.',
+    'Who picks the next job?',
+    'Step Code lets a script spin up to 1,000 helpers during a run. Each one sends its answer back to the script, but helpers can’t talk to each other or start their own helpers.',
     'DeepSeek Harness lets teammates talk directly and pick work from a shared board. In a test, two helpers tried to take the same job at once. Only one got it.',
-    'What if the winner disappears? The board keeps that helper’s name on the job until the lead moves it. Once the lead does, the board refuses a late answer from the first helper.'
+    'What happens if the winner just vanishes? The board holds that helper’s name on the job until the lead moves it. When the lead does, the board refuses a late answer from the first helper.'
   ],
   'leaderless-swarms.md': [
     'How do 1,024 agents work without a boss?',

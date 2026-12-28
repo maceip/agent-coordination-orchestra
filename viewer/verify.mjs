@@ -1,4 +1,4 @@
-import {agents} from './story.js'
+import {agents,questions,topics} from './story.js'
 import {chromium} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
 import {strict as assert} from 'node:assert'
@@ -83,9 +83,11 @@ try {
   const idle=await page.locator('canvas').screenshot()
   await page.waitForTimeout(140)
   assert(idle.equals(await page.locator('canvas').screenshot()),'reduced motion should stop the scene')
-  for(const [label,sample] of [['Messages','Teammates message one another by name'],['Lineage','Built on Pi'],['Delegation','One script assigns work']]){
-    await page.getByRole('button',{name:label,exact:true}).click()
-    assert((await page.textContent('#profiles')).includes(sample))
+  for(const i of [1,2,0]){
+    await page.getByRole('button',{name:topics[i],exact:true}).click()
+    assert.equal(await page.textContent('#question'),questions[i])
+    assert.deepEqual(await page.locator('#profiles small').allTextContents(),
+      agents.filter(a=>!a.dead).map(a=>a.comparison[i]))
   }
   for(const [i,agent] of agents.entries()){
     await page.locator('.label').nth(i).click()

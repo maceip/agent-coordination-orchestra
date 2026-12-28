@@ -88,7 +88,7 @@ function focus(i){
   $('prev').onclick=()=>focus((i+agents.length-1)%agents.length)
   $('next').onclick=()=>focus((i+1)%agents.length)
   if(a.dead){
-    panel.insertAdjacentHTML('beforeend','<p>Dead planet. Muse has no entry in the orchestration studies.</p>')
+    panel.insertAdjacentHTML('beforeend','<p>Dead planet. Muse isn’t in the orchestration studies.</p>')
   }else{
     panel.insertAdjacentHTML('beforeend','<div class="version">'+a.version+'</div>'+
       '<h2>Coordination</h2><p>'+a.detail+'</p><p>'+a.limit+'</p>'+
