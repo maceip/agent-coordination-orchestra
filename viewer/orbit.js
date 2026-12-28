@@ -2,270 +2,352 @@ import * as T from 'three'
 import {agents} from './story.js'
 
 const tau = Math.PI * 2
-const {sin,cos,PI}=Math
-const teal='#55eaff', blue='#467dff',white='#ddffff'
-const color=hex=>new T.Color(hex).convertLinearToSRGB()
-const blend={transparent:true,blending:T.AdditiveBlending,depthWrite:false,depthTest:false}
-const vert=`
-attribute float size;
-attribute float alpha;
-attribute float seed;
-uniform float time;
-uniform float scale;
-varying float strength;
-varying vec3 tint;
-void main(){
-  vec3 p=position;
-  #ifdef SHELL
-    float a=atan(p.z,p.x);
-    float wave=.044*sin(a*5.+p.y*6.+time*.53)+.022*cos(p.y*14.-time*.6+a*3.);
-    p*=1.+wave;
-  #endif
-  vec4 view=modelViewMatrix*vec4(p,1.);
-  gl_Position=projectionMatrix*view;
-  float px=size*scale;
-  gl_PointSize=max(px,1.);
-  tint=color;
-  strength=alpha*(.84+.16*sin(time*1.35+seed*100.))*min(px,1.);
-}`
-const frag=`
-varying vec3 tint;
-varying float strength;
-void main(){
-  vec2 q=gl_PointCoord*2.-1.;
-  float r=dot(q,q);
-  #ifdef HAZE
-    float a=exp(-5.*r)*(1.-smoothstep(.65,1.,r));
-  #else
-    float a=1.-smoothstep(.06,1.,r);
-  #endif
-  gl_FragColor=vec4(tint,a*strength);
-}`
+const {sin, cos, PI} = Math
+
+const themes = {
+  light: {
+    ringFine: '#9aa7a9',
+    ringBold: '#156c64',
+    ringTick: '#6d7f82',
+    coreFill: '#dfe6e4',
+    coreEdge: '#1f3638',
+    coreInner: '#156c64',
+    hoopA: '#4e6367',
+    hoopB: '#156c64',
+    pedestal: '#7d8e91',
+    edgeDark: '#1b272a',
+    packetCore: '#ffffff',
+    hemiSky: '#ffffff',
+    hemiGround: '#d8d2c7',
+    keyLight: '#fffdf8',
+    fillLight: '#d8e4e6'
+  },
+  dark: {
+    ringFine: '#44575e',
+    ringBold: '#52b3a8',
+    ringTick: '#5b727a',
+    coreFill: '#243138',
+    coreEdge: '#9cb4bc',
+    coreInner: '#52b3a8',
+    hoopA: '#6b858e',
+    hoopB: '#52b3a8',
+    pedestal: '#5c727a',
+    edgeDark: '#e4eef0',
+    packetCore: '#141c20',
+    hemiSky: '#eef5f7',
+    hemiGround: '#1b2429',
+    keyLight: '#ffffff',
+    fillLight: '#9bb3bd'
+  }
+}
+
 export function createOrbit(canvas) {
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'})
-  const scene=new T.Scene(),camera=new T.OrthographicCamera(-5,5,5,-5,.1,80)
-  camera.position.z=30
-  const time={value:0},scale={value:1},pixels={value:1}
-  let width,height,dpr,rx,ry,radius,zoom=1,tilt=1,quality=1
-  let seed=38483
-  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-  const group=(parent=scene)=>{const g=new T.Group();parent.add(g);return g}
-  const stage=group(),core=group(stage),sky=group()
-  // Each set of specks shares a single draw call. No particle objects in the frame loop.
-  function cloud(parent,kind='',fixed=false) {
-    const pos=[],sizes=[],tints=[],alphas=[],seeds=[]
-    return {
-      add(x,y,z,c,size,a){
-        pos.push(x,y,z);sizes.push(size);alphas.push(a);seeds.push(rand())
-        const rgb=color(c);tints.push(rgb.r,rgb.g,rgb.b)
-      },
-      finish(){
-        const geom=new T.BufferGeometry()
-        for(const [key,arr,n] of [['position',pos,3],['size',sizes,1],['color',tints,3],['alpha',alphas,1],['seed',seeds,1]])
-          geom.setAttribute(key,new T.Float32BufferAttribute(arr,n))
-        const points=new T.Points(geom,new T.ShaderMaterial({...blend,vertexColors:true,
-          uniforms:{time,scale:fixed?pixels:scale},defines:kind?{[kind]:1}:{},vertexShader:vert,fragmentShader:frag}))
-        points.frustumCulled=false;parent.add(points);return points
-      }
+  const renderer = new T.WebGLRenderer({canvas, alpha: true, antialias: true, powerPreference: 'high-performance'})
+  renderer.outputColorSpace = T.SRGBColorSpace
+  const scene = new T.Scene()
+  const camera = new T.OrthographicCamera(-5, 5, 5, -5, 0.1, 80)
+  camera.position.z = 30
+
+  const hemi = new T.HemisphereLight('#ffffff', '#d8d2c7', 1.15)
+  const key = new T.DirectionalLight('#fffdf8', 1.15)
+  key.position.set(7, 11, 14)
+  const fill = new T.DirectionalLight('#d8e4e6', 0.45)
+  fill.position.set(-9, -4, 8)
+  scene.add(hemi, key, fill)
+
+  let width = 1, height = 1, dpr = 1, rx = 3.5, ry = 2.4, radius = 1.4, zoom = 1, tilt = 1, quality = 1
+  let isDark = false
+  let hovered = -1
+
+  const group = (parent = scene) => { const g = new T.Group(); parent.add(g); return g }
+  const stage = group(), core = group(stage), orbitPlane = group(stage), plane = group(orbitPlane)
+
+  function line(parent, geometry, hex, opacity) {
+    const mat = new T.LineBasicMaterial({color: hex, transparent: opacity < 1, opacity})
+    const l = new T.LineSegments(geometry, mat)
+    l.frustumCulled = false
+    parent.add(l)
+    return l
+  }
+  function segments(parent, coords, hex, opacity = 1) {
+    const geom = new T.BufferGeometry()
+    geom.setAttribute('position', new T.Float32BufferAttribute(coords, 3))
+    return line(parent, geom, hex, opacity)
+  }
+  function arc(arr, r, y, s, e, n = 160) {
+    for (let i = 0; i < n; i++) {
+      const a = s + (e - s) * i / n, b = s + (e - s) * (i + 1) / n
+      arr.push(cos(a) * r, y, sin(a) * r, cos(b) * r, y, sin(b) * r)
     }
   }
-  function line(parent,geometry,c,opacity){
-    const l=new T.LineSegments(geometry,new T.LineBasicMaterial({...blend,color:c,opacity}))
-    l.frustumCulled=false;parent.add(l);return l
+
+  // Crisp precision orbital dial on the ground plane (zero haze, zero glow).
+  const fine = [], bold = [], outer = []
+  for (const r of [0.54, 0.78, 1.0, 1.21]) arc(fine, r, 0, 0, tau, 280)
+  for (let i = 0; i < 180; i++) {
+    const a = tau * i / 180
+    const major = i % 15 === 0
+    const len = major ? 1.265 : i % 3 === 0 ? 1.242 : 1.226
+    outer.push(cos(a) * 1.21, 0, sin(a) * 1.21, cos(a) * len, 0, sin(a) * len)
+    if (i % 36 === 0) arc(bold, 1.0, 0, a - 0.08, a + 0.08, 16)
   }
-  function segments(parent,coords,c,a){
-    const geom=new T.BufferGeometry()
-    geom.setAttribute('position',new T.Float32BufferAttribute(coords,3))
-    return line(parent,geom,c,a)
+  const planeFine = segments(plane, fine, themes.light.ringFine, 0.55)
+  const planeBold = segments(plane, bold, themes.light.ringBold, 0.92)
+  const planeOuter = segments(plane, outer, themes.light.ringTick, 0.72)
+
+  // Architectural central core: matte faceted polyhedron + clean meridian rings.
+  const hoops = []
+  for (let j = 0; j < 3; j++) {
+    const g = group(core), ring = [], ticks = []
+    arc(ring, 1.04 + j * 0.09, 0, 0, tau, 200)
+    for (let i = 0; i < 4; i++) arc(ticks, 1.04 + j * 0.09, 0, i * tau / 4, i * tau / 4 + 0.24, 16)
+    const lA = segments(g, ring, j % 2 ? themes.light.hoopB : themes.light.hoopA, 0.65)
+    const lB = segments(g, ticks, themes.light.ringBold, 0.95)
+    g.rotation.set(0.42 + j * 0.48, 0.15, j * 0.95 - 0.35)
+    hoops.push({g, lA, lB, alt: j % 2})
   }
-  function arc(arr,r,y,s,e,n=160){
-    for(let i=0;i<n;i++){
-      const a=s+(e-s)*i/n,b=s+(e-s)*(i+1)/n
-      arr.push(cos(a)*r,y,sin(a)*r,cos(b)*r,y,sin(b)*r)
-    }
-  }
-  const skyDots=cloud(sky,'',true)
-  for(let i=0;i<1900;i++)skyDots.add(rand()*2-1,rand()*2-1,-3,rand()>.42?'#89bfff':white,.6+rand()**5*2,.08+rand()**3*.65)
-  skyDots.finish()
-  const orbitPlane=group(stage),plane=group(orbitPlane),dust=cloud(plane)
-  const fine=[],bold=[],outer=[]
-  for(const r of [.49,.53,.76,.98,1,1.02,1.19,1.23])arc(fine,r,0,0,tau,380)
-  for(let i=0;i<480;i++){
-    const a=tau*i/480,r=i%20===0?1.26:i%5===0?1.24:1.218
-    outer.push(cos(a)*1.206,0,sin(a)*1.206,cos(a)*r,0,sin(a)*r)
-    if(i%40===0)arc(bold,1.02,0,a,a+.12,15)
-  }
-  for(let i=0;i<5600;i++){
-    const a=rand()*tau,r=(i%2?.99:1.205)+(rand()-.5)**3*.24
-    dust.add(cos(a)*r,(rand()-.5)*.032,sin(a)*r,rand()<.36?teal:blue,rand()*1.7+.35,rand()*.65)
-  }
-  segments(plane,fine,'#51acff',.20);segments(plane,bold,teal,.68);segments(plane,outer,'#74c4ff',.4)
-  dust.finish()
-  // Fine, tilted ecliptics and illuminated sectors surround the central task.
-  const hoops=[]
-  for(let j=0;j<4;j++){
-    const g=group(core),lines=[],ticks=[]
-    arc(lines,1.12+j*.077,0,0,tau,256)
-    for(let i=0;i<6;i++)arc(ticks,1.14+j*.077,0,i*tau/6,i*tau/6+.19,18)
-    segments(g,lines,j%2?blue:teal,.42);segments(g,ticks,teal,.9)
-    g.rotation.set(.38+j*.34,.1,j*.85-.4)
-    hoops.push(g)
-  }
-  const ball=group(core),threads=cloud(ball,'SHELL'),glow=cloud(core,'HAZE')
-  glow.add(0,0,0,blue,560,.48);glow.add(0,0,0,teal,320,.27)
-  glow.add(0,0,0,'#2fbaff',145,.52);glow.finish()
-  // A spherical, rippling wave field. Several families of latitude strands
-  // form interference patterns as the globe rotates around its own axis.
-  for(let i=0;i<116;i++){
-    const v=(i+.5)/116,lat=(v-.5)*PI
-    for(let k=0;k<420;k++){
-      const a=tau*(k+rand()*.3)/420
-      const l=lat+cos(lat)*(.18*sin(a*3+lat*4)+.065*cos(7*a-lat*9))
-      const r=.986+rand()*.014,h=cos(l)*r
-      const bright=.4+.6*(.5+.5*cos(a*3+l*6))
-      threads.add(h*cos(a),sin(l)*r,h*sin(a),i%13===0?white:i%7<3?blue:teal,
-        .7+rand()*.98,bright*(.33+rand()*.59)*(.3+.7*cos(lat)))
-    }
-  }
-  for(let i=0;i<4100;i++){
-    const x=rand()*2-1,a=rand()*tau,r=1.02+rand()**3*.65
-    threads.add(cos(a)*Math.sqrt(1-x*x)*r,x*r,sin(a)*Math.sqrt(1-x*x)*r,rand()<.5?blue:teal,.7+rand()*1.9,rand()*.72)
-  }
-  threads.finish()
-  const woven=group(core)
-  const strands=[]
-  for(let strand=0;strand<12;strand++){
-    for(let i=0;i<220;i++){
-      for(let end=0;end<=1;end++){
-        const a=tau*(i+end)/220
-        const b=.36*sin(3*a+strand*.08)+.09*cos(7*a+.05*strand)
-        const r=1.008+strand*.005
-        strands.push(r*cos(a)*cos(b),r*sin(b),r*sin(a)*cos(b))
-      }
-    }
-  }
-  segments(woven,strands,'#3bcfff',.26)
-  const nucleus=group(core)
-  line(nucleus,new T.EdgesGeometry(new T.IcosahedronGeometry(.54,0)),teal,.68)
-  line(nucleus,new T.EdgesGeometry(new T.OctahedronGeometry(.36)),white,.9)
-  const orbs=agents.map((agent,index)=>{
-    const g=group(stage),shape=group(g),platform=group(g),dots=cloud(shape),halo=cloud(g,'HAZE')
-    const tint=agent.color
-    let mesh
-    switch(agent.kind){
-      case 'icosa':mesh=new T.IcosahedronGeometry(.48,1);break
-      case 'knot':mesh=new T.TorusKnotGeometry(.28,.088,60,6,2,3);break
-      case 'sun':mesh=new T.IcosahedronGeometry(.38,0);break
-      case 'prism':mesh=new T.OctahedronGeometry(.55,0);break
-      case 'layers':mesh=new T.BoxGeometry(.61,.61,.61,4,4,4);break
-    }
-    const wire=new T.WireframeGeometry(mesh)
-    line(shape,wire,tint,index===1?.30:index===4?.26:.86)
-    const coords=wire.attributes.position
-    for(let i=0;i<coords.count;i+=2){
-      const start=new T.Vector3().fromBufferAttribute(coords,i),end=new T.Vector3().fromBufferAttribute(coords,i+1)
-      if(index!==1 || i%14===0)dots.add(start.x,start.y,start.z,white,index===1?1.35:2.05,index===1?.52:.77)
-      for(let j=0;j<(index===1?1:7);j++){
-        const point=start.clone().lerp(end,rand()).multiplyScalar(.96+rand()*.06)
-        dots.add(point.x,point.y,point.z,tint,1.35,index===1?.2:.76)
-      }
-    }
-    if(index===2){
-      const rays=[]
-      for(let k=0;k<18;k++){
-        let a=k*tau/18
-        for(let l=0;l<4;l++){
-          const b=a+l*.016
-          rays.push(.14*cos(b),.14*sin(b),0,.51*cos(b),.51*sin(b),.12*sin(3*a))
-        }
-      }
-      segments(shape,rays,tint,.95)
-    }
-    if(index===4)line(shape,new T.EdgesGeometry(mesh),tint,1)
-    if(index===3 || index===0)line(shape,new T.EdgesGeometry(new T.OctahedronGeometry(.29)),tint,.94)
-    mesh.dispose();dots.finish()
-    halo.add(0,0,0,tint,164,.48);halo.add(0,0,0,tint,76,.53);halo.add(0,0,0,white,24,.9)
-    halo.add(0,-.52,0,tint,78,.4);halo.finish()
-    const base=[],tick=[]
-    for(const r of [.36,.44,.49,.61])arc(base,r,0,0,tau,92)
-    for(let j=0;j<36;j++)arc(tick,.55,0,j*tau/36,j*tau/36+.075,3)
-    for(let i=0;i<3;i++)arc(tick,.64,0,2.094*i,2.094*i+.6,16)
-    segments(platform,base,tint,.49);segments(platform,tick,tint,.96)
-    platform.position.y=-.52
-    const path=group(stage),rays=[],trace=cloud(path),packet=cloud(path,'HAZE')
-    for(let j=0;j<5;j++){
-      const bend=(j-2)*.036
-      for(let i=0;i<80;i++){
-        const x=i/80,y=(i+1)/80
-        rays.push(x,bend*sin(x*PI),0,y,bend*sin(y*PI),0)
-      }
-    }
-    segments(path,rays,tint,.29)
-    for(let i=0;i<92;i++)trace.add(rand(),(rand()-.5)*.012,0,tint,.9+rand()*1.55,rand()*.92)
-    trace.finish()
-    for(let j=0;j<3;j++){
-      packet.add(0,0,0,[white,tint,tint][j],[9,22,44][j],[1,.85,.39][j])
-    }
-    const pulse=packet.finish()
-    const materials=[]
-    for(const obj of [shape,platform,path])obj.traverse(child=>{
-      if(child.isLineSegments)materials.push([child.material,child.material.opacity])
-    })
-    return {g,shape,platform,path,pulse,materials}
+
+  const coreShellGroup = group(core)
+  const shellGeo = new T.IcosahedronGeometry(0.84, 1)
+  const coreFillMat = new T.MeshStandardMaterial({
+    color: themes.light.coreFill, roughness: 0.78, metalness: 0.04, flatShading: true,
+    transparent: true, opacity: 0.92, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1
   })
-  let compact
-  function resize(w,h) {
-    width=w;height=h
-    camera.left=-5*w/h;camera.right=-camera.left;camera.updateProjectionMatrix()
-    sky.scale.set(5*w/h,5,1)
-    compact=w<550;rx=5*w/h*(compact?.707:.78);ry=Math.min(3.21,rx*1.25)
-    radius=Math.min(1.63,rx*.35,ry*.485)
-    dpr=Math.min(window.devicePixelRatio,1.8,Math.sqrt(2400000/(w*h)))*quality
-    renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);pixels.value=dpr
-  }
-  function render(t,angle,progress,phase,selection,labels) {
-    time.value=t
-    const offset=.4
-    stage.position.y=offset;stage.scale.setScalar(zoom)
-    scale.value=height/700*radius/1.53*dpr*zoom
-    core.scale.setScalar(radius)
-    ball.rotation.set(.18+sin(t*.19)*.17,t*.14,.38)
-    woven.rotation.set(.61+.24*sin(t*.5),-t*.17,-.41)
-    nucleus.rotation.set(t*.23,t*.34,.4)
-    hoops.forEach((g,i)=>{g.rotation.y=t*(i%2?-.15:.11);g.rotation.z=i*.85-.4+.16*sin(t*.4+i)})
-    const z=Math.min(ry*tilt,(4.35-(height<640?1.26:1.04))/zoom)
-    plane.scale.set(rx,rx,rx);plane.rotation.set(Math.PI/2,angle,0)
-    orbitPlane.scale.y=z/rx
-    orbs.forEach(({g,shape,platform,path,pulse,materials},i)=>{
-      const a=angle+i*tau/5-PI/2
-      const x=cos(a)*rx,y=-sin(a)*z
-      const depth=sin(a)
-      const active=selection===i,dim=selection!==-1&&!active
-      for(const [mat,alpha] of materials)mat.opacity=alpha*(dim?.32:active?1.42:1)
-      pulse.visible=!dim
-      g.position.set(x,y,depth*rx)
-      const size=(.78+.07*depth)*(selection===i?1.18:1)*radius
-      g.scale.setScalar(size)
-      shape.rotation.set(.48+.24*sin(t*.51+i),i===2?.43*sin(t*.42):i===1?.7*sin(t*.5):t*.48+i,.24+t*.09)
-      platform.rotation.set(.35,t*.46+i,0)
-      path.rotation.z=Math.atan2(y,x)
-      const dist=Math.hypot(x,y)
-      path.position.set(x*radius*.84/dist,y*radius*.84/dist,0)
-      const len=dist-radius*.84-size*.14
-      path.scale.set(len,Math.min(3,len),1)
-      const f=(progress*4+i*.212)%1
-      pulse.position.x=phase===2?.5-.5*cos(f*tau):phase>=3?1-f:f
-      const inset=compact?62:Math.min(width*.16,108)
-      const px=width*(.5+x*zoom/(camera.right*2))
-      const dx=Math.max(inset-px,Math.min(0,width-inset-px))
-      const py=height*(.5-(y*zoom+offset)/10)
-      labels[i].style.transform='translate3d('+px.toFixed(2)+'px,'+py.toFixed(2)+'px,0)'
-      labels[i].style.setProperty('--shift',Math.round(height*size*zoom*.072)+'px')
-      labels[i].style.setProperty('--dx',Math.round(dx)+'px')
+  const coreMesh = new T.Mesh(shellGeo, coreFillMat)
+  const coreWire = line(coreShellGroup, new T.EdgesGeometry(shellGeo, 1), themes.light.coreEdge, 0.58)
+  coreShellGroup.add(coreMesh)
+
+  const nucleus = group(core)
+  const innerGeo = new T.OctahedronGeometry(0.42, 0)
+  const coreInnerMat = new T.MeshStandardMaterial({
+    color: themes.light.coreInner, roughness: 0.65, metalness: 0.08, flatShading: true
+  })
+  const innerMesh = new T.Mesh(innerGeo, coreInnerMat)
+  const innerEdge = line(nucleus, new T.EdgesGeometry(innerGeo), themes.light.coreEdge, 0.85)
+  nucleus.add(innerMesh)
+
+  // Five distinct solid matte geometric sculptures with crisp crease lines.
+  const hitMeshes = []
+  const orbs = agents.map((agent, index) => {
+    const g = group(stage), shape = group(g), platform = group(g)
+    const tint = agent.color
+    let geom
+    switch (agent.kind) {
+      case 'icosa': geom = new T.IcosahedronGeometry(0.46, 0); break
+      case 'knot': geom = new T.TorusKnotGeometry(0.27, 0.092, 64, 8, 2, 3); break
+      case 'sun': geom = new T.DodecahedronGeometry(0.42, 0); break
+      case 'prism': geom = new T.OctahedronGeometry(0.49, 0); break
+      case 'layers': geom = new T.BoxGeometry(0.54, 0.54, 0.54); break
+    }
+    const bodyMat = new T.MeshStandardMaterial({
+      color: tint, roughness: 0.66, metalness: 0.06, flatShading: true,
+      transparent: true, opacity: 0.96, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1
     })
-    renderer.render(scene,camera)
+    const body = new T.Mesh(geom, bodyMat)
+    body.userData.agentIndex = index
+    shape.add(body)
+
+    const crease = line(shape, new T.EdgesGeometry(geom, index === 1 ? 28 : 1), themes.light.edgeDark, 0.62)
+
+    // Distinct architectural detail per team for instant silhouette recognition.
+    let detailLine = null
+    if (index === 2) {
+      const rays = []
+      for (let k = 0; k < 12; k++) {
+        const a = k * tau / 12
+        rays.push(0.44 * cos(a), 0.44 * sin(a), 0, 0.62 * cos(a), 0.62 * sin(a), 0)
+      }
+      detailLine = segments(shape, rays, tint, 0.95)
+    } else if (index === 4) {
+      const stack = new T.BoxGeometry(0.68, 0.14, 0.68)
+      const stackLine = line(shape, new T.EdgesGeometry(stack), tint, 0.9)
+      stackLine.position.y = -0.34
+      detailLine = stackLine
+      stack.dispose()
+    } else if (index === 0 || index === 3) {
+      const ringCoords = []
+      arc(ringCoords, 0.60, 0, 0, tau, 64)
+      detailLine = segments(shape, ringCoords, tint, 0.85)
+      detailLine.rotation.x = index === 0 ? 0.6 : -0.6
+    }
+
+    // Invisible generous hit sphere for direct 3D pointer picking.
+    const hitGeo = new T.SphereGeometry(0.74, 12, 10)
+    const hitMesh = new T.Mesh(hitGeo, new T.MeshBasicMaterial({visible: false}))
+    hitMesh.userData.agentIndex = index
+    g.add(hitMesh)
+    hitMeshes.push(hitMesh)
+
+    // Crisp architectural pedestal ring underneath each sculpture.
+    const base = [], tick = []
+    arc(base, 0.42, 0, 0, tau, 72)
+    arc(base, 0.56, 0, 0, tau, 72)
+    for (let j = 0; j < 24; j++) {
+      const a = j * tau / 24
+      tick.push(cos(a) * 0.52, 0, sin(a) * 0.52, cos(a) * 0.60, 0, sin(a) * 0.60)
+    }
+    const pedBase = segments(platform, base, themes.light.pedestal, 0.6)
+    const pedTick = segments(platform, tick, tint, 0.92)
+    platform.position.y = -0.56
+
+    // Crisp multi-strand architectural connector + solid 3D geometric pulse bead.
+    const path = group(stage), rails = []
+    for (const bend of [-0.032, 0, 0.032]) {
+      for (let i = 0; i < 48; i++) {
+        const x0 = i / 48, x1 = (i + 1) / 48
+        rails.push(x0, bend * sin(x0 * PI), 0, x1, bend * sin(x1 * PI), 0)
+      }
+    }
+    const pathLine = segments(path, rails, tint, 0.52)
+
+    const pulseGroup = group(path)
+    const beadGeo = new T.OctahedronGeometry(0.055, 0)
+    const beadMat = new T.MeshStandardMaterial({color: tint, roughness: 0.45, metalness: 0.08, flatShading: true})
+    const bead = new T.Mesh(beadGeo, beadMat)
+    const beadRing = line(pulseGroup, new T.EdgesGeometry(beadGeo), themes.light.packetCore, 0.9)
+    pulseGroup.add(bead)
+
+    return {
+      g, shape, platform, path, pulse: pulseGroup,
+      bodyMat, crease, detailLine, pedBase, pedTick, pathLine, beadMat, beadRing,
+      scaleCur: 1
+    }
+  })
+
+  function setTheme(dark) {
+    isDark = !!dark
+    const pal = themes[isDark ? 'dark' : 'light']
+    hemi.color.set(pal.hemiSky)
+    hemi.groundColor.set(pal.hemiGround)
+    key.color.set(pal.keyLight)
+    fill.color.set(pal.fillLight)
+    planeFine.material.color.set(pal.ringFine)
+    planeBold.material.color.set(pal.ringBold)
+    planeOuter.material.color.set(pal.ringTick)
+    coreFillMat.color.set(pal.coreFill)
+    coreWire.material.color.set(pal.coreEdge)
+    coreInnerMat.color.set(pal.coreInner)
+    innerEdge.material.color.set(pal.coreEdge)
+    hoops.forEach(h => {
+      h.lA.material.color.set(h.alt ? pal.hoopB : pal.hoopA)
+      h.lB.material.color.set(pal.ringBold)
+    })
+    orbs.forEach((o, i) => {
+      const tint = isDark ? agents[i].darkColor : agents[i].color
+      o.bodyMat.color.set(tint)
+      o.crease.material.color.set(pal.edgeDark)
+      if (o.detailLine) o.detailLine.material.color.set(tint)
+      o.pedBase.material.color.set(pal.pedestal)
+      o.pedTick.material.color.set(tint)
+      o.pathLine.material.color.set(tint)
+      o.beadMat.color.set(tint)
+      o.beadRing.material.color.set(pal.packetCore)
+    })
   }
-  return {resize,render,adjustZoom(f){zoom=T.MathUtils.clamp(zoom*f,.83,1.095)},
-    reset(){zoom=1;tilt=1},tiltBy(d){tilt=T.MathUtils.clamp(tilt+d,.78,1.05)},
-    tune(){if(quality>.68&&dpr>1){quality*=.82;resize(width,height)}}}
+
+  const raycaster = new T.Raycaster()
+  const pointer = new T.Vector2()
+  function hitAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect()
+    if (!rect.width || !rect.height) return -1
+    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1
+    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1
+    raycaster.setFromCamera(pointer, camera)
+    const hits = raycaster.intersectObjects(hitMeshes, false)
+    return hits.length ? hits[0].object.userData.agentIndex : -1
+  }
+
+  let compact = false
+  function resize(w, h) {
+    width = Math.max(1, w); height = Math.max(1, h)
+    camera.left = -5 * width / height; camera.right = -camera.left
+    camera.updateProjectionMatrix()
+    compact = width < 550
+    rx = 5 * width / height * (compact ? 0.69 : 0.77)
+    ry = Math.min(3.15, rx * 1.22)
+    radius = Math.min(1.56, rx * 0.34, ry * 0.47)
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2600000 / (width * height))) * quality
+    renderer.setPixelRatio(dpr)
+    renderer.setSize(width, height, false)
+  }
+
+  function render(t, angle, progress, phase, selection, labels) {
+    const offset = 0.42
+    stage.position.y = offset
+    stage.scale.setScalar(zoom)
+    core.scale.setScalar(radius)
+    coreShellGroup.rotation.set(0.22 + sin(t * 0.21) * 0.14, t * 0.16, 0.32)
+    nucleus.rotation.set(-t * 0.25, t * 0.34, 0.4)
+    hoops.forEach((h, i) => {
+      h.g.rotation.y = t * (i % 2 ? -0.16 : 0.12)
+      h.g.rotation.z = i * 0.95 - 0.35 + 0.14 * sin(t * 0.42 + i)
+    })
+
+    const z = Math.min(ry * tilt, (4.28 - (height < 640 ? 1.30 : 1.08)) / zoom)
+    plane.scale.set(rx, rx, rx)
+    plane.rotation.set(Math.PI / 2, angle, 0)
+    orbitPlane.scale.y = z / rx
+
+    orbs.forEach((o, i) => {
+      const a = angle + i * tau / 5 - PI / 2
+      const x = cos(a) * rx, y = -sin(a) * z
+      const depth = sin(a)
+      const active = selection === i
+      const isHover = hovered === i
+      const dim = selection !== -1 && !active
+
+      const targetBoost = active ? 1.18 : isHover ? 1.10 : dim ? 0.90 : 1.0
+      o.scaleCur += (targetBoost - o.scaleCur) * 0.18
+
+      o.bodyMat.opacity = dim ? 0.26 : 0.97
+      o.crease.material.opacity = dim ? 0.16 : active || isHover ? 0.88 : 0.56
+      if (o.detailLine) o.detailLine.material.opacity = dim ? 0.18 : 0.95
+      o.pedBase.material.opacity = dim ? 0.16 : 0.58
+      o.pedTick.material.opacity = dim ? 0.18 : 0.94
+      o.pathLine.material.opacity = dim ? 0.12 : active || isHover ? 0.95 : 0.48
+      o.pulse.visible = !dim
+
+      o.g.position.set(x, y, depth * rx * 0.55)
+      const size = (0.78 + 0.07 * depth) * o.scaleCur * radius
+      o.g.scale.setScalar(size)
+      o.shape.rotation.set(
+        0.46 + 0.20 * sin(t * 0.5 + i),
+        i === 2 ? 0.42 * sin(t * 0.42) : t * 0.44 + i,
+        0.22 + t * 0.08
+      )
+      o.platform.rotation.set(0.35, t * 0.38 + i, 0)
+
+      o.path.rotation.z = Math.atan2(y, x)
+      const dist = Math.hypot(x, y)
+      const startR = radius * 0.88
+      o.path.position.set(x * startR / dist, y * startR / dist, 0)
+      const len = Math.max(0.05, dist - startR - size * 0.58)
+      o.path.scale.set(len, Math.min(2.6, len), 1)
+
+      const f = (progress * 3.5 + i * 0.212) % 1
+      o.pulse.position.x = phase === 2 ? 0.5 - 0.5 * cos(f * tau) : phase >= 3 ? 1 - f : f
+      const beadScale = (active || isHover ? 1.45 : 1.15) / Math.max(0.4, len)
+      o.pulse.scale.set(beadScale, beadScale * len / Math.min(2.6, len), beadScale * len)
+      o.pulse.rotation.set(t * 1.4 + i, t * 1.1, 0)
+
+      const inset = compact ? 64 : Math.min(width * 0.16, 114)
+      const px = width * (0.5 + x * zoom / (camera.right * 2))
+      const dx = Math.max(inset - px, Math.min(0, width - inset - px))
+      const py = height * (0.5 - (y * zoom + offset) / 10)
+      labels[i].style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0)'
+      labels[i].style.setProperty('--shift', Math.round(height * size * zoom * 0.072) + 'px')
+      labels[i].style.setProperty('--dx', Math.round(dx) + 'px')
+    })
+
+    renderer.render(scene, camera)
+  }
+
+  return {
+    resize, render, setTheme, hitAt,
+    setHovered(i) { hovered = i },
+    adjustZoom(f) { zoom = T.MathUtils.clamp(zoom * f, 0.83, 1.095) },
+    reset() { zoom = 1; tilt = 1 },
+    tiltBy(d) { tilt = T.MathUtils.clamp(tilt + d, 0.78, 1.05) },
+    tune() { if (quality > 0.68 && dpr > 1) { quality *= 0.82; resize(width, height) } }
+  }
 }

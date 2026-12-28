@@ -1,4 +1,6 @@
 import {build} from 'esbuild'
+import {agents} from './story.js'
+import {marks} from './worlds.js'
 import {readFileSync as read, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
@@ -9,28 +11,46 @@ const styles = path => text(path)
   .replace('@space',()=>font('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal'))
   .replace('@mono',()=>font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal'))
 // Recorded builds, without the fingerprints, and the studies the tree refers to.
+const pages = process.argv[2] === 'pages'
 const virtual = {
+  marks: () => Object.fromEntries([...new Set(Object.values(marks))].map(name=>[name,text('marks/'+name+'.svg')])),
   builds: () => Object.fromEntries(readdirSync('../lineage/snapshots').map(id=>[id,
     json(`../lineage/snapshots/${id}/order.json`).map(v=>{
       const {version,seen,released,method,functions}=json(`../lineage/snapshots/${id}/${v}.json`)
       return {version,seen,released,method,functions}
     })])),
-  reports: () => Object.fromEntries([...new Set(json('../lineage/tree.json').nodes.map(n=>n.study))]
-    .filter(f=>existsSync('../'+f)).map(f=>[f,text('../'+f)]))
+  reports: script => {
+    const files = script==='tree.js' ? json('../lineage/tree.json').nodes.map(n=>n.study)
+      : [...agents.map(a=>a.source+'.md'),'google-edge.md']
+    return Object.fromEntries([...new Set(files)].map(file=>{
+      if(!existsSync('../'+file))throw new Error('Missing study: '+file)
+      return [file,pages ? null : text('../'+file)]
+    }))
+  }
 }
 const data = {name:'data',setup(b){
   b.onResolve({filter:/^virtual:/},a=>({path:a.path.slice(8),namespace:'data'}))
-  b.onLoad({filter:/.*/,namespace:'data'},a=>({contents:JSON.stringify(virtual[a.path]()),loader:'json'}))
+  b.onLoad({filter:/.*/,namespace:'data'},a=>({contents:JSON.stringify(virtual[a.path](b.initialOptions.entryPoints[0])),loader:'json'}))
 }}
 const notices = names => names.map(p=>text('node_modules/'+p)).join('\n')
+const output = pages ? 'dist/pages' : 'dist'
+const orbit = pages ? 'index.html' : 'Agent Orbit.html'
+const story = pages ? 'walkthrough.html' : 'Walkthrough.html'
+const tree = pages ? 'family-tree.html' : 'Family Tree.html'
 async function page(html,script,css,name,licenses){
   const {outputFiles} = await build({absWorkingDir:process.cwd(),entryPoints:[script],bundle:true,format:'iife',
     target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline',plugins:[data]})
-  writeFileSync('dist/'+name,text(html).replace('/*STYLE*/',()=>styles(css))
+  writeFileSync(output+'/'+name,text(html)
+    .replace('{{title}}',name===orbit?'Agent Orbit':'Family tree of AI agents')
+    .replace('{{view}}',name===orbit?'solar':'tree')
+    .replace('{{story}}',encodeURIComponent(story))
+    .replace('{{tree}}',encodeURIComponent(tree))
+    .replace('{{orbit}}',encodeURIComponent(orbit))
+    .replace('/*STYLE*/',()=>styles(css)+(script==='tree.js'?text('solar.css'):''))
     .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
-    .replace('/*NOTICES*/',()=>notices(licenses)))
+    .replace('/*NOTICES*/',()=>notices(licenses)+(script==='tree.js'?'\n'+text('marks/LICENSE'):'')))
 }
-mkdirSync('dist',{recursive:true})
-if(process.argv[2]!=='tree')await page('index.html','app.js','style.css','Agent Orbit.html',
+mkdirSync(output,{recursive:true})
+if(process.argv[2]!=='tree')await page('index.html','app.js','style.css',story,
   ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE'])
-await page('tree.html','tree.js','tree.css','Family Tree.html',['@fontsource-variable/space-grotesk/LICENSE'])
+for(const name of [tree,orbit])await page('tree.html','tree.js','tree.css',name,['@fontsource-variable/space-grotesk/LICENSE'])

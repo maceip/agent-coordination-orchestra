@@ -1,6 +1,6 @@
 # How the family tree is built and kept current
 
-The [family tree](../viewer/dist/Family%20Tree.html) shows where each agent system came from. For ten installed products it also shows how the orchestration code changed from one build to the next, found by disassembling each build and comparing it with the one before.
+The [family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html) shows where each agent system came from. For ten installed products it also shows how the orchestration code changed from one build to the next, found by disassembling each build and comparing it with the one before.
 
 ## What is recorded so far
 
@@ -38,7 +38,7 @@ Only names, sizes and fingerprints are stored. No code is copied into this repos
 
 ## Updating
 
-`lineage/update.sh` checks all ten products. When a build is new it records it, rebuilds the page and commits the record. The built page is not tracked by git, so `node viewer/build.mjs` recreates it after a fresh clone. When nothing changed it writes nothing to the repository. The result of the last check is in `lineage/last-check.json`, which is not tracked.
+`lineage/update.sh` checks all ten products. When a build is new it records it, rebuilds the page and commits the record. Pushing the commit to `main` updates the live tree. To build an offline copy after a fresh clone, follow the [viewer build instructions](../viewer/README.md#development). When nothing changed it writes nothing to the repository. The result of the last check is in `lineage/last-check.json`, which is not tracked.
 
 A daily job named `com.agent-orchestration.lineage` runs the script at 09:00, or at the next wake. To stop it:
 

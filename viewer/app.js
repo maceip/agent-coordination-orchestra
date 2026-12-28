@@ -1,12 +1,8 @@
 import {createOrbit} from './orbit.js'
 import {phases,agents} from './story.js'
-import original from '../jet-ski-original.md'
-import abb from '../jet-ski-abb.md'
-import grok from '../grok-bot.md'
-import duet from '../claude-duet.md'
-import pplx from '../perplexity.md'
-import edge from '../google-edge.md'
-const reports=[original,grok,duet,pplx,abb,edge]
+import {showNote} from './notes.js'
+import reports from 'virtual:reports'
+
 const $=id=>document.getElementById(id)
 const paths={
   book:'M12 6Q6 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',compare:'M3 4h7v16H3z M14 4h7v16h-7z',
@@ -14,26 +10,70 @@ const paths={
   play:'M6 4v16l13-8Z',pause:'M6 5h4v14H6z M14 5h4v14h-4z',
   orbit:'M20 6q6 8-2 12C9 23 0 12 4 6q5-6 13-1M16 1l2 5h-5 M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0',
   reset:'M3 12a9 9 0 1 0 9-9 10 10 0 0 0-8 4M4 2v6h6',full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
-  close:'M5 5l14 14M19 5 5 19',back:'M20 12H4m7-7-7 7 7 7',drag:'M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3'
+  close:'M5 5l14 14M19 5 5 19',back:'M20 12H4m7-7-7 7 7 7',
+  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',
+  contrast:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 3v18a9 9 0 0 0 0-18Z',
+  drag:'M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3'
 }
 function icon(name){
-  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['pause','play'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+  const solid=['pause','play'].includes(name)
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(solid?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
 }
 document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let playing=!reduce,rotating=!reduce,position=0,clock=0,angle=0,rate=1,selected=-1,phase=-1,dirty=true
+const darkQuery=matchMedia('(prefers-color-scheme: dark)')
+let playing=!reduce,rotating=!reduce,position=0,clock=0,angle=0,rate=1,selected=-1,hovered=-1,phase=-1,dirty=true
 let orbit
 const canvas=document.querySelector('canvas'),area=$('space'),reader=$('reader')
 try{orbit=createOrbit(canvas)}catch(error){$('warning').hidden=false;console.error(error)}
+
+const isDark=()=>{
+  const forced=document.documentElement.dataset.theme
+  return forced?forced==='dark':darkQuery.matches
+}
+const tintOf=a=>isDark()?a.darkColor:a.color
+function syncTheme(){
+  const dark=isDark()
+  orbit?.setTheme(dark)
+  labels.forEach((l,i)=>l.style.setProperty('--tint',tintOf(agents[i])))
+  if(selected>=0)$('focus').style.setProperty('--tint',tintOf(agents[selected]))
+  $('theme').title=dark?'Switch to light paper theme':'Switch to dark slate theme'
+  $('theme').setAttribute('aria-label',$('theme').title)
+  dirty=true
+}
+$('theme').onclick=()=>{
+  document.documentElement.dataset.theme=isDark()?'light':'dark'
+  syncTheme()
+}
+darkQuery.addEventListener('change',syncTheme)
+
 const fmt=i=>String(i).padStart(2,'0')
+for(let i=0;i<5;i++){
+  const m=document.createElement('span')
+  m.style.left=(i*20)+'%'
+  $('marks').append(m)
+}
+
 const labels=agents.map((a,i)=>{
   const el=document.createElement('div')
-  el.className='node';el.style.setProperty('--tint',a.color)
+  el.className='node';el.style.setProperty('--tint',tintOf(a))
   el.innerHTML='<button class="hit" aria-hidden="true" tabindex="-1"></button><button class="label"><b>'+a.name+'</b><small></small></button>'
   el.onclick=()=>focus(i===selected?-1:i)
+  el.onpointerenter=()=>setHover(i)
+  el.onpointerleave=()=>setHover(-1)
   if(orbit)$('labels').append(el)
   return el
 })
+function setHover(i){
+  if(hovered===i)return
+  hovered=i
+  orbit?.setHovered(i)
+  labels.forEach((l,j)=>l.classList.toggle('hovered',j===i))
+  canvas.classList.toggle('over',i>=0)
+  dirty=true
+}
+
 const buttons=phases.map(([title,text],i)=>{
   const btn=document.createElement('button')
   btn.className='step';btn.setAttribute('aria-label',title)
@@ -41,16 +81,27 @@ const buttons=phases.map(([title,text],i)=>{
   btn.onclick=()=>jump(i)
   $('steps').append(btn);return btn
 })
+
 function focus(i){
   if(i>=0)expand(false)
   selected=i;dirty=true
-  labels.forEach((l,j)=>{l.classList.toggle('chosen',i===j);l.lastChild.setAttribute('aria-pressed',j===i)})
+  labels.forEach((l,j)=>{
+    l.classList.toggle('chosen',i===j)
+    l.classList.toggle('dim',i>=0&&i!==j)
+    l.lastChild.setAttribute('aria-pressed',j===i)
+  })
   $('story').hidden=i!==-1;$('focus').hidden=i===-1
   if(i<0)return
   const a=agents[i]
-  $('focus').style.setProperty('--tint',a.color)
-  $('focus').innerHTML='<button class="eyebrow" id="back">'+icon('back')+'All agents</button><h1>'+a.name+'</h1><div class="kicker">'+a.variant+'</div><h2></h2><p></p><p class="limit">'+a.limit+'</p><button id="evidence">View evidence '+icon('up')+'</button>'
+  $('focus').style.setProperty('--tint',tintOf(a))
+  $('focus').innerHTML=
+    '<div class="focusBar"><button class="eyebrow" id="back">'+icon('back')+'All teams</button>'+
+    '<div class="focusPager"><button id="prevTeam" title="Previous team" aria-label="Previous team">'+icon('left')+'</button>'+
+    '<button id="nextTeam" title="Next team" aria-label="Next team">'+icon('right')+'</button></div></div>'+
+    '<h1>'+a.name+'</h1><div class="kicker">'+a.variant+'</div><h2></h2><p></p><p class="limit">'+a.limit+'</p><button id="evidence">How we know '+icon('up')+'</button>'
   $('back').onclick=()=>focus(-1)
+  $('prevTeam').onclick=()=>focus((i+agents.length-1)%agents.length)
+  $('nextTeam').onclick=()=>focus((i+1)%agents.length)
   $('evidence').onclick=()=>notes(i)
   const track=document.createElement('div')
   track.className='track'
@@ -92,6 +143,7 @@ function play(state){
   $('play').setAttribute('aria-label',state?'Pause':'Play')
 }
 function rotate(state){rotating=state;$('rotate').setAttribute('aria-pressed',state)}
+syncTheme()
 play(playing);rotate(rotating);jump(0)
 $('play').onclick=()=>play(!playing)
 $('rotate').onclick=()=>rotate(!rotating)
@@ -103,12 +155,13 @@ $('reset').onclick=()=>{orbit?.reset();angle=0;dirty=true;focus(-1)}
 function expand(state){
   document.body.classList.toggle('expanded',state)
   $('full').setAttribute('aria-pressed',state)
-  $('full').title=state?'Restore panels':'Expand scene'
+  $('full').title=state?'Show the story':'Enlarge the diagram'
   $('full').setAttribute('aria-label',$('full').title)
 }
 $('full').onclick=()=>expand(!document.body.classList.contains('expanded'))
 expand(false)
 if(!orbit)for(const id of ['rotate','reset','hint'])$(id).hidden=true
+
 function modal(title,html){
   $('heading').textContent=title;$('article').innerHTML=html
   if(!reader.open)reader.showModal()
@@ -119,36 +172,72 @@ reader.onclick=e=>{
   const r=reader.getBoundingClientRect()
   if(e.target===reader&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))reader.close()
 }
-const context='These are alternative paths through five architectures for one real GG task. The animation illustrates documented mechanisms. No vendor runs or timings were recorded.'
-$('task').onclick=()=>modal('Reference task · GG b6077d5','<h3>Prevent false completion</h3><p>'+context+'</p><p>The earlier Go turn loop could return success when a model reached its step limit with no final answer. A member could then report unfinished work as done.</p><h3>What changed</h3><p>The patch requires a nonempty answer and returns ErrNoFinalAnswer on exhaustion. The member can retain a checkpoint and release the task.</p><h3>Regression tests</h3><p>TestTurnWithoutFinalAnswerFails checks empty output and repeated tool use. TestMemberRunnerRefusesUnfinishedTurn checks that the worker reports an error and leaves a checkpoint.</p><p>Source · jetski-priv, commit b6077d5. The original Google extraction is a separate baseline.</p>')
+const context='The bug came from a research version of Jet Ski. Imagine giving the same bug report to each team separately. These examples come from reading the code. The clock sets the pace of the story.'
+$('task').onclick=()=>modal('Why did the job close?',`
+  <h3>Two ways to end up with a blank reply</h3>
+  <p>In one case the model sent a blank reply. In the other it kept asking to use tools until it ran out of steps. The software treated both outcomes as success, so the helper could mark the job done without giving anyone an answer.</p>
+  <h3>What the fix checks</h3>
+  <p>The helper now needs a written answer to report success. If it runs out of steps, it reports an error and can leave a note about where it stopped.</p>
+  <h3>How to test it</h3>
+  <p>Try both failures again. In each case, check that the job stays open. Then have a second helper take over and check whether it can read the note. In a separate handoff test, the board saved the note but the new helper never saw it.</p>
+  <p>${context}</p>
+  <p><a href="https://github.com/maceip/agent-coordination-orchestra/blob/main/fault-tests.md" target="_blank" rel="noreferrer">Read the handoff test results</a></p>`)
 function compare(p){
-  modal('Compare agents','<p>'+context+'</p><div>'+phases.map(([title],i)=>'<button data-compare="'+i+'" class="'+(p===i?'active':'')+'">'+title+'</button>').join('')+'</div><p>'+phases[p][1]+'</p>'+agents.map(a=>'<div class="row"><b style="color:'+a.color+'">'+a.name+'</b><div><strong>'+a.phases[p][0]+'</strong>'+a.phases[p][1]+'</div></div>').join(''))
+  modal('Compare teams','<p>'+context+' Select any team below to inspect it in the diagram.</p><div class="tabs">'+
+    phases.map(([title],i)=>'<button data-compare="'+i+'" class="'+(p===i?'active':'')+'">'+title+'</button>').join('')+
+    '</div><p>'+phases[p][1]+'</p>'+
+    agents.map((a,i)=>'<button class="row" data-pick-team="'+i+'"><b style="color:'+tintOf(a)+'">'+a.name+'</b><div><strong>'+a.phases[p][0]+'</strong>'+a.phases[p][1]+'</div></button>').join(''))
   document.querySelectorAll('[data-compare]').forEach(el=>el.onclick=()=>{jump(+el.dataset.compare);compare(phase)})
+  document.querySelectorAll('[data-pick-team]').forEach(el=>el.onclick=()=>{reader.close();focus(+el.dataset.pickTeam)})
 }
 function notes(i){
-  modal('Research notes','<p>'+context+'</p><p>Lines connect the same task to each architecture independently. The two Google Edge apps are included as references for local inference and skills.</p><div>'+[...agents.map(a=>a.name),'Google Edge'].map((name,j)=>'<button data-source="'+j+'" class="'+(i===j?'active':'')+'">'+name+'</button>').join('')+'</div><pre></pre>')
-  $('article').querySelector('pre').textContent=reports[i].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^#+ /gm,'').replaceAll('**','').replaceAll('`','')
+  const sources=[...agents,{name:'Google Edge',source:'google-edge'}]
+  const file=sources[i].source+'.md'
+  modal('Notes and sources','<p>Choose a team to see what we learned from its code. Google Edge shows what a single agent can do on its own.</p><div class="tabs">'+
+    sources.map(({name},j)=>'<button data-source="'+j+'" class="'+(i===j?'active':'')+'">'+name+'</button>').join('')+
+    '</div><section class="note"></section>')
+  showNote($('article').querySelector('.note'),file,reports[file])
   document.querySelectorAll('[data-source]').forEach(el=>el.onclick=()=>notes(+el.dataset.source))
 }
 $('compare').onclick=()=>compare(phase)
 $('sources').onclick=()=>notes(Math.max(selected,0))
+
 document.addEventListener('keydown',e=>{
   if(reader.open||e.target.tagName==='INPUT')return
   if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play(!playing)}
-  if(e.key==='Escape'){expand(false);focus(-1)}
+  if(e.key==='Escape'||e.key==='0'){expand(false);focus(-1)}
   if(e.key==='ArrowRight')jump(phase+1)
   if(e.key==='ArrowLeft')jump(phase-1)
+  if(e.key>='1'&&e.key<='5')focus(+e.key-1)
+  if((e.key==='r'||e.key==='R')&&!e.metaKey&&!e.ctrlKey){orbit?.reset();angle=0;dirty=true;focus(-1)}
+  if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey)expand(!document.body.classList.contains('expanded'))
 })
-let drag
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+
+let drag,moved=false
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];moved=false}
 canvas.onpointermove=e=>{
-  if(!drag||!orbit)return
-  angle+=(e.clientX-drag[0])*.008
-  orbit.tiltBy((e.clientY-drag[1])*.003)
+  if(!orbit)return
+  if(!drag){
+    setHover(orbit.hitAt(e.clientX,e.clientY))
+    return
+  }
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1]
+  if(Math.hypot(dx,dy)>3)moved=true
+  angle+=dx*.008
+  orbit.tiltBy(dy*.003)
   drag=[e.clientX,e.clientY];dirty=true
 }
+canvas.onpointerup=e=>{
+  if(drag&&!moved&&orbit){
+    const hit=orbit.hitAt(e.clientX,e.clientY)
+    if(hit>=0)focus(hit===selected?-1:hit)
+  }
+  drag=null
+}
+canvas.onpointerleave=()=>{if(!drag)setHover(-1)}
 canvas.onlostpointercapture=()=>drag=null
 canvas.onwheel=e=>{e.preventDefault();orbit?.adjustZoom(Math.exp(-e.deltaY*.001));dirty=true}
+
 orbit?.resize(area.clientWidth,area.clientHeight)
 new ResizeObserver(()=>{orbit?.resize(area.clientWidth,area.clientHeight);dirty=true}).observe(area)
 let then=performance.now(),frames=0,slow=0,lastUI=0

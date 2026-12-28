@@ -1,43 +1,55 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agent Orbit — Orchestration explorer</title><style>/*STYLE*/</style></head>
+<title>Agent Orbit — How agents work together</title><style>/*STYLE*/</style></head>
 <body>
 <header>
-  <div class="brand"><svg viewBox="0 0 42 42" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-  <ellipse cx="21" cy="21" rx="19" ry="8" transform="rotate(-37 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="8" transform="rotate(37 21 21)"/><circle cx="21" cy="21" r="3" fill="currentColor"/><circle cx="34" cy="11" r="2" fill="currentColor"/></svg>Agent Orbit</div>
-  <span class="byline">Orchestration explorer</span>
-  <nav><a href="Family%20Tree.html">Family tree</a><button id="compare"><i data-icon="compare"></i>Compare<span> agents</span></button><button id="sources"><i data-icon="book"></i>Research<span> notes</span></button></nav>
+  <a class="brand" href="{{orbit}}"><svg viewBox="0 0 42 42" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+  <ellipse cx="21" cy="21" rx="18" ry="7.5" transform="rotate(-37 21 21)"/><ellipse cx="21" cy="21" rx="18" ry="7.5" transform="rotate(37 21 21)"/><circle cx="21" cy="21" r="3.2" fill="currentColor"/><circle cx="33.5" cy="11.5" r="2.2" fill="currentColor"/></svg>Agent Orbit</a>
+  <span class="byline">How agents work together</span>
+  <nav>
+    <a href="{{tree}}">Family tree</a>
+    <button id="compare"><i data-icon="compare"></i>Compare<span> teams</span></button>
+    <button id="sources"><i data-icon="book"></i>Notes<span> and sources</span></button>
+    <button id="theme" title="Switch color scheme" aria-label="Switch color scheme"><i data-icon="contrast"></i></button>
+  </nav>
 </header>
 <main>
  <aside>
   <section id="story">
-    <button class="eyebrow" id="task">Reference task <b>GG / b6077d5</b> <i data-icon="up"></i></button>
-    <h1>Prevent false <br>completion<span>.</span></h1>
-    <p class="lead">Keep a distributed coding task open when a model stops without a final answer.</p>
-    <div class="cap">Walkthrough <span id="counter"></span></div>
+    <button class="eyebrow" id="task">What went wrong? <i data-icon="up"></i></button>
+    <h1>Done, but no <br>answer<span>?</span></h1>
+    <p class="lead">A coding agent ran out of steps. Its team could mistake that for success. How would five different teams catch the bug?</p>
+    <div class="cap">Five steps <span id="counter"></span></div>
     <div id="steps"></div>
   </section>
   <section id="focus" hidden></section>
  </aside>
- <section id="space" aria-label="Five architecture walkthroughs for the same coding task">
-  <canvas aria-label="Rotating 3D diagram. Drag to orbit, scroll to zoom, or select an agent."></canvas>
+ <section id="space" aria-label="Five ways to investigate a blank reply">
+  <canvas aria-label="The bug is in the center. Choose a team to follow its work. Drag to rotate or scroll to zoom."></canvas>
   <div id="labels"></div>
-  <div id="warning" hidden>WebGL 2 is unavailable. Use Compare to read each architecture path.</div>
-  <div id="hint"><i data-icon="drag"></i> Drag to orbit <em></em> Select an agent to inspect</div>
+  <div id="warning" hidden>This browser can’t draw the 3D view. Choose Compare to follow all five teams.</div>
+  <div id="hint"><i data-icon="drag"></i> Drag to rotate <em></em> Click any shape or press 1–5 to inspect</div>
  </section>
 </main>
 <footer>
   <div class="controls">
-    <button id="prev" title="Previous phase" aria-label="Previous phase"><i data-icon="prev"></i></button>
+    <button id="prev" title="Previous step" aria-label="Previous step"><i data-icon="prev"></i></button>
     <button id="play" aria-label="Pause"></button>
-    <button id="next" title="Next phase" aria-label="Next phase"><i data-icon="next"></i></button>
+    <button id="next" title="Next step" aria-label="Next step"><i data-icon="next"></i></button>
   </div>
-  <div class="transport"><span id="elapsed"></span><input id="seek" type="range" min="0" max="60" step="0.05" value="0" aria-label="Walkthrough position"><span>01:00</span></div>
+  <div class="transport">
+    <span id="elapsed"></span>
+    <div class="rail">
+      <input id="seek" type="range" min="0" max="60" step="0.05" value="0" aria-label="The fix position">
+      <div class="marks" id="marks" aria-hidden="true"></div>
+    </div>
+    <span>01:00</span>
+  </div>
   <button id="speed" title="Playback speed" aria-label="Change playback speed">1×</button>
   <div class="tools">
     <button id="rotate" aria-pressed="true" title="Toggle automatic rotation"><i data-icon="orbit"></i>Auto-rotate<span></span></button>
-    <button id="reset" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
-    <button id="full" title="Expand scene" aria-label="Expand scene"><i data-icon="full"></i></button>
+    <button id="reset" title="Reset view (R)" aria-label="Reset view"><i data-icon="reset"></i></button>
+    <button id="full" title="Expand scene (F)" aria-label="Expand scene"><i data-icon="full"></i></button>
   </div>
 </footer>
 <dialog id="reader"><div class="modalHead"><span id="heading"></span><button aria-label="Close" id="close"><i data-icon="close"></i></button></div><div id="article"></div></dialog>

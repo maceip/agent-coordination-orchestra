@@ -1,3 +1,5 @@
+import {mountSolar} from './solar.js'
+import {showNote} from './notes.js'
 import tree from '../lineage/tree.json'
 import changes from '../lineage/changes.json'
 import builds from 'virtual:builds'
@@ -5,19 +7,52 @@ import reports from 'virtual:reports'
 
 const $=s=>document.querySelector(s)
 const make=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const svgEl=(tag,attrs={})=>{
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v)
+  return e
+}
 const W=216,H=58,GX=104,GY=74,LANE=14
 const byId=Object.fromEntries(tree.nodes.map(n=>[n.id,n]))
 const view=$('#tree'),canvas=$('#canvas'),panel=$('#panel'),buttons={},twigs={}
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
 const count=(n,one,many=one+'s')=>n.toLocaleString('en-US')+' '+(n===1?one:many)
 const historyOf=n=>n.target?builds[n.target]??[]:[]
-const line=(d,kind)=>{
-  const p=document.createElementNS('http://www.w3.org/2000/svg','path')
-  p.setAttribute('d',d);p.setAttribute('class',kind);return p
-}
+const line=(d,kind)=>svgEl('path',{d,class:kind})
 const folded=new Set()
-let chosen=null,only=null,place={},size=[0,0],shown=[],paths=[]
+let chosen=null,only=null,filterKind=null,hovered=null,place={},size=[0,0],shown=[],paths=[]
 let zoom=1,panX=0,panY=0
+
+const darkQuery=matchMedia('(prefers-color-scheme: dark)')
+const isDark=()=>{
+  const forced=document.documentElement.dataset.theme
+  return forced?forced==='dark':darkQuery.matches
+}
+function syncThemeButton(){
+  const dark=isDark()
+  $('#theme').title=dark?'Switch to light paper theme':'Switch to dark slate theme'
+  $('#theme').setAttribute('aria-label',$('#theme').title)
+}
+$('#theme').onclick=()=>{
+  document.documentElement.dataset.theme=isDark()?'light':'dark'
+  syncThemeButton()
+}
+darkQuery.addEventListener('change',syncThemeButton)
+syncThemeButton()
+
+// Build SVG arrowhead markers using <polygon> (not <path>, preserving path count).
+function markerDefs(){
+  const defs=svgEl('defs')
+  for(const kind of Object.keys(tree.relations)){
+    const m=svgEl('marker',{
+      id:'arr-'+kind,viewBox:'0 0 8 8',refX:'7',refY:'4',
+      markerWidth:'6',markerHeight:'6',orient:'auto',markerUnits:'strokeWidth'
+    })
+    m.append(svgEl('polygon',{points:'0,1 8,4 0,7',fill:`var(--${kind})`}))
+    defs.append(m)
+  }
+  return defs
+}
 
 canvas.style.cssText=`--w:${W}px;--h:${H}px`
 for(const n of [...tree.nodes].sort((a,b)=>a.col-b.col||a.row-b.row)){
@@ -26,6 +61,12 @@ for(const n of [...tree.nodes].sort((a,b)=>a.col-b.col||a.row-b.row)){
   if(note)b.append(make('span',{textContent:note}))
   b.dataset.id=n.id
   b.onclick=()=>pick(chosen===n.id?null:n.id)
+  b.ondblclick=e=>{
+    e.stopPropagation()
+    if(tree.links.some(l=>l.from===n.id||l.to===n.id)){chosen=n.id;show(n.id)}
+  }
+  b.onpointerenter=()=>{if(!chosen){hovered=n.id;mark()}}
+  b.onpointerleave=()=>{if(hovered===n.id){hovered=null;mark()}}
   b.onfocus=()=>{if(b.matches(':focus-visible'))bring(n.id)}
   buttons[n.id]=b;canvas.append(b)
   if(tree.links.some(l=>l.from===n.id)){
@@ -113,18 +154,34 @@ function draw(){
     if(t.hidden)continue
     t.style.left=place[id][0]+W-12+'px';t.style.top=place[id][1]+H/2-12+'px'
     t.setAttribute('aria-expanded',!folded.has(id))
-    t.setAttribute('aria-label',(folded.has(id)?'Show':'Hide')+' what '+byId[id].name+' leads to')
+    t.setAttribute('aria-label',(folded.has(id)?'Show':'Hide')+' branches from '+byId[id].name)
   }
   paths=connect(v.links)
-  canvas.firstElementChild.replaceChildren(...paths.map(p=>p[1]))
+  canvas.firstElementChild.replaceChildren(markerDefs(),...paths.map(p=>p[1]))
   $('#whole').hidden=!only
   mark()
 }
 function mark(){
   const f=chosen?family(chosen):{nodes:new Set,links:new Set}
+  const p=!chosen&&hovered?family(hovered):{nodes:new Set,links:new Set}
+  const matchingNodes=new Set()
+  if(filterKind){
+    for(const [l] of paths)if(l.kind===filterKind){matchingNodes.add(l.from);matchingNodes.add(l.to)}
+  }
   canvas.classList.toggle('picked',!!chosen)
-  for(const [id,b] of Object.entries(buttons)){b.classList.toggle('on',f.nodes.has(id));b.setAttribute('aria-pressed',id===chosen)}
-  for(const [l,p] of paths)p.classList.toggle('on',f.links.has(l))
+  canvas.classList.toggle('peeking',!chosen&&!!hovered)
+  canvas.classList.toggle('filtering',!chosen&&!hovered&&!!filterKind)
+  for(const [id,b] of Object.entries(buttons)){
+    b.classList.toggle('on',f.nodes.has(id))
+    b.classList.toggle('peek',p.nodes.has(id))
+    b.classList.toggle('match',matchingNodes.has(id))
+    b.setAttribute('aria-pressed',id===chosen)
+  }
+  for(const [l,el] of paths){
+    el.classList.toggle('on',f.links.has(l))
+    el.classList.toggle('peek',p.links.has(l))
+    el.classList.toggle('match',filterKind===l.kind)
+  }
 }
 
 // Pan and zoom.
@@ -133,6 +190,7 @@ const move=()=>{
   panX=Math.min(view.clientWidth-80,Math.max(80-size[0]*zoom,panX))
   panY=Math.min(view.clientHeight-80,Math.max(80-size[1]*zoom,panY))
   canvas.style.transform=`translate(${panX}px,${panY}px) scale(${zoom})`
+  $('#zoomPct').textContent=Math.round(zoom*100)+'%'
 }
 function scale(by,x=view.clientWidth/2,y=view.clientHeight/2){
   const next=Math.min(2,Math.max(.2,zoom*by))
@@ -154,6 +212,9 @@ view.addEventListener('wheel',e=>{
   if(e.ctrlKey||e.metaKey)scale(Math.exp(-e.deltaY*.01),e.clientX-box.left,e.clientY-box.top)
   else{panX-=e.deltaX;panY-=e.deltaY;move()}
 },{passive:false})
+view.addEventListener('dblclick',e=>{
+  if(!e.target.closest('.node,.twig,.float'))fit()
+})
 const fingers=new Map();let dragged=false
 view.addEventListener('pointerdown',e=>{
   if(!fingers.size)dragged=false
@@ -184,7 +245,7 @@ $('#whole').onclick=()=>show(null)
 function show(id){only=id;folded.clear();draw();fit(id?.2:.8);if(chosen){describe(byId[chosen]);bring(chosen)}}
 
 function pick(id,reach){
-  chosen=id
+  chosen=id;hovered=null
   if(id&&!shown.includes(id)){
     // Leave a family that lacks this system, and open any branch that hides it.
     if(only&&!family(only).nodes.has(id))only=null
@@ -194,11 +255,17 @@ function pick(id,reach){
   panel.scrollTop=0
 }
 const go=id=>make('button',{textContent:byId[id].name,onclick:()=>pick(id,true)})
+const sampleLine=kind=>{
+  const s=svgEl('svg',{'aria-hidden':'true',viewBox:'0 0 24 8'})
+  s.append(line('M0 4H24',kind))
+  return s
+}
 function relations(title,links,end){
   if(!links.length)return
   panel.append(make('h3',{textContent:title}),make('ul',{},...links.map(l=>{
-    const li=make('li',{},go(l[end]),make('div',{textContent:tree.relations[l.kind]+'. '+l.why}))
-    if(l.url)li.append(make('a',{href:l.url,target:'_blank',rel:'noreferrer',textContent:'Open source'}))
+    const btn=go(l[end])
+    const li=make('li',{},btn,' ',sampleLine(l.kind),make('div',{textContent:l.why}))
+    if(l.url)li.append(make('a',{href:l.url,target:'_blank',rel:'noreferrer',textContent:'View the source'}))
     return li
   })))
 }
@@ -211,65 +278,119 @@ function buildEntry(c,withName){
   const title=make('h4')
   if(withName)title.append(go(owner.id),' ')
   title.append(c.from+' to '+c.to)
-  box.append(title,make('p',{textContent:c.released?'Released '+day(c.released)+'.':'First seen here '+day(c.seen)+'.'}))
+  box.append(title,make('p',{textContent:c.released?'Released '+day(c.released)+'.':'First recorded on '+day(c.seen)+'.'}))
   const p=[]
-  if(c.same_functions_percent!=null)p.push(c.same_functions_percent+'% of its '+count(c.functions_after,'function')+' match the build before.')
+  if(c.same_functions_percent!=null){
+    p.push(c.same_functions_percent+'% of the '+count(c.functions_after,'function')+' in this version match the previous version.')
+  }
   if(c.problem)p.push(c.problem)
-  else if(c.same_functions_percent!=null&&!c.areas.length)p.push('These changes cannot be tied to a feature.')
+  else if(c.same_functions_percent!=null&&!c.areas.length)p.push('The comparison can’t tell which features changed.')
   if(p.length)box.append(make('p',{textContent:p.join(' ')}))
+  if(c.same_functions_percent!=null){
+    const bar=make('div',{className:'meter','aria-hidden':'true'},make('i',{style:`width:${Math.max(0,Math.min(100,c.same_functions_percent))}%`}))
+    box.append(bar)
+  }
   if(c.areas.length){
-    const t=make('table',{},make('tr',{},...['Source files or functions','New','Changed','Missing'].map(h=>make('th',{textContent:h}))))
+    const t=make('table',{},make('tr',{},...['Area of code','New','Changed','Missing'].map(h=>make('th',{textContent:h}))))
     for(const a of c.areas)t.append(make('tr',{},...[a.area,a.added.length,a.changed,a.removed.length].map(v=>make('td',{textContent:v}))))
     box.append(t)
     const added=c.areas.flatMap(a=>a.added),gone=c.areas.flatMap(a=>a.removed)
     if(added.length)box.append(list('Show '+count(added.length,'new name'),added))
-    if(gone.length)box.append(list('Show '+count(gone.length,'name')+' missing',gone))
+    if(gone.length)box.append(list('Show '+count(gone.length,'missing name'),gone))
   }
   return box
 }
 function describe(n){
   panel.replaceChildren(make('h2',{textContent:n.name}),make('p',{textContent:n.text}))
-  if(reports[n.study])panel.append(make('button',{className:'act',id:'study',textContent:'Read the study',onclick:()=>read(n.study)}))
+  if(n.study in reports)panel.append(make('button',{className:'act',id:'study',textContent:'How we know',onclick:()=>read(n)}))
   if(tree.links.some(l=>l.from===n.id||l.to===n.id)&&only!==n.id)
-    panel.append(make('button',{className:'act',id:'focus',textContent:'Show only its family',onclick:()=>show(n.id)}))
-  relations('Comes from',tree.links.filter(l=>l.to===n.id),'from')
-  relations('Leads to',tree.links.filter(l=>l.from===n.id),'to')
+    panel.append(make('button',{className:'act',id:'focus',textContent:'Show this branch',onclick:()=>show(n.id)}))
+  relations('What it draws on',tree.links.filter(l=>l.to===n.id),'from')
+  relations('Where it shows up',tree.links.filter(l=>l.from===n.id),'to')
   const h=historyOf(n)
   if(!h.length)return
-  panel.append(make('h3',{textContent:'Builds'}))
+  panel.append(make('h3',{textContent:'Version history'}))
   const own=changes.filter(c=>c.product===n.target).reverse()
   own.forEach(c=>panel.append(buildEntry(c)))
   const first=h[0]
-  const how=first.method==='script'?'It ships as readable JavaScript, so its script was compared and there was no machine code to disassemble.':count(first.functions,'function')+' disassembled.'
-  panel.append(make('div',{className:'build'},make('h4',{textContent:first.version}),make('p',{textContent:'First build on record. '+how+(own.length?'':' A comparison will appear here after the next update.')})))
+  const how=first.method==='script'?'We can compare the app’s JavaScript directly.':'We counted '+count(first.functions,'function')+' in this version.'
+  panel.append(make('div',{className:'build'},make('h4',{textContent:first.version}),make('p',{textContent:'First version on record. '+how+(own.length?'':' We need a second version to see what changed.')})))
 }
 function recent(){
-  panel.replaceChildren(make('h2',{textContent:'Recent changes'}),make('p',{textContent:'The latest change in each product, found by disassembling its newest build and comparing it with the one before. Choose a system in the tree to see its ancestors and full history.'}))
+  panel.replaceChildren(
+    make('h2',{textContent:'What do these agents share?'}),
+    make('p',{textContent:'Read from left to right. Hover to trace a branch, select a card to inspect it, or double-click a card to isolate its family.'}),
+    make('ul',{},...[
+      ['cursor',' and Windsurf share the same starting point, the Visual Studio Code editor.'],
+      ['chatgpt',' includes its own copy of Codex.'],
+      ['agentboard',' borrows an idea from a 1980 speech recognition system.']
+    ].map(([id,text])=>make('li',{},go(id),text))),
+    make('h3',{textContent:'What changed between versions?'}),
+    make('p',{textContent:'These counts track files and functions in the code. A missing name might mean someone renamed a file. Select a product for its full history.'})
+  )
   const when=c=>c.released??c.seen
   const latest=[...new Map(changes.map(c=>[c.product,c])).values()].sort((a,b)=>when(b).localeCompare(when(a)))
   latest.forEach(c=>panel.append(buildEntry(c,true)))
 }
 const reader=$('#reader')
-function read(file){
-  const text=reports[file]
-  reader.querySelector('h2').textContent=text.match(/^# (.+)/m)[1]
-  reader.querySelector('pre').textContent=text.replace(/^# .+\n+/,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^#+ /gm,'').replaceAll('**','').replaceAll('`','')
+function read(n){
+  reader.querySelector('h2').textContent=n.name
+  showNote(reader.querySelector('.note'),n.study,reports[n.study])
   reader.showModal();reader.scrollTop=0
 }
 $('#close').onclick=()=>reader.close()
+reader.onclick=e=>{
+  const r=reader.getBoundingClientRect()
+  if(e.target===reader&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))reader.close()
+}
 $('#recent').onclick=()=>pick(null)
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!reader.open){if(only)show(null);pick(null)}})
 
 const search=$('#search'),results=$('#results')
+function setFilter(kind){
+  filterKind=filterKind===kind?null:kind
+  const foot=$('#legend')
+  foot.classList.toggle('has-filter',!!filterKind)
+  for(const el of foot.querySelectorAll('span'))el.setAttribute('aria-pressed',el.dataset.kind===filterKind)
+  mark()
+}
+
+addEventListener('keydown',e=>{
+  if(reader.open)return
+  if(e.target===search)return
+  if(atlas.active){
+    if(e.key==='/'){e.preventDefault();search.focus()}
+    return
+  }
+  if(e.key==='Escape'){
+    if(filterKind)setFilter(null)
+    if(only)show(null)
+    pick(null)
+  }else if(e.key==='/'){
+    e.preventDefault();search.focus()
+  }else if(e.key==='+'||e.key==='='){
+    scale(1.25)
+  }else if(e.key==='-'){
+    scale(.8)
+  }else if(e.key==='0'){
+    fit()
+  }else if(chosen&&e.key==='ArrowRight'){
+    const next=tree.links.find(l=>l.from===chosen)
+    if(next){e.preventDefault();pick(next.to,true)}
+  }else if(chosen&&e.key==='ArrowLeft'){
+    const prev=tree.links.find(l=>l.to===chosen)
+    if(prev){e.preventDefault();pick(prev.from,true)}
+  }
+})
+
 let at=0
 function look(){
   const q=search.value.trim().toLowerCase()
   results.hidden=!q;at=0
   if(!q)return
-  const named=tree.nodes.filter(n=>n.name.toLowerCase().includes(q))
+  const named=tree.nodes.filter(n=>(n.name+' '+(n.alias??'')).toLowerCase().includes(q))
   const found=[...named,...tree.nodes.filter(n=>!named.includes(n)&&n.text.toLowerCase().includes(q))]
-  results.replaceChildren(...found.map(n=>make('button',{textContent:n.name,onclick:()=>{search.value='';look();pick(n.id,true)}})))
-  if(!found.length)results.append(make('p',{textContent:'No system found.'}))
+  results.replaceChildren(...found.map(n=>make('button',{textContent:n.name,onclick:()=>{search.value='';look();if(atlas.active)atlas.select(n.id);else pick(n.id,true)}})))
+  if(!found.length)results.append(make('p',{textContent:'No matches. Try a name like Codex.'}))
   results.firstElementChild.classList.add('at')
 }
 search.oninput=look
@@ -285,9 +406,21 @@ search.onkeydown=e=>{
   }
 }
 addEventListener('pointerdown',e=>{if(!e.target.closest('#find'))results.hidden=true})
+
 for(const [kind,label] of Object.entries(tree.relations)){
-  const s=document.createElementNS('http://www.w3.org/2000/svg','svg')
-  s.append(line('M0 4H38',kind));$('#legend').append(make('span',{},s,label))
+  const s=svgEl('svg')
+  s.append(line('M0 4H38',kind))
+  const item=make('span',{role:'button',tabIndex:0,title:'Filter by '+label.toLowerCase()},s,label)
+  item.dataset.kind=kind
+  item.setAttribute('aria-pressed','false')
+  item.onclick=()=>setFilter(kind)
+  item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setFilter(kind)}}
+  $('#legend').append(item)
 }
 draw();fit(.8);recent()
-addEventListener('resize',()=>fit(.8))
+const atlas=mountSolar({byId,targets:buttons,openTree(id){
+  only=null;folded.clear();setFilter(null);pick(null);draw()
+  fit(id ? .8 : .2)
+  if(id)pick(id,true)
+}})
+addEventListener('resize',()=>{if(!atlas.active){fit(.8);if(chosen)bring(chosen)}})

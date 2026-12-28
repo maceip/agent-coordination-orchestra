@@ -86,8 +86,11 @@ try{
       await page.click('#fit')
     }else assert.equal(await page.locator('#focus').count(),0)
     await page.click('#study')
-    const title=readFileSync('../'+n.study,'utf8').match(/^# (.+)/m)[1]
-    assert.equal(await page.textContent('#reader h2'),title)
+    assert.equal(await page.textContent('#reader h2'),n.name)
+    assert.equal(await page.locator('.note p').count(),3)
+    assert((await page.getAttribute('.note a','href')).endsWith('/'+n.study))
+    assert(await page.locator('.note pre').isHidden())
+    await page.click('.note summary')
     assert((await page.textContent('#reader pre')).length>800)
     await page.click('#close')
     if(!n.target)continue
@@ -144,13 +147,17 @@ try{
     assert(await page.locator('#results').isHidden())
     assert.equal(await page.inputValue('#search'),'')
   }
+  for(const n of tree.nodes.filter(n=>n.alias)){
+    await page.fill('#search',n.alias)
+    assert((await page.locator('#results button').allTextContents()).includes(n.name))
+  }
   await page.fill('#search','lease')
   const hits=await page.locator('#results button').allTextContents()
   assert(hits.length>2&&hits.every(h=>{const n=tree.nodes.find(x=>x.name===h);return (n.name+n.text).toLowerCase().includes('lease')}))
   await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowDown');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter')
   assert.equal(await page.textContent('#panel h2'),hits[1])
   await page.fill('#search','zzzz')
-  assert.equal(await page.textContent('#results'),'No system found.')
+  assert.equal(await page.textContent('#results'),'No matches. Try a name like Codex.')
   await page.keyboard.press('Enter');await page.keyboard.press('Escape')
   assert(await page.locator('#results').isHidden())
 
@@ -182,11 +189,11 @@ try{
   await page.click('#fit')
 
   await page.keyboard.press('Escape')
-  assert.equal(await page.textContent('#panel h2'),'Recent changes')
+  assert.equal(await page.textContent('#panel h2'),'What do these agents share?')
   await page.click('[data-id=codex]');await page.click('[data-id=codex]')
-  assert.equal(await page.textContent('#panel h2'),'Recent changes')
+  assert.equal(await page.textContent('#panel h2'),'What do these agents share?')
   await page.click('[data-id=codex]');await page.click('#recent')
-  assert.equal(await page.textContent('#panel h2'),'Recent changes')
+  assert.equal(await page.textContent('#panel h2'),'What do these agents share?')
   await page.locator('#panel .build button').first().click()
   assert.equal(await page.locator('.node[aria-pressed=true]').count(),1)
   for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[360,740]]){
@@ -211,10 +218,28 @@ try{
         const a=lum(getComputedStyle(e).color),b=lum(bg(e));return [e.textContent.slice(0,30),(Math.max(a,b)+.05)/(Math.min(a,b)+.05)]}).filter(x=>x[1]<4.5)
     }),[],colorScheme)
   }
-  await page.click('nav a')
+  await page.click('#mode')
   assert.match(await page.title(),/^Agent Orbit/)
-  await page.click('nav a')
+  await page.click('#mode')
   assert.match(await page.title(),/^Family tree/)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto(pathToFileURL('dist/Agent Orbit.html').href)
+  assert.equal(await page.textContent('#motion'),'Play orbits')
+  assert.equal(await page.locator('.planet:visible').count(),tree.nodes.length)
+  for(const n of tree.nodes){
+    await page.click('[data-world="'+n.id+'"]')
+    assert.equal(await page.textContent('#panel h2'),n.name)
+    assert(await inside(n.id),n.name+' missing after entering the tree')
+    await page.click('#mode')
+  }
+  await page.fill('#search','Goose')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.textContent('#panel h2'),'Goose')
+  await page.click('#mode')
+  await page.click('#walk')
+  await page.waitForSelector('#story')
+  await page.click('.brand')
+  await page.waitForSelector('.planet')
   assert.deepEqual(errors,[])
   console.log(`Family tree: ${tree.nodes.length} systems, ${tree.links.length} links and ${changes.length} build comparisons passed.`)
 }finally{await browser.close()}
