@@ -142,7 +142,7 @@ try{
 
   for(const n of tree.nodes){
     await page.fill('#search',n.name)
-    assert.equal(await page.locator('#results button').first().textContent(),tree.nodes.find(x=>x.name.toLowerCase().includes(n.name.toLowerCase())).name)
+    assert.equal(await page.locator('#results button').first().textContent(),n.name)
     await page.locator('#results button',{hasText:n.name}).first().click()
     assert(await page.locator('#results').isHidden())
     assert.equal(await page.inputValue('#search'),'')
@@ -219,12 +219,20 @@ try{
     }),[],colorScheme)
   }
   await page.click('#mode')
-  assert.match(await page.title(),/^Agent Orbit/)
+  assert.match(await page.title(),/^Agentic Orchestration/)
   await page.click('#mode')
   assert.match(await page.title(),/^Family tree/)
   await page.emulateMedia({reducedMotion:'reduce'})
-  await page.goto(pathToFileURL('dist/Agent Orbit.html').href)
-  assert.equal(await page.textContent('#motion'),'Play orbits')
+  await page.goto(pathToFileURL('dist/Systems.html').href)
+  assert.equal(await page.locator('#motion').count(),0)
+  await page.hover('[data-world=deepseek]')
+  assert.equal(await page.textContent('#identity strong'),name('deepseek'))
+  for(const alias of ['JetSki','jet ski','Jet-Ski']){
+    await page.fill('#search',alias)
+    await page.keyboard.press('Enter')
+    assert.equal(await page.textContent('#panel h2'),'Antigravity')
+    await page.click('#mode')
+  }
   assert.equal(await page.locator('.planet:visible').count(),tree.nodes.length)
   for(const n of tree.nodes){
     await page.click('[data-world="'+n.id+'"]')

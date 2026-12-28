@@ -5,11 +5,11 @@ export const notes = {
     'Who answers when several agents help?',
     'In one mode of Google’s Antigravity, a lead agent divides the work and writes the reply you see. Each helper has a name, a conversation and a place on a shared message board.',
     'Suppose a reviewer is waiting while another helper edits a file. The editor can mention the reviewer on the board. The system tracks what the reviewer has read, so it can wake the reviewer when there’s news.',
-    'That solves a communication problem. Deciding whether the edit fixed the bug still falls to the lead. The research version of Jet Ski adds a separate way to track who can close a job.'
+    'That solves a communication problem. Deciding whether the edit fixed the bug still falls to the lead. The GG research project adds a separate way to track who can close a job.'
   ],
   'jet-ski-abb.md': [
     'How a blank reply counted as success',
-    'A research project called GG rebuilt parts of Jet Ski and connected them to the Agent Bulletin Board. A helper claims a job on the board and checks in to keep it. If the helper disappears, another can take over.',
+    'A research project called GG rebuilt parts of Antigravity and connected them to the Agent Bulletin Board. A helper claims a job on the board and checks in to keep it. If the helper disappears, another can take over.',
     'The board could tell who owned a job, but it relied on that helper to say when the work was done. In an early version the helper could run out of steps and report success without a final answer.',
     'The fix requires an answer before the helper can report success. After an error the helper can record where it stopped and give up the job. A separate set of tests found a gap in that handoff. The next helper got the job but missed the note.'
   ],
@@ -21,7 +21,7 @@ export const notes = {
   ],
   'claude-duet.md': [
     'What does a linked Mac do?',
-    'Claude Duet can show a lead agent’s reply, messages from helpers and signs that code is running. It also has controls for pairing a Mac and asking permission to use it.',
+    'Claude can show a lead agent’s reply, messages from helpers and signs that code is running. It also has controls for pairing a Mac and asking permission to use it.',
     'A helper might need a file on that Mac. The Mac gives it a place to work. Seeing a second device in the conversation tells you little about how many helpers are involved.',
     'The study covered the Duet app on a Mac. It could identify the controls for using tools, but couldn’t tell which computer chooses the helpers or decides when they’ve finished.'
   ],

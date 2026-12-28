@@ -1,3 +1,4 @@
+import {agents} from './story.js'
 import {chromium} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
 import {strict as assert} from 'node:assert'
@@ -12,7 +13,17 @@ try {
   page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url())})
   page.setDefaultTimeout(4000)
-  await page.goto(pathToFileURL('dist/Walkthrough.html').href)
+  // Count actual indexed draws, independent of geometry declarations.
+  await page.addInitScript(()=>{
+    const api=WebGL2RenderingContext.prototype
+    const draw=api.drawElements
+    window.detailedMeshes=0
+    api.drawElements=function(mode,count,...rest){
+      if(mode===this.TRIANGLES&&count>=80000*3)window.detailedMeshes++
+      return draw.call(this,mode,count,...rest)
+    }
+  })
+  await page.goto(pathToFileURL('dist/Agent Orbit.html').href)
   await page.waitForSelector('.label')
   await page.evaluate(()=>document.fonts.ready)
   const metrics=await page.evaluate(async()=>{
@@ -28,21 +39,32 @@ try {
   })
   console.log(metrics)
   assert(!metrics.lost && !metrics.glError)
-  await page.click('#play')
-  assert.equal(await page.getAttribute('#play','aria-label'),'Play')
-  const before=await page.inputValue('#seek')
-  await page.waitForTimeout(100)
-  assert.equal(await page.inputValue('#seek'),before)
-  await page.click('#rotate')
-  assert.equal(await page.getAttribute('#rotate','aria-pressed'),'false')
-  await page.click('#speed')
-  assert.equal(await page.textContent('#speed'),'1.5×')
-  for(let i=0;i<5;i++){
+  const draws=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
+    window.detailedMeshes=0
+    requestAnimationFrame(()=>resolve(window.detailedMeshes))
+  })))
+  assert.equal(draws,8,'seven high-poly planets plus the sun per frame')
+  const moving=await page.locator('canvas').screenshot()
+  await page.waitForTimeout(300)
+  assert(!moving.equals(await page.locator('canvas').screenshot()),'universe should animate')
+  assert.equal(await page.title(),'Agentic Orchestration')
+  assert.equal((await page.textContent('header')).trim(),'Agentic Orchestration')
+  assert.equal(await page.locator('footer,nav,#task,#play,#reset,#full,#rotate,#seek,#story h1').count(),0)
+  assert.deepEqual(await page.locator('.label b').allTextContents(),
+    ['Antigravity','Grok Bot','Claude','Perplexity','Deep Seek Agent','StepCode','Muse'])
+  for(let i=0;i<agents.length;i++){
     await page.locator('.label').nth(i).click()
+    assert.equal(await page.textContent('#focus h1'),agents[i].name)
+    if(agents[i].dead){
+      assert.equal(await page.textContent('#focus .kicker'),'Dead planet')
+      assert.equal(await page.locator('#evidence,.track').count(),0)
+      await page.click('#back')
+      continue
+    }
     for(let j=0;j<5;j++){
       await page.locator('.track button').nth(j).click()
       assert((await page.textContent('#focus h2')).includes(await page.locator('.label small').nth(i).textContent()))
-      assert.equal(+await page.inputValue('#seek'),12*j)
+      assert.equal(await page.textContent('.track [aria-current=true]'),'0'+(j+1))
     }
     await page.click('#evidence')
     assert.equal(await page.locator('.note p').count(),3)
@@ -54,28 +76,13 @@ try {
     await page.keyboard.press('Escape')
     await page.click('#back')
   }
-  await page.click('#next')
+  await page.keyboard.press('ArrowRight')
   assert.equal(await page.textContent('#counter'),'01 / 05')
-  await page.click('#prev')
+  await page.keyboard.press('ArrowLeft')
   assert.equal(await page.textContent('#counter'),'05 / 05')
-  await page.click('#compare')
-  await page.locator('[data-compare]').nth(2).click()
-  assert.equal(await page.locator('.row').count(),5)
-  await page.click('#close')
-  await page.click('#sources')
-  await page.locator('[data-source]').last().click()
-  assert.match(await page.textContent('pre'),/Eloquent/)
-  await page.click('#close')
-  await page.click('#task')
-  assert.match(await page.textContent('#article'),/blank reply/)
-  assert.match(await page.getAttribute('#article a','href'),/fault-tests[.]md$/)
-  await page.click('#close')
-  await page.click('#reset')
-  await page.click('#full')
-  assert(await page.locator('header').isHidden())
-  assert.equal((await page.locator('canvas').boundingBox()).width,1440)
+  await page.keyboard.press('7')
+  assert.equal(await page.textContent('#focus h1'),'Muse')
   await page.keyboard.press('Escape')
-  assert(await page.locator('header').isVisible())
   for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[375,765]]){
     await page.setViewportSize({width,height})
     await page.waitForTimeout(90)
@@ -104,17 +111,25 @@ try {
       return [...issues]
     })
     await page.mouse.up()
-    await page.click('#reset')
     console.log(width,height,issues)
     assert.deepEqual(issues,[])
   }
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.reload()
   await page.waitForSelector('.label')
-  assert.equal(await page.getAttribute('#play','aria-label'),'Play')
-  assert.equal(await page.inputValue('#seek'),'0')
+  const idle=await page.locator('canvas').screenshot()
+  await page.waitForTimeout(140)
+  assert(idle.equals(await page.locator('canvas').screenshot()),'reduced motion should stop the scene')
   await page.locator('.label').nth(1).click()
   assert.equal(await page.textContent('#focus h1'),'Grok Bot')
+  await page.setViewportSize({width:375,height:765})
+  await page.locator('.label').nth(4).click()
+  assert.equal(await page.textContent('#focus h1'),'Deep Seek Agent')
+  assert(await page.locator('#evidence').isVisible())
+  await page.click('#nextTeam')
+  assert.equal(await page.textContent('#focus h1'),'StepCode')
+  await page.click('#nextTeam')
+  assert.equal(await page.textContent('#focus h1'),'Muse')
   assert.deepEqual(errors,[])
-  console.log('Offline rendering, controls, 25 agent phases and reduced motion passed.')
+  console.log('Offline rendering, controls, 30 agent phases, Muse and reduced motion passed.')
 } finally { await browser.close() }

@@ -1,9 +1,9 @@
 // Track membership is editorial. Only tree.json supplies relationships.
 const tracks = [
-  ['Coordination', 'contract linda hearsay agentboard abb agensh gg', '#147d76'],
-  ['Research & devices', 'godel adas stop dgm hyper ai-edge-gallery eloquent claude-duet', '#996222'],
-  ['Editors & apps', 'vscode cursor windsurf devin antigravity grok-bot chatgpt claude-app perplexity gemini-app', '#6954a0'],
-  ['Coding tools', 'codex claude-code deepseek geminicli qwen goose pi opencode minimax step-code grok-cli antigravity-cli', '#3762a0']
+  ['Coordination', 'contract linda hearsay agentboard abb agensh gg', '#68d7c3'],
+  ['Research & devices', 'godel adas stop dgm hyper ai-edge-gallery eloquent claude-duet', '#efb373'],
+  ['Editors & apps', 'vscode cursor windsurf devin antigravity grok-bot chatgpt claude-app perplexity gemini-app', '#bbb0ff'],
+  ['Coding tools', 'codex claude-code deepseek geminicli qwen goose pi opencode minimax step-code grok-cli antigravity-cli', '#80bcff']
 ]
 export const bands=tracks.map(([title,ids,color])=>({title,ids:ids.split(' '),color}))
 export const marks={
@@ -33,5 +33,5 @@ export function position({ring,angle},t,{rx,ry,step,cx,cy},offset=0){
   const a=angle+offset+t*.13/Math.pow(radius,1.5)
   const depth=Math.sin(a)
   return {x:cx+rx*radius/4.65*Math.cos(a),y:cy+step*radius*depth,
-    diameter:Math.min(76,step*.81)*(.95+.05*depth),depth}
+    diameter:Math.min(108,step*.91)*(.95+.05*depth),depth}
 }

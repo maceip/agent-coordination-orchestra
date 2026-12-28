@@ -1,14 +1,14 @@
 # How AI agents work together
 
-[Explore Agent Orbit](https://maceip.github.io/agent-coordination-orchestra/) · [Open the family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html)
+[Explore Agentic Orchestration](https://maceip.github.io/agent-coordination-orchestra/) · [Open the family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html)
 
-**Agent Orbit** maps 37 systems across four orbits. Choose a planet to see its family tree and the evidence behind each connection. The orbits group systems by topic.
+The [research index](https://maceip.github.io/agent-coordination-orchestra/systems.html) maps 37 systems across four orbits. Choose a planet to see its family tree and the evidence behind each connection. The orbits group systems by topic.
 
-## Five teams, one blank reply
+## Six agents, one blank reply
 
 A coding agent could mark a job done without writing an answer. In one case it had used up all its steps. In another it had simply returned a blank reply. Either way, the software told the rest of the team that the job was complete.
 
-The [walkthrough](https://maceip.github.io/agent-coordination-orchestra/walkthrough.html) follows that bug through five possible investigations. Pick a team to see who could find the problem, who could change the code and how the answer would get back to you. The bug came from [a research version of Jet Ski](jet-ski-abb.md). The other teams illustrate different ways of organizing the work. The animation’s clock sets the pace of the story.
+The [walkthrough](https://maceip.github.io/agent-coordination-orchestra/walkthrough.html) shows how six agents might investigate that bug. Pick a planet to see who could find the problem, who could change the code and how the answer would get back to you. Muse, the seventh planet, is inactive. The original bug came from [GG, a research project based on Antigravity](jet-ski-abb.md).
 
 **The family tree** shows which tools share code, which ones run inside others and where developers borrowed ideas. Try Cursor to see its ties to Visual Studio Code and Grok. Pick a card to read the evidence.
 
@@ -24,10 +24,10 @@ Across 27 runs, the board never accepted an outdated answer. The work itself hap
 
 | App or project | What happens when you ask for help? |
 |---|---|
-| [Jet Ski in Google Antigravity](jet-ski-original.md) | A lead agent can split the work, call helpers back by name and write one reply for the team. |
-| [Jet Ski research project](jet-ski-abb.md) | A helper takes a job for a limited time. If it stops checking in, another helper can take over. |
+| [Google Antigravity (JetSki)](jet-ski-original.md) | A lead agent can split the work, call helpers back by name and write one reply for the team. |
+| [GG research project](jet-ski-abb.md) | A helper takes a job for a limited time. If it stops checking in, another helper can take over. |
 | [Grok Bot](grok-bot.md) | The desktop app checks whether your request arrived. If the connection drops, it can recover the conversation. |
-| [Claude Duet](claude-duet.md) | The app shows messages from helpers and can ask permission to use a linked Mac. |
+| [Claude](claude-duet.md) | The app shows messages from helpers and can ask permission to use a linked Mac. |
 | [Perplexity](perplexity.md) | A helper can finish its work before the main agent gets the answer. The app keeps a record of each event. |
 | [Google AI Edge Gallery and Eloquent](google-edge.md) | One app lets a single agent use several skills. The other turns speech into text and can polish the transcript. |
 
@@ -36,7 +36,7 @@ Across 27 runs, the board never accepted an outdated answer. The work itself hap
 | Question | What the researchers or the code show |
 |---|---|
 | [How far back do these ideas go?](history.md) | By 1980, programs could share guesses on a board or bid for jobs. |
-| [How have Jet Ski and Codex changed?](version-timelines.md) | Jet Ski started with a message board. Codex started with one agent directing helpers and added a board later. |
+| [How have Antigravity and Codex changed?](version-timelines.md) | Antigravity started with a message board. Codex started with one agent directing helpers and added a board later. |
 | [Who owns a job after a service accepts it?](protocols.md) | Two common ways of tracking requests leave that decision to the software doing the work. |
 | [What do six other desktop apps share?](desktop-coding-agents.md) | Cursor reserves an event for one worker, MiniMax Code reserves a queued request and Claude reserves a folder. |
 | [What if a helper disappears?](open-runtimes.md) | In five systems, the study found no timer that automatically returns an abandoned job to the team. |
@@ -46,7 +46,7 @@ Across 27 runs, the board never accepted an outdated answer. The work itself hap
 
 ## Evidence and updates
 
-Most desktop studies examine files installed on a Mac. Those files can show what an app includes. They rarely tell us which features a particular account uses or how a remote service makes decisions. The [research log](LOG.md) identifies the versions, the tests and the differences between the original Jet Ski evidence and later research code.
+Most desktop studies examine files installed on a Mac. Those files can show what an app includes. They rarely tell us which features a particular account uses or how a remote service makes decisions. The [research log](LOG.md) identifies the versions, the tests and the differences between the original Antigravity evidence and later research code.
 
 The [family tree guide](lineage/README.md) explains how a daily check compares versions of ten products. The [viewer guide](viewer/README.md) covers controls, offline use and publishing. Each push to `main` rebuilds the site.
 

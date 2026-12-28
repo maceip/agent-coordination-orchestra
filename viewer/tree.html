@@ -4,24 +4,26 @@
 <body data-view="{{view}}">
 <header>
   <h1>Family tree</h1>
-  <div id="find"><input id="search" type="search" placeholder="Search by name or topic (press /)" aria-label="Search by name or topic" autocomplete="off"><div id="results" hidden></div></div>
+  <div id="find"><input id="search" type="search" placeholder="Search systems  /" aria-label="Search by name or topic" autocomplete="off"><div id="results" hidden></div></div>
   <nav>
-    <button id="mode">Agent Orbit</button>
+    <button id="mode">Back to planets</button>
     <button id="recent">Overview</button>
-    <button id="theme" title="Switch color scheme" aria-label="Switch color scheme"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 3v18a9 9 0 0 0 0-18Z"/></svg></button>
   </nav>
 </header>
 <main id="atlas" hidden>
+  <canvas id="space" aria-hidden="true"></canvas>
   <section id="map" aria-label="Solar system">
-    <div class="mapbar"><strong id="total"></strong><button id="motion"></button></div>
-    <div id="sky"><canvas id="star" aria-hidden="true"></canvas></div>
+    <div class="mapbar"><strong id="total"></strong></div>
+    <div id="sky"><canvas id="stars" aria-hidden="true"></canvas></div>
     <div class="mapbar"><span class="drag-tip">Drag to rotate</span><span id="caption"></span></div>
   </section>
   <aside id="catalog">
-    <h2>Explore the systems</h2>
-    <p>Each orbit groups related topics. Choose a planet or a name to see the evidence in the family tree.</p>
+    <button id="inspect">
+      <span id="portrait" aria-hidden="true"></span>
+      <span id="identity"><small></small><strong></strong></span>
+    </button>
     <div id="directory"></div>
-    <a id="walk" href="{{story}}">Five teams, one blank reply ↗</a>
+    <a id="walk" href="{{story}}">Explore the seven planets ↗</a>
   </aside>
 </main>
 <main id="lineage">

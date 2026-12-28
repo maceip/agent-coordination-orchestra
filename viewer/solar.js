@@ -1,16 +1,23 @@
 import {bands,worlds,marks,initials,layout,position} from './worlds.js'
-import {paint} from './surface.js'
+import {createSpace,sky} from './surface.js'
 import icons from 'virtual:marks'
 
 export function mountSolar({byId,openTree,targets}){
   const $=s=>document.querySelector(s)
-  const stage=$('#sky'),atlas=$('#atlas'),disc=$('#star'),directory=$('#directory')
+  const stage=$('#sky'),atlas=$('#atlas'),inspect=$('#inspect'),directory=$('#directory')
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-  let active=false,paused=reduce.matches,clock=0,last=0,frame,geometry,offset=0,drag,preview=null
+  let active=false,geometry,offset=0,drag,preview=null
   const planets=new Map(),entries=new Map(),rings=[]
+  let space,origin,selected=worlds.findIndex(w=>w.id==='antigravity')
   const select=id=>{if(active)transition(id)}
   function previewWorld(id){
     preview=id
+    if(id)selected=worlds.findIndex(w=>w.id===id)
+    const world=worlds[selected],node=byId[world.id]
+    inspect.querySelector('strong').textContent=node.name
+    inspect.querySelector('small').textContent=bands[world.ring].title+(world.id==='antigravity'?' · JetSki':'')
+    inspect.onclick=()=>select(world.id)
+    if(id&&space&&active&&geometry)space.render(selected,offset)
     for(const [key,p] of planets){
       p.classList.toggle('hot',id===key)
       entries.get(key).classList.toggle('hot',id===key)
@@ -24,8 +31,7 @@ export function mountSolar({byId,openTree,targets}){
     el.onblur=el.onpointerleave=()=>{if(preview===id)previewWorld(null)}
     el.onclick=()=>select(id)
   }
-  paint(disc,4,71)
-  for(const [i,band] of bands.entries()){
+  for(const band of bands){
     const ring=document.createElement('div')
     ring.className='ring'
     ring.style.setProperty('--track-color',band.color)
@@ -49,56 +55,50 @@ export function mountSolar({byId,openTree,targets}){
     planet.dataset.world=id
     planet.setAttribute('aria-label',n.name)
     planet.style.setProperty('--pigment',bands[worlds[index].ring].color)
-    const sphere=document.createElement('canvas')
-    sphere.setAttribute('aria-hidden','true')
-    paint(sphere,worlds[index].ring,index)
     const mark=document.createElement('b')
     mark.setAttribute('aria-hidden','true')
     if(marks[id])mark.innerHTML=icons[marks[id]]
     else mark.textContent=initials[id]
-    planet.append(sphere,mark)
+    planet.append(mark)
     wire(planet,id)
     planets.set(id,planet)
     stage.append(planet)
   })
   function update(){
-    for(const world of worlds){
-      const {x,y,diameter,depth}=position(world,clock,geometry,offset)
+    for(const [i,world] of worlds.entries()){
+      const {x,y,diameter}=position(world,0,geometry,offset)
+      space?.move(i,{x:x+origin.x,y:y+origin.y,diameter},offset)
       const p=planets.get(world.id)
       p.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+diameter/100+')'
-      p.style.zIndex=Math.round(12+10*depth)
     }
+    space?.render(selected,offset)
   }
   function resize(){
     if(!active)return
     geometry=layout(stage.clientWidth,stage.clientHeight)
-    const {rx,ry,step}=geometry
+    const {rx,step}=geometry
+    if(space===undefined){
+      space=createSpace($('#space'))
+      atlas.classList.toggle('fallback',!space)
+    }
+    const bounds=atlas.getBoundingClientRect()
+    function relative(el){
+      const {x,y,width,height}=el.getBoundingClientRect()
+      return {x:x-bounds.x,y:y-bounds.y,width,height}
+    }
+    origin=relative(stage)
+    space?.resize(bounds.width,bounds.height,origin.x,origin.y,geometry,relative($('#portrait')))
+    sky($('#stars'),geometry)
     rings.forEach((r,i)=>{
       r.style.width=2*rx*(i+1.65)/4.65+'px'
       r.style.height=2*step*(i+1.65)+'px'
     })
-    disc.style.width=geometry.star+'px'
-    disc.style.outlineOffset=Math.max(0,geometry.rim-1)+'px'
-    disc.style.height=disc.style.width
     update()
   }
-  new ResizeObserver(resize).observe(stage)
-  function tick(now){
-    if(!active||paused)return
-    if(!document.hidden&&!drag&&!preview){
-      clock+=Math.min(.06,(now-last)/1000)
-      update()
-    }
-    last=now
-    frame=requestAnimationFrame(tick)
-  }
-  function playback(){
-    cancelAnimationFrame(frame)
-    $('#motion').textContent=paused?'Play orbits':'Pause orbits'
-    if(active&&!paused){last=performance.now();frame=requestAnimationFrame(tick)}
-  }
-  $('#motion').onclick=()=>{paused=!paused;playback()}
-  reduce.addEventListener('change',()=>{paused=reduce.matches;playback()})
+  const observer=new ResizeObserver(resize)
+  observer.observe(stage)
+  observer.observe($('#portrait'))
+  $('#space').addEventListener('webglcontextrestored',resize)
   stage.onpointerdown=e=>{
     if(e.button||e.target.closest('button'))return
     drag={x:e.clientX,offset}
@@ -113,14 +113,23 @@ export function mountSolar({byId,openTree,targets}){
 
   function display(show){
     active=show
+    document.body.dataset.view=show?'solar':'tree'
     atlas.hidden=!show
     $('#lineage').hidden=$('#legend').hidden=$('#recent').hidden=show
-    $('#mode').textContent=show?'Family tree':'Agent Orbit'
-    $('h1').textContent=show?'Agent Orbit':'Family tree'
-    document.title=show?'Agent Orbit — '+worlds.length+' systems':'Family tree of AI agents'
+    const mode=$('#mode'),find=$('#find')
+    if(show){
+      $('.mapbar').append(mode)
+      $('#directory').before(find)
+    }else{
+      $('nav').prepend(mode)
+      $('nav').before(find)
+    }
+    $('nav').hidden=show
+    mode.textContent=show?'Family tree':'Back to planets'
+    $('h1').textContent=show?'Agentic Orchestration':'Family tree'
+    document.title=show?'Agentic Orchestration':'Family tree of AI agents'
     previewWorld(null)
     if(show)resize()
-    playback()
   }
   function transition(id){
     const boxes=new Map()

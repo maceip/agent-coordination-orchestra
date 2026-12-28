@@ -23,23 +23,6 @@ const folded=new Set()
 let chosen=null,only=null,filterKind=null,hovered=null,place={},size=[0,0],shown=[],paths=[]
 let zoom=1,panX=0,panY=0
 
-const darkQuery=matchMedia('(prefers-color-scheme: dark)')
-const isDark=()=>{
-  const forced=document.documentElement.dataset.theme
-  return forced?forced==='dark':darkQuery.matches
-}
-function syncThemeButton(){
-  const dark=isDark()
-  $('#theme').title=dark?'Switch to light paper theme':'Switch to dark slate theme'
-  $('#theme').setAttribute('aria-label',$('#theme').title)
-}
-$('#theme').onclick=()=>{
-  document.documentElement.dataset.theme=isDark()?'light':'dark'
-  syncThemeButton()
-}
-darkQuery.addEventListener('change',syncThemeButton)
-syncThemeButton()
-
 // Build SVG arrowhead markers using <polygon> (not <path>, preserving path count).
 function markerDefs(){
   const defs=svgEl('defs')
@@ -384,10 +367,11 @@ addEventListener('keydown',e=>{
 
 let at=0
 function look(){
-  const q=search.value.trim().toLowerCase()
+  const q=search.value.trim().toLowerCase().replace(/^jet[ -]+ski$/, 'jetski')
   results.hidden=!q;at=0
   if(!q)return
   const named=tree.nodes.filter(n=>(n.name+' '+(n.alias??'')).toLowerCase().includes(q))
+  named.sort((a,b)=>Number(b.name.toLowerCase()===q)-Number(a.name.toLowerCase()===q))
   const found=[...named,...tree.nodes.filter(n=>!named.includes(n)&&n.text.toLowerCase().includes(q))]
   results.replaceChildren(...found.map(n=>make('button',{textContent:n.name,onclick:()=>{search.value='';look();if(atlas.active)atlas.select(n.id);else pick(n.id,true)}})))
   if(!found.length)results.append(make('p',{textContent:'No matches. Try a name like Codex.'}))
@@ -398,7 +382,7 @@ search.onkeydown=e=>{
   const all=[...results.querySelectorAll('button')]
   if(e.key==='Escape'){e.stopPropagation();search.value='';look()}
   if(results.hidden||!all.length)return
-  if(e.key==='Enter')all[at].click()
+  if(e.key==='Enter'){e.preventDefault();all[at].click()}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
     e.preventDefault();all[at].classList.remove('at')
     at=(at+(e.key==='ArrowDown'?1:all.length-1))%all.length

@@ -1,7 +1,7 @@
 import {build} from 'esbuild'
 import {agents} from './story.js'
 import {marks} from './worlds.js'
-import {readFileSync as read, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs'
+import {copyFileSync,readFileSync as read, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const text = path => read(path,'utf8')
@@ -21,7 +21,7 @@ const virtual = {
     })])),
   reports: script => {
     const files = script==='tree.js' ? json('../lineage/tree.json').nodes.map(n=>n.study)
-      : [...agents.map(a=>a.source+'.md'),'google-edge.md']
+      : [...agents.filter(a=>a.source).map(a=>a.source+'.md'),'google-edge.md']
     return Object.fromEntries([...new Set(files)].map(file=>{
       if(!existsSync('../'+file))throw new Error('Missing study: '+file)
       return [file,pages ? null : text('../'+file)]
@@ -34,14 +34,15 @@ const data = {name:'data',setup(b){
 }}
 const notices = names => names.map(p=>text('node_modules/'+p)).join('\n')
 const output = pages ? 'dist/pages' : 'dist'
-const orbit = pages ? 'index.html' : 'Agent Orbit.html'
+const orbit = pages ? 'systems.html' : 'Systems.html'
+const home = pages ? 'index.html' : 'Agentic Orchestration.html'
 const story = pages ? 'walkthrough.html' : 'Walkthrough.html'
 const tree = pages ? 'family-tree.html' : 'Family Tree.html'
 async function page(html,script,css,name,licenses){
   const {outputFiles} = await build({absWorkingDir:process.cwd(),entryPoints:[script],bundle:true,format:'iife',
     target:'es2022',minify:true,write:false,loader:{'.md':'text'},legalComments:'inline',plugins:[data]})
   writeFileSync(output+'/'+name,text(html)
-    .replace('{{title}}',name===orbit?'Agent Orbit':'Family tree of AI agents')
+    .replace('{{title}}',name===orbit?'Agentic Orchestration':'Family tree of AI agents')
     .replace('{{view}}',name===orbit?'solar':'tree')
     .replace('{{story}}',encodeURIComponent(story))
     .replace('{{tree}}',encodeURIComponent(tree))
@@ -51,6 +52,11 @@ async function page(html,script,css,name,licenses){
     .replace('/*NOTICES*/',()=>notices(licenses)+(script==='tree.js'?'\n'+text('marks/LICENSE'):'')))
 }
 mkdirSync(output,{recursive:true})
-if(process.argv[2]!=='tree')await page('index.html','app.js','style.css',story,
+if(process.argv[2]!=='tree'){
+  await page('index.html','app.js','style.css',home,
   ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE'])
-for(const name of [tree,orbit])await page('tree.html','tree.js','tree.css',name,['@fontsource-variable/space-grotesk/LICENSE'])
+  copyFileSync(output+'/'+home,output+'/'+story)
+  // Keep the original standalone file usable from existing bookmarks.
+  if(!pages)copyFileSync(output+'/'+home,output+'/Agent Orbit.html')
+}
+for(const name of [tree,orbit])await page('tree.html','tree.js','tree.css',name,['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE'])
