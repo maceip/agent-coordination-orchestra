@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm directory · Agentic Orchestration</title><style>/*STYLE*/</style></head>
+<body data-tree="{{tree}}">
+<header><a href="{{home}}">← Agentic Orchestration</a><a href="{{orbit}}">Research index ↗</a></header>
+<main>
+  <div class="date">Field survey · 28 December 2026</div>
+  <h1>Which agents work together?</h1>
+  <p id="summary"></p>
+  <details><summary>How to read the evidence</summary>
+    <p>Each row covers one named implementation or product surface. A shared feature across interfaces counts once. Distinct modes or experiments under the same brand can have separate rows. Add-ons and SDKs have their own categories.</p>
+    <p>The strict filter requires peer communication or workers coordinating through a common board. A lead can still be present. The broader filter includes managed teams and independent parallel agents working toward one goal. Side-by-side sessions, sequential handoffs and unconfirmed modes stay outside both counts.</p>
+    <p>Evidence comes from product documentation, project code, maintainer reports and previous local studies. A listed feature may require a particular version, plan or setting. The survey did not run each product or verify recovery after a crash. It covers the 37 entries in the original research index plus additional candidates found in public material. Coverage remains open.</p>
+    <dl id="key"></dl>
+  </details>
+  <section aria-label="Filter the directory">
+    <label>Find a system<input type="search" id="query" placeholder="Name, host or capability" autocomplete="off"></label>
+    <label>Coordination<select id="pattern">
+      <option value="shared">Peers or shared board</option>
+      <option value="included">All multi-agent modes</option>
+      <option value="all">All reviewed entries</option>
+    </select></label>
+    <label>Type<select id="layer"><option value="all">All types</option></select></label>
+  </section>
+  <div class="actions"><strong id="count" role="status"></strong><button id="clear">Reset</button><button id="export">Export CSV ↓</button></div>
+  <table><thead><tr><th>System and mode</th><th>Coordination</th><th>What the evidence shows</th><th>Source</th></tr></thead><tbody></tbody></table>
+  <p id="empty" hidden>No matches. Clear the search or widen the filters.</p>
+</main>
+<script>/*APP*/</script>
+<script type="text/plain" id="licenses">/*NOTICES*/</script>
+</body></html>

@@ -10,6 +10,21 @@ The [research index](https://maceip.github.io/agent-coordination-orchestra/syste
 
 **The family tree** shows which tools share code, which ones run inside others and where developers borrowed ideas. Try Cursor to see its ties to Visual Studio Code and Grok. Pick a card to read the evidence.
 
+## Which agents can coordinate with one another?
+
+Open **Browse the swarm directory** below the six profiles. The [directory data](viewer/swarm-catalog.js) covers all 37 systems in the research index and 67 additional entries reviewed on December 28, 2026. A row describes a particular product, extension, orchestrator, framework or experiment. One brand can appear in several roles.
+
+| Evidence | Entries | Example |
+|---|---:|---|
+| Agents exchange findings through messages or a common channel | 23 | [Qoder CLI](https://docs.qoder.com/cli/agent-teams) can wake an idle teammate with a message. |
+| Workers coordinate through a shared task board or claims | 6 | [Hermes](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/kanban.md) records handoffs in a database. |
+| A lead assigns or follows up on work | 18 | [Autohand](https://github.com/autohandai/code-cli/blob/main/docs/teams.md) routes all messages through the lead. |
+| Parallel work under one request | 29 | [Amp](https://ampcode.com/docs/models-and-subagents) isolates workers from one another. |
+| Related mechanisms outside the count | 20 | [OpenAI Swarm](https://github.com/openai/swarm) transfers control between agents. |
+| Evidence still missing for that specific mode or build | 8 | The [Grok Bot client](grok-bot.md) shows activity but leaves server scheduling unclear. |
+
+The default view includes the first two rows. A lead can participate in either. For a leaderless example, see [Agensh](leaderless-swarms.md). The survey compares documented behavior, including optional and experimental modes. The [fault tests](fault-tests.md) cover only GG with ABB. The wider list has no common benchmark.
+
 ## When two helpers do the same job
 
 In [one experiment](fault-tests.md), a helper added a line to a file and then froze. A second helper took over and added the line again. When the first helper came back, the task board refused its late answer. The file still had two lines.

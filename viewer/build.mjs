@@ -1,5 +1,6 @@
 import {build} from 'esbuild'
 import {agents} from './story.js'
+import {catalog,csv} from './swarm-catalog.js'
 import {marks} from './worlds.js'
 import {copyFileSync,readFileSync as read, writeFileSync, mkdirSync, readdirSync, existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -46,6 +47,7 @@ async function page(html,script,css,name,licenses){
     .replace('{{title}}',name===orbit?'Agentic Orchestration':'Family tree of AI agents')
     .replace('{{view}}',name===orbit?'solar':'tree')
     .replace('{{story}}',encodeURIComponent(story))
+    .replace('{{home}}',encodeURIComponent(home))
     .replace('{{tree}}',encodeURIComponent(tree))
     .replace('{{orbit}}',encodeURIComponent(orbit))
     .replace('/*STYLE*/',()=>styles(css))
@@ -53,6 +55,8 @@ async function page(html,script,css,name,licenses){
     .replace('/*NOTICES*/',()=>notices(licenses)+'\n'+text('marks/LICENSE')))
 }
 mkdirSync(output,{recursive:true})
+writeFileSync(output+'/swarms.csv',csv(catalog))
+await page('swarms.html','swarms.js','swarms.css','swarms.html',['@fontsource-variable/space-grotesk/LICENSE'])
 if(process.argv[2]!=='tree'){
   await page('index.html','app.js','style.css',home,
   ['three/LICENSE','@fontsource-variable/space-grotesk/LICENSE','@fontsource/ibm-plex-mono/LICENSE'])
