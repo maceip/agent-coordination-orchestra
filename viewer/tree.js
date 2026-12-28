@@ -408,3 +408,10 @@ const atlas=mountSolar({byId,targets:buttons,openTree(id){
   if(id)pick(id,true)
 }})
 addEventListener('resize',()=>{if(!atlas.active){fit(.8);if(chosen)bring(chosen)}})
+
+// Research links open the cited node with its neighbours in context.
+const entry=location.hash.slice(1)
+if(!atlas.active&&Object.hasOwn(byId,entry)){
+  pick(entry,true)
+  if(tree.links.some(l=>l.from===entry||l.to===entry))show(entry)
+}

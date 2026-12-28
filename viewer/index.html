@@ -2,26 +2,25 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agentic Orchestration</title><style>/*STYLE*/</style></head>
 <body>
-<header>
-  <a class="brand" href="{{orbit}}">Agentic Orchestration</a>
-</header>
+<header><a class="brand" href="{{orbit}}">Agentic Orchestration</a></header>
 <main>
  <aside>
-  <section id="story">
-    <p class="lead">A coding agent ran out of steps. Its team could mistake that for success. How would six agents catch the bug?</p>
-    <div class="cap">Five steps <span id="counter"></span></div>
-    <div id="steps"></div>
+  <section id="comparison">
+    <h1 id="question"></h1>
+    <div id="topics" role="group" aria-label="Compare agents by"></div>
+    <div id="profiles"></div>
+    <a class="tree" href="{{tree}}">Explore the family tree <span>↗</span></a>
   </section>
   <section id="focus" hidden></section>
  </aside>
- <section id="space" aria-label="Six ways to investigate a blank reply">
-  <canvas aria-label="Six agents and the dead planet Muse orbit the sun. Choose a planet to inspect it. Drag to rotate or scroll to zoom."></canvas>
+ <section id="space" aria-label="Agent solar system">
+  <canvas aria-label="Seven planets on separate orbits. Drag to rotate or scroll to speed up."></canvas>
   <div id="labels"></div>
-  <div id="warning" hidden>This browser can’t draw the 3D view. Choose a team to follow its investigation.</div>
-  <div id="hint"><i data-icon="drag"></i> Drag to rotate <em></em> Click any planet or press 1–7 to inspect</div>
+  <div id="warning" hidden>WebGL 2 is unavailable. Select a tool in the comparison to read the research.</div>
+  <div id="hint">Drag to rotate <em></em> Scroll to speed up <em></em> Select a planet</div>
  </section>
 </main>
-<dialog id="reader"><div class="modalHead"><span id="heading"></span><button aria-label="Close" id="close"><i data-icon="close"></i></button></div><div id="article"></div></dialog>
+<dialog id="reader" aria-labelledby="heading"><div class="modalHead"><span id="heading"></span><button aria-label="Close" id="close">×</button></div><div id="article" class="note"></div></dialog>
 <script>/*APP*/</script>
 <script type="text/plain" id="licenses">/*NOTICES*/</script>
 </body></html>

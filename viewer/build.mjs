@@ -7,7 +7,8 @@ process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const text = path => read(path,'utf8')
 const json = path => JSON.parse(text(path))
 const font = name => read('node_modules/'+name+'.woff2').toString('base64')
-const styles = path => text(path)
+const styles = path => (text(path)+(path==='tree.css'?text('solar.css'):''))
+  .replace('@title',()=>read('title.woff2').toString('base64'))
   .replace('@space',()=>font('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal'))
   .replace('@mono',()=>font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal'))
 // Recorded builds, without the fingerprints, and the studies the tree refers to.
@@ -21,7 +22,7 @@ const virtual = {
     })])),
   reports: script => {
     const files = script==='tree.js' ? json('../lineage/tree.json').nodes.map(n=>n.study)
-      : [...agents.filter(a=>a.source).map(a=>a.source+'.md'),'google-edge.md']
+      : agents.filter(a=>a.study).map(a=>a.study)
     return Object.fromEntries([...new Set(files)].map(file=>{
       if(!existsSync('../'+file))throw new Error('Missing study: '+file)
       return [file,pages ? null : text('../'+file)]
@@ -47,9 +48,9 @@ async function page(html,script,css,name,licenses){
     .replace('{{story}}',encodeURIComponent(story))
     .replace('{{tree}}',encodeURIComponent(tree))
     .replace('{{orbit}}',encodeURIComponent(orbit))
-    .replace('/*STYLE*/',()=>styles(css)+(script==='tree.js'?text('solar.css'):''))
+    .replace('/*STYLE*/',()=>styles(css))
     .replace('/*APP*/',()=>outputFiles[0].text.replaceAll('</script','<\\/script'))
-    .replace('/*NOTICES*/',()=>notices(licenses)+(script==='tree.js'?'\n'+text('marks/LICENSE'):'')))
+    .replace('/*NOTICES*/',()=>notices(licenses)+'\n'+text('marks/LICENSE')))
 }
 mkdirSync(output,{recursive:true})
 if(process.argv[2]!=='tree'){

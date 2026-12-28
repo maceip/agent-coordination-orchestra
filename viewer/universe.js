@@ -43,23 +43,6 @@ const clouds=`
     gl_FragColor=vec4(pow(rgb,vec3(.69)),1.);
   }`
 
-const horizon=`
-  uniform float t;
-  void main(){
-    vec2 p=(uv0-.5)*2.;
-    float r=length(p);
-    float d=length(p*vec2(1.,6.8));
-    float arc=length(vec2(p.x,p.y-.065));
-    float hot=exp(-45.*abs(arc-.285))*smoothstep(-.05,.17,p.y);
-    float disk=exp(-3.8*d)*smoothstep(.21,.32,r)*(1.-smoothstep(.54,.97,r));
-    float stream=exp(-abs(p.y)*47.)*(1.-smoothstep(.22,.96,abs(p.x)));
-    float halo=exp(-99.*abs(r-.233));
-    float streak=.86+.14*sin(54.*d+atan(p.y,p.x)*3.-t);
-    vec3 glow=vec3(1.,.51,.19)*(hot*.86+8.*disk*streak+stream*1.7+halo);
-    glow+=vec3(.95,.83,.68)*pow(stream,2.);
-    float hole=1.-smoothstep(.216,.242,r);
-    gl_FragColor=vec4(glow*(1.-hole),max(hole,max(1.-smoothstep(.215,.47,r),smoothstep(.02,.24,glow.r))));
-  }`
 const corona=`
   uniform highp sampler3D field;
   uniform float t;
@@ -125,11 +108,9 @@ export function universe(renderer,scene,field){
     scene.add(points)
     return points
   })
-  const blackHole=layer(horizon,{t:time})
-  blackHole.rotation.z=.25
   const sunGlow=layer(corona,{t:time,field:{value:field}})
   sunGlow.material.blending=T.AdditiveBlending
-  scene.add(blackHole,sunGlow)
+  scene.add(sunGlow)
   const radii=[9,15,23]
   const systems=[0xffcd93,0x95d7ff].map((color,j)=>{
     const group=new T.Group()
@@ -165,7 +146,6 @@ export function universe(renderer,scene,field){
         star.scale.set(w+70,h+70,1)
         star.material.uniforms.size.value=[2.5,4.5,11][i]*renderer.getPixelRatio()
       })
-      blackHole.scale.setScalar(Math.min(w*.14,h*.125,94))
       systems.forEach(({group})=>group.scale.setScalar(Math.min(1,w/650+.19)))
     },
     update(t,angle,tilt,cy,r){
@@ -176,7 +156,6 @@ export function universe(renderer,scene,field){
         star.position.x=x*(6+i*9)
         star.position.y=y*(18+22*i)
       })
-      blackHole.position.set(w*.391+x*9,h*.408+y*15,-410)
       systems.forEach(({group,moons},i)=>{
         group.position.set(w*(i?.402:-.404)+x*15,h*(i?-.39:.392)+y*31,-380)
         moons.forEach((moon,k)=>{

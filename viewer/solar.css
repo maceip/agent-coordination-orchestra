@@ -1,12 +1,12 @@
+@font-face{font-family:OrbitTitle;src:local("MK1 Grotesk Mono"),url(data:font/woff2;base64,@title) format('woff2')}
 body[data-view=solar] header{display:block;background:#090f19;padding-block:14px}
-body[data-view=solar] h1{font-size:22px}
+body[data-view=solar] h1{font:clamp(14px,3.55vw,24px)/1.2 OrbitTitle,Space,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
 #catalog #find{margin:10px 18px;font-size:14px;z-index:3}
 #catalog #results{max-height:min(340px,38vh)}
 @media(max-width:900px){
   #catalog #find{margin:5px 12px}
   #catalog #results{top:auto;bottom:calc(100% + 6px)}
   #catalog input{padding:5px 11px}
-  body[data-view=solar] h1{font-size:20px}
 }
 
 #atlas{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) clamp(270px,23vw,370px);grid-template-rows:1fr;grid-row:2/4}

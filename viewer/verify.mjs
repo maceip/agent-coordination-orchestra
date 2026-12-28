@@ -17,6 +17,11 @@ try {
   await page.addInitScript(()=>{
     const api=WebGL2RenderingContext.prototype
     const draw=api.drawElements
+    const lines=api.drawArrays
+    api.drawArrays=function(mode,first,count){
+      if(mode===this.LINE_LOOP&&count===513)window.orbits++
+      return lines.call(this,mode,first,count)
+    }
     window.detailedMeshes=0
     api.drawElements=function(mode,count,...rest){
       if(mode===this.TRIANGLES&&count>=80000*3)window.detailedMeshes++
@@ -40,67 +45,93 @@ try {
   console.log(metrics)
   assert(!metrics.lost && !metrics.glError)
   const draws=await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>{
-    window.detailedMeshes=0
-    requestAnimationFrame(()=>resolve(window.detailedMeshes))
+    window.detailedMeshes=window.orbits=0
+    requestAnimationFrame(()=>resolve([window.detailedMeshes,window.orbits]))
   })))
-  assert.equal(draws,8,'seven high-poly planets plus the sun per frame')
+  assert.deepEqual(draws,[8,7],'seven high-poly planets on separate orbital paths plus the sun')
   const moving=await page.locator('canvas').screenshot()
   await page.waitForTimeout(300)
   assert(!moving.equals(await page.locator('canvas').screenshot()),'universe should animate')
   assert.equal(await page.title(),'Agentic Orchestration')
   assert.equal((await page.textContent('header')).trim(),'Agentic Orchestration')
   assert.equal(await page.locator('footer,nav,#task,#play,#reset,#full,#rotate,#seek,#story h1').count(),0)
-  assert.deepEqual(await page.locator('.label b').allTextContents(),
+  assert.deepEqual(await page.locator('.label').allTextContents(),
     ['Antigravity','Grok Bot','Claude','Perplexity','Deep Seek Agent','StepCode','Muse'])
-  for(let i=0;i<agents.length;i++){
-    await page.locator('.label').nth(i).click()
-    assert.equal(await page.textContent('#focus h1'),agents[i].name)
-    if(agents[i].dead){
-      assert.equal(await page.textContent('#focus .kicker'),'Dead planet')
-      assert.equal(await page.locator('#evidence,.track').count(),0)
-      await page.click('#back')
-      continue
-    }
-    for(let j=0;j<5;j++){
-      await page.locator('.track button').nth(j).click()
-      assert((await page.textContent('#focus h2')).includes(await page.locator('.label small').nth(i).textContent()))
-      assert.equal(await page.textContent('.track [aria-current=true]'),'0'+(j+1))
-    }
-    await page.click('#evidence')
-    assert.equal(await page.locator('.note p').count(),3)
-    assert(await page.locator('.note h3').isVisible())
-    assert(await page.locator('.note a').isVisible())
-    assert(await page.locator('.note pre').isHidden())
-    await page.click('.note summary')
-    assert((await page.textContent('pre')).length>1000)
-    await page.keyboard.press('Escape')
-    await page.click('#back')
+  assert(!/Report the bug|Five steps|blank reply/i.test(await page.locator('main').innerText()))
+  assert(await page.evaluate(()=>document.fonts.check('24px OrbitTitle')))
+  const travel=()=>page.evaluate(async()=>{
+    const nodes=[...document.querySelectorAll('.node')]
+    const boxes=()=>nodes.map(n=>n.getBoundingClientRect())
+    const before=boxes(),start=performance.now()
+    await new Promise(resolve=>setTimeout(resolve,470))
+    const elapsed=(performance.now()-start)/1000
+    return boxes().map((p,i)=>Math.hypot(p.x-before[i].x,p.y-before[i].y)/elapsed)
+  })
+  const baseline=await travel()
+  assert(baseline.every(d=>d>1),'every planet must orbit without dragging')
+  for(const delta of [-120,120]){
+    await page.mouse.wheel(0,delta)
+    const faster=await travel()
+    assert(faster.every((d,i)=>d>baseline[i]*1.8),'wheel in either direction must boost motion')
   }
-  await page.keyboard.press('ArrowRight')
-  assert.equal(await page.textContent('#counter'),'01 / 05')
-  await page.keyboard.press('ArrowLeft')
-  assert.equal(await page.textContent('#counter'),'05 / 05')
-  await page.keyboard.press('7')
-  assert.equal(await page.textContent('#focus h1'),'Muse')
-  await page.keyboard.press('Escape')
-  for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[375,765]]){
+  await page.waitForTimeout(3000)
+  assert((await travel()).every((d,i)=>d<baseline[i]*1.65),'boost must decay')
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.reload()
+  await page.waitForSelector('.label')
+  await page.evaluate(()=>document.fonts.ready)
+  const idle=await page.locator('canvas').screenshot()
+  await page.waitForTimeout(140)
+  assert(idle.equals(await page.locator('canvas').screenshot()),'reduced motion should stop the scene')
+  for(const [label,sample] of [['Messages','Teammates message one another by name'],['Lineage','Built on Pi'],['Delegation','One script assigns work']]){
+    await page.getByRole('button',{name:label,exact:true}).click()
+    assert((await page.textContent('#profiles')).includes(sample))
+  }
+  for(const [i,agent] of agents.entries()){
+    await page.locator('.label').nth(i).click()
+    assert.equal(await page.textContent('#focus h1'),agent.name)
+    if(agent.dead){
+      assert.match(await page.textContent('#focus'),/Dead planet/)
+      assert.equal(await page.locator('#evidence,#relations').count(),0)
+    }else{
+      assert.equal(await page.locator('#relations details').count(),agent.links.length)
+      for(const [j,link] of agent.links.entries()){
+        await page.locator('#relations summary').nth(j).click()
+        assert.equal(await page.locator('#relations p').nth(j).innerText(),link.why)
+      }
+      await page.click('#evidence')
+      assert.equal(await page.locator('.note p').count(),3)
+      assert((await page.getAttribute('.note a','href')).endsWith(agent.study))
+      await page.click('.note summary')
+      assert((await page.textContent('pre')).length>1000)
+      await page.keyboard.press('Escape')
+      await page.click('#focus .tree')
+      await page.waitForSelector('#panel h2')
+      assert.equal(await page.textContent('#panel h2'),agent.name)
+      await page.goBack()
+      await page.waitForSelector('.label')
+    }
+    if(await page.locator('#back').isVisible())await page.click('#back')
+  }
+  for(const [width,height] of [[1440,900],[1280,720],[1024,768],[820,1180],[390,844],[375,765],[320,640]]){
     await page.setViewportSize({width,height})
     await page.waitForTimeout(90)
     const box=await page.locator('canvas').boundingBox()
-    await page.mouse.move(box.x+box.width*.5,box.y+box.height*.46)
+    await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5)
     await page.mouse.down()
     const issues=await page.evaluate(async()=>{
       const area=document.querySelector('#space').getBoundingClientRect()
-      const canvas=document.querySelector('canvas'),steps=document.querySelectorAll('.step')
+      const canvas=document.querySelector('canvas')
       const nodes=Array.from(document.querySelectorAll('.label'))
       const issues=new Set()
       if(document.documentElement.scrollWidth>innerWidth)issues.add('page overflows horizontally')
+      const initial=nodes[0].getBoundingClientRect()
+      // Exercise the real drag handler, including one complete turn.
       for(let j=0;j<40;j++){
-        steps[j%5].click()
-        // One turn in 40 increments, using the same drag handler as the canvas.
         canvas.dispatchEvent(new PointerEvent('pointermove',{clientX:j*Math.PI/0.16,clientY:100}))
         await new Promise(resolve=>requestAnimationFrame(resolve))
         const boxes=nodes.map(n=>n.getBoundingClientRect())
+        if(j===15&&Math.hypot(boxes[0].x-initial.x,boxes[0].y-initial.y)<10)issues.add('drag did not rotate')
         boxes.forEach((box,i)=>{
           if(box.left<area.left-1||box.right>area.right+1||box.top<area.top||box.bottom>area.bottom)issues.add('clipped '+i)
           for(const other of boxes.slice(i+1)){
@@ -114,22 +145,13 @@ try {
     console.log(width,height,issues)
     assert.deepEqual(issues,[])
   }
-  await page.emulateMedia({reducedMotion:'reduce'})
-  await page.reload()
-  await page.waitForSelector('.label')
-  const idle=await page.locator('canvas').screenshot()
-  await page.waitForTimeout(140)
-  assert(idle.equals(await page.locator('canvas').screenshot()),'reduced motion should stop the scene')
-  await page.locator('.label').nth(1).click()
-  assert.equal(await page.textContent('#focus h1'),'Grok Bot')
   await page.setViewportSize({width:375,height:765})
-  await page.locator('.label').nth(4).click()
+  await page.locator('.profile').nth(4).click()
   assert.equal(await page.textContent('#focus h1'),'Deep Seek Agent')
-  assert(await page.locator('#evidence').isVisible())
-  await page.click('#nextTeam')
+  await page.click('#next')
   assert.equal(await page.textContent('#focus h1'),'StepCode')
-  await page.click('#nextTeam')
+  await page.click('#next')
   assert.equal(await page.textContent('#focus h1'),'Muse')
   assert.deepEqual(errors,[])
-  console.log('Offline rendering, controls, 30 agent phases, Muse and reduced motion passed.')
+  console.log('Offline rendering, orbital motion, research comparisons, studies and lineage passed.')
 } finally { await browser.close() }

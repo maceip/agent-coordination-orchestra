@@ -2,13 +2,15 @@
 
 [Open the solar system](https://maceip.github.io/agent-coordination-orchestra/) · [Preview](preview.png) · [Research index](https://maceip.github.io/agent-coordination-orchestra/systems.html) · [Family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html)
 
-Six agents investigate a coding job that closed without an answer. Choose a planet or press **1–7**. Muse is a dead planet and has no investigation. Antigravity is called JetSki in the research notes.
+Compare Antigravity, Grok Bot, Claude, Perplexity, Deep Seek Agent and StepCode. The three views show who delegates work, how agents communicate and which tools share code or design ideas. JetSki refers to Antigravity in the studies. Muse, the dead planet, sits outside the comparison.
 
-- Choose a step or press the left and right arrow keys. **How we know** opens the study behind the example.
-- Drag to rotate and tilt the orbit. Scroll to zoom. Press Escape to return to all agents.
-- Select the title to explore the 37 systems in the research index. Search by name or topic with **/**. Pick a system to see its connections in the family tree.
+- Choose a planet or press **1–7**. Expand a lineage entry to see the evidence, open the family tree at that system or read its study.
+- Drag to rotate and tilt the orbits. Scroll in either direction to increase their speed briefly. Press Escape to return to the comparison.
+- Select the title to explore all 37 systems in the research index. Search by name or topic with **/**.
 
-The sun and seven planets each use an 81,408-triangle sphere. The sky combines a procedural nebula, three star fields, two smaller solar systems and one black hole. Reduced motion keeps the scene still until you interact.
+The sun and seven planets each use an 81,408-triangle sphere. Each planet follows a separate orbit. The sky combines a procedural nebula, three star fields and two smaller solar systems. With reduced motion enabled, the scene moves only in response to input.
+
+The navbar prefers a locally installed MK1 Grotesk Mono. The embedded Orbit Title font supplies just the capital letters in the title, drawn from the supplied type specimen.
 
 The research index uses vector marks from [LobeHub Icons](https://github.com/lobehub/lobe-icons) under the [MIT license](marks/LICENSE).
 
@@ -26,4 +28,4 @@ Open `dist/Agentic Orchestration.html` in a WebGL 2 browser. Keep `Systems.html`
 
 On pushes to `main`, [GitHub Actions](../.github/workflows/pages.yml) builds and publishes the site from source. Run `node build.mjs pages` here to reproduce the site in `dist/pages/`.
 
-Run `node verify-worlds.mjs` to check coverage, sources and projected orbit spacing without a browser. The interaction tests use Google Chrome on macOS. Set `CHROME` to choose another executable. The tests open the offline files, check the text and controls, and look for overlapping labels at six screen sizes.
+Run `node verify-worlds.mjs` to check coverage, sources and projected orbit spacing without a browser. The interaction tests use Google Chrome on macOS. Set `CHROME` to choose another executable. The tests open the offline files, check the text and controls, and look for overlapping labels at seven screen sizes.

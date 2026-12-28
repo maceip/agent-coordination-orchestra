@@ -5,7 +5,7 @@ export const notes = {
     'Who answers when several agents help?',
     'In one mode of Google’s Antigravity, a lead agent divides the work and writes the reply you see. Each helper has a name, a conversation and a place on a shared message board.',
     'Suppose a reviewer is waiting while another helper edits a file. The editor can mention the reviewer on the board. The system tracks what the reviewer has read, so it can wake the reviewer when there’s news.',
-    'That solves a communication problem. Deciding whether the edit fixed the bug still falls to the lead. The GG research project adds a separate way to track who can close a job.'
+    'The lead reviews the helpers’ work and decides what goes in the final answer. The board keeps track of conversations, while the lead stays responsible for the shared goal.'
   ],
   'jet-ski-abb.md': [
     'How a blank reply counted as success',
@@ -16,7 +16,7 @@ export const notes = {
   'grok-bot.md': [
     'What happens when the chat goes quiet?',
     'Grok Bot keeps a local copy of the conversation on your computer. When updates stop, the desktop app can check the connection, reconnect and fill in missing messages.',
-    'Imagine you sent a bug report just before the connection dropped. The app can check whether your request arrived. You still need the reply to find out what the agent did with it.',
+    'Imagine you sent a request just before the connection dropped. The app can check whether your request arrived. You still need the reply to find out what the agent did with it.',
     'The desktop files also show how the app handles requests to use tools on your machine. They leave open how the remote service divides work among helpers.'
   ],
   'claude-duet.md': [

@@ -2,13 +2,11 @@
 
 [Explore Agentic Orchestration](https://maceip.github.io/agent-coordination-orchestra/) · [Open the family tree](https://maceip.github.io/agent-coordination-orchestra/family-tree.html)
 
-The [research index](https://maceip.github.io/agent-coordination-orchestra/systems.html) maps 37 systems across four orbits. Choose a planet to see its family tree and the evidence behind each connection. The orbits group systems by topic.
+## How do the agents divide work?
 
-## Six agents, one blank reply
+The [interactive comparison](https://maceip.github.io/agent-coordination-orchestra/) shows how six tools delegate tasks, exchange messages and build on earlier work. In StepCode, for example, workers report to a script. In DeepSeek Harness, teammates can contact one another by name and claim tasks on a shared board. [Read the comparison](step-code-deepseek-harness.md).
 
-A coding agent could mark a job done without writing an answer. In one case it had used up all its steps. In another it had simply returned a blank reply. Either way, the software told the rest of the team that the job was complete.
-
-The [walkthrough](https://maceip.github.io/agent-coordination-orchestra/walkthrough.html) shows how six agents might investigate that bug. Pick a planet to see who could find the problem, who could change the code and how the answer would get back to you. Muse, the seventh planet, is inactive. The original bug came from [GG, a research project based on Antigravity](jet-ski-abb.md).
+The [research index](https://maceip.github.io/agent-coordination-orchestra/systems.html) groups 37 systems by topic. Select one to see its family tree and the evidence behind each connection.
 
 **The family tree** shows which tools share code, which ones run inside others and where developers borrowed ideas. Try Cursor to see its ties to Visual Studio Code and Grok. Pick a card to read the evidence.
 
